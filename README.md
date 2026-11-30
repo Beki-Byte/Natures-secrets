@@ -14,6 +14,13 @@ Die Seite startet mit dem geschlossenen Buch (Cover, Buchrücken und Rückseite 
 - Am großen Bildschirm liegt das Buch als Doppelseite da, das Inhaltsverzeichnis daneben. Am Handy ist es eine Seite, das rote Lesebändchen öffnet das Inhaltsverzeichnis.
 - Lesezeichen: „Lesezeichen setzen“ unter dem Buch. Es wird im Browser gespeichert und erscheint als rotes Bändchen auf der Seite. „Zum Lesezeichen“ im Inhaltsverzeichnis und „Beim Lesezeichen weiterlesen“ auf dem Cover springen dorthin.
 
+## Format, Vollbild, App und PDF
+
+- **DIN A5:** Jede Buchseite hat das Seitenverhältnis von A5, die Doppelseite ist A4 quer. Auf Tablet und Computer wird das Buch so groß wie der Bildschirm, die Knöpfe stehen dann neben dem Buch.
+- **Vollbild:** Der Knopf rechts unten blendet die Browserleisten aus.
+- **Als App installieren:** Im Inhaltsverzeichnis und auf dem Cover („Als App installieren“, auf iPhone/iPad über *Teilen → Zum Home-Bildschirm*). Die App öffnet im Vollbild und funktioniert offline (`manifest.webmanifest`, `sw.js`). Nach Änderungen an Dateien `python3 tools/offline_liste.py` ausführen, damit die Offline-Liste und ihre Version stimmen.
+- **PDF:** `download/Natures-Secrets-A5.pdf`, das ganze Buch in A5 mit Cover und Rückseite. Neu erzeugen mit `node tools/pdf.js` (braucht Playwright).
+
 ## Ansehen
 
 Einfach `index.html` im Browser öffnen. Es braucht keinen Server und keinen Build-Schritt.
