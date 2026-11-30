@@ -775,5 +775,21 @@ window.BILDER = {
   "author": "W.carter",
   "license": "CC BY 4.0",
   "wiki": "Onyx"
+ },
+ "tuerkis": {
+  "file": "img/steine/tuerkis.jpg",
+  "commons": "Turquoise-40031.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Turquoise-40031.jpg",
+  "author": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Türkis"
+ },
+ "rhodonit": {
+  "file": "img/steine/rhodonit.jpg",
+  "commons": "Rhodonite-130316.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rhodonite-130316.jpg",
+  "author": "Robert M. Lavinsky",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Rhodonit"
  }
 };
