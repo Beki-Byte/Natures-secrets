@@ -94,7 +94,7 @@ window.GIFTPFLANZEN = [
     ["Blätter","Klebrig behaart, buchtig gezähnt, riechen unangenehm."],
     ["Standort","Schuttplätze, Wegränder."]
   ],
-  gift:"Scopolamin und Hyoscyamin: Halluzinationen, Verwirrung, Herzrasen, Atemlähmung. Früher eine Hexenpflanze für Flugsalben. Nie räuchern!",
+  gift:"Scopolamin und Hyoscyamin: Halluzinationen, Verwirrung, Herzrasen, Atemlähmung. Nie räuchern!",
   tipp:"Klebrig und stinkend: Bilsenkraut. Weich und wollig: Königskerze." },
 { id:"stechapfel", name:"Gemeiner Stechapfel", latein:"Datura stramonium", grad:"sehr stark giftig", verwechselt:["koenigskerze"],
   merkmale:[
