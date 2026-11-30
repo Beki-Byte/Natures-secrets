@@ -790,7 +790,7 @@
     const rahmenRand = window.innerWidth >= 900 ? 28 : 12;
     const breit = bereich.clientWidth - 32 - rahmenRand;
     const steuer = window.innerWidth >= 900 ? 64 : 104;
-    const hoch = window.innerHeight - steuer - 40;
+    const hoch = bereich.clientHeight - steuer - 30;
     quer = window.innerWidth >= 900 && breit >= 2 * 340;
     let w, h;
     if (quer) {
@@ -994,10 +994,19 @@
     springe(location.hash || "#/");
   });
 
+  /* Neu binden nur bei echten Größenänderungen (Drehen, Fenstergröße),
+     nicht wenn der Browser beim Wischen seine Adressleiste ein- und ausblendet. */
   let groesseTimer = null;
+  let letzteGroesse = { b: window.innerWidth, h: window.innerHeight };
   window.addEventListener("resize", () => {
     clearTimeout(groesseTimer);
-    groesseTimer = setTimeout(async () => {
+    groesseTimer = setTimeout(async function pruefen() {
+      const b = window.innerWidth, h = window.innerHeight;
+      const breiteAnders = Math.abs(b - letzteGroesse.b) > 2;
+      const hoeheAnders = Math.abs(h - letzteGroesse.h) > Math.max(140, letzteGroesse.h * 0.18);
+      if (!breiteAnders && !hoeheAnders) return;
+      if (pf && pf.getState() !== "read") { groesseTimer = setTimeout(pruefen, 400); return; }
+      letzteGroesse = { b, h };
       const alt = { ...mass, quer };
       const a = sichtbarerAbschnitt();
       const versatz = aktuelleSeite() - a.start;
@@ -1005,7 +1014,7 @@
       if (alt.w === mass.w && alt.h === mass.h && alt.quer === quer) return;
       await binden();
       aufbauen(a.start + Math.max(0, Math.min(versatz, a.anzahl - 1)));
-    }, 350);
+    }, 400);
   });
 
   /* ---------- Das geschlossene Buch: öffnen, schließen, umdrehen ---------- */

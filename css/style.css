@@ -638,3 +638,12 @@ body {
 @media (max-width: 899px) and (max-height: 700px) { .buchseite .mondmonat .tag { min-height: 2.5rem; } .buchseite .mondmonat .tag .ev { display: none; } }
 .buchseite .kalender { table-layout: fixed; width: 100%; }
 .buchseite .kalender th:first-child, .buchseite .kalender td:first-child { width: 7.2rem; overflow: hidden; text-overflow: ellipsis; }
+
+/* Das Buch füllt genau den sichtbaren Bildschirm: nichts scrollt, die Adressleiste bleibt ruhig */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.buch { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+.buchbereich { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; }
+#buchblock, #buchblock .stf__parent { touch-action: none; }
+.buchrahmen { -webkit-user-select: none; user-select: none; }
+.buchrahmen input { -webkit-user-select: text; user-select: text; }
+@media (min-width: 1300px) { .register { height: 100vh; height: 100dvh; overflow-y: auto; } }
