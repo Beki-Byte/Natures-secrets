@@ -1,0 +1,744 @@
+/* Nature's Secrets – Seitenlogik */
+(function () {
+  "use strict";
+  const H = window.Himmel;
+  const KR = window.KRAEUTER || [];
+  const ST = window.STEINE || [];
+  const GIFT = window.GIFTPFLANZEN || [];
+  const K1 = window.KAPITEL1 || {};
+  const BILD = window.BILDER || {};
+  const main = document.getElementById("inhalt");
+
+  const MONATE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+  const MONATE_LANG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+  const WOCHENTAG = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+
+  /* ---------- Helfer ---------- */
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const kraut = (id) => KR.find((k) => k.id === id);
+  const stein = (id) => ST.find((s) => s.id === id);
+  const gift = (id) => GIFT.find((g) => g.id === id);
+  const liste = (arr) => (arr && arr.length ? `<ul>${arr.map((x) => `<li>${x}</li>`).join("")}</ul>` : "");
+  const absatz = (s) => (s ? `<p>${s}</p>` : "");
+  const bildSrc = (id, ordner) => (BILD[id] ? BILD[id].file : `img/${ordner}/${id}.jpg`);
+  const bildNachweis = (id) => {
+    const b = BILD[id];
+    if (!b) return "";
+    return `Foto: ${esc(b.author || "unbekannt")}, ${esc(b.license || "")}, <a href="${esc(b.source)}" rel="noopener" target="_blank">Wikimedia Commons</a>`;
+  };
+  const IM_ZEICHEN = { Widder:"im Widder", Stier:"im Stier", Zwillinge:"in den Zwillingen", Krebs:"im Krebs", "Löwe":"im Löwen", Jungfrau:"in der Jungfrau", Waage:"in der Waage", Skorpion:"im Skorpion", "Schütze":"im Schützen", Steinbock:"im Steinbock", Wassermann:"im Wassermann", Fische:"in den Fischen" };
+  const imZeichen = (n) => IM_ZEICHEN[n] || `im ${n}`;
+  const monatsName = (m) => MONATE_LANG[m - 1];
+  const monatsSpanne = (arr) => {
+    if (!arr || !arr.length) return "–";
+    const s = [...arr].sort((a, b) => a - b);
+    // zusammenhängende Spannen finden (auch über den Jahreswechsel)
+    const gruppen = [];
+    s.forEach((m) => {
+      const g = gruppen[gruppen.length - 1];
+      if (g && m === g[g.length - 1] + 1) g.push(m); else gruppen.push([m]);
+    });
+    if (gruppen.length > 1 && gruppen[0][0] === 1 && gruppen[gruppen.length - 1].slice(-1)[0] === 12) {
+      const erste = gruppen.shift();
+      gruppen[gruppen.length - 1].push(...erste);
+    }
+    return gruppen.map((g) => (g.length === 1 ? MONATE_LANG[g[0] - 1] : `${MONATE_LANG[g[0] - 1]} bis ${MONATE_LANG[g[g.length - 1] - 1]}`)).join(", ");
+  };
+  const jahreszeitenVon = (monate) => H.ZEITEN.filter((z) => z.monate.some((m) => (monate || []).includes(m)));
+
+  const krautChip = (id) => {
+    const k = kraut(id);
+    return k ? `<a class="chip" href="#/kraeuter/${k.id}">${esc(k.name)}</a>` : "";
+  };
+  const steinChip = (id) => {
+    const s = stein(id);
+    return s ? `<a class="chip" href="#/steine/${s.id}">${esc(s.name)}</a>` : "";
+  };
+  const chips = (ids, fn) => `<ul class="verweise">${(ids || []).map((i) => fn(i)).filter(Boolean).map((c) => `<li>${c}</li>`).join("")}</ul>`;
+
+  function monatsLeiste(k) {
+    let html = `<div class="monate" aria-hidden="true"><span></span>${MONATE.map((m) => `<span class="m">${m[0]}</span>`).join("")}`;
+    html += `<span class="lab">Blüte</span>${MONATE.map((_, i) => `<span class="z ${k.bluete?.includes(i + 1) ? "bl" : ""}"></span>`).join("")}`;
+    html += `<span class="lab">Ernte</span>${MONATE.map((_, i) => `<span class="z ${k.ernte?.includes(i + 1) ? "er" : ""}"></span>`).join("")}</div>`;
+    return html;
+  }
+
+  /* ---------- Kapitel-Zuordnung ---------- */
+  const NACHT = ["steine", "reinigen", "sterne", "mond", "energie", "raeuchern", "kerzen", "wasser", "rituale"];
+
+  /* ---------- Seiten ---------- */
+  const seiten = {};
+
+  /* Titelseite */
+  seiten[""] = () => {
+    const jetzt = new Date();
+    const zeit = H.jahreszeit(jetzt);
+    const l = H.lage(jetzt);
+    const ph = H.phaseDesTages(jetzt);
+    const m = jetzt.getMonth() + 1;
+    const jetztKraeuter = KR.filter((k) => k.ernte?.includes(m) && !k.nurAeusserlich && !/geschützt/i.test(k.standort || ""));
+    const naechste = H.naechstePhasen(jetzt)[0];
+    return `
+    <div class="titelseite seite">
+      <div class="titel-block">
+        <h1>Nature's<span class="zeile2">Secrets</span></h1>
+        <p class="untertitel">Das Buch der Kräuterkundigen: von Wurzeln, Blüten und Steinen, vom Mond und von den alten Wegen.</p>
+      </div>
+
+      <section class="heute" aria-labelledby="heute-titel">
+        ${H.mondSVG(l.elong, 84, ph.name)}
+        <div>
+          <h2 id="heute-titel">Heute ist ${zeit.name}</h2>
+          <p>${esc(zeit.text)}</p>
+          <p>Der Mond: <a href="#/mond">${ph.name}</a> (${ph.waca}), ${Math.round(l.licht * 100)} % beleuchtet, im Zeichen ${H.TIERKREIS[l.zeichenIndex]}. Das ist ein ${H.TAGART[H.ELEMENT[l.zeichenIndex % 4]]}. Als Nächstes: ${naechste.phase.name} am ${naechste.zeit.toLocaleDateString("de-DE", { day: "numeric", month: "long" })}.</p>
+          <p><strong>Was du im ${monatsName(m)} sammeln kannst:</strong></p>
+        </div>
+        <ul class="jetzt-liste">
+          ${jetztKraeuter.length ? jetztKraeuter.map((k) => `<li>${krautChip(k.id)}</li>`).join("") : `<li class="meta">In diesem Mond ruht das Land. Zeit für Vorräte, Tees und Tinkturen aus dem Schrank.</li>`}
+        </ul>
+      </section>
+
+      <section class="brief" aria-label="Einleitung">
+        ${K1.einleitung || ""}
+      </section>
+
+      <section class="tueren" aria-label="Kapitel">
+        <a class="tuer" href="#/kraeuter">
+          <span class="kap">Chapter I</span>
+          <h2>Herbal Guide</h2>
+          <p>${KR.length} Heilkräuter mit Bild, Wirkung und Dosierung, dazu Zubereitung, Wildkräuterküche, Sammelkalender und die giftigen Doppelgänger, die jede Heilerin kennen muss.</p>
+        </a>
+        <a class="tuer nacht" href="#/steine">
+          <span class="kap">Chapter II</span>
+          <h2>Stones &amp; Energy</h2>
+          <p>${ST.length} Steine und ihre Kräfte, Sternzeichen, Mondkalender, Energiearbeit, Räuchern, Kerzen, Mondwasser und Rituale mit den Kräutern aus Kapitel I.</p>
+        </a>
+      </section>
+    </div>`;
+  };
+
+  /* ---------- Kapitel I ---------- */
+  const BESCHWERDEN = K1.beschwerden || {};
+  const filterZustand = { q: "", zeit: "", beschwerde: "", essbar: false };
+
+  seiten["kraeuter"] = (id) => {
+    if (id) return krautSeite(id);
+    return `
+    <div class="seite">
+      <h1>Herbal Guide</h1>
+      <p class="einleitung">Jedes Kraut hier ist ein Herbarbogen: ein Foto zum Wiedererkennen, ein Etikett mit Namen und Sammelzeit, und dahinter alles, was eine Heilerin wissen muss.</p>
+      <div class="filter" role="search">
+        <label class="visually-hidden" for="suche">Kräuter durchsuchen</label>
+        <input id="suche" class="suche" type="search" placeholder="Name, lateinischer Name oder Beschwerde…" value="${esc(filterZustand.q)}">
+        <div class="filter-gruppe" data-gruppe="zeit"><span>Erntezeit:</span>
+          ${H.ZEITEN.map((z) => `<button type="button" data-wert="${z.id}" aria-pressed="${filterZustand.zeit === z.id}">${z.name}</button>`).join("")}
+        </div>
+        <div class="filter-gruppe" data-gruppe="beschwerde"><span>Hilft bei:</span>
+          ${Object.entries(BESCHWERDEN).map(([k, v]) => `<button type="button" data-wert="${k}" aria-pressed="${filterZustand.beschwerde === k}">${esc(v.name)}</button>`).join("")}
+        </div>
+        <div class="filter-gruppe" data-gruppe="essbar"><span>Küche:</span>
+          <button type="button" data-wert="1" aria-pressed="${filterZustand.essbar}">Essbar</button>
+        </div>
+      </div>
+      <p class="anzahl" id="anzahl" aria-live="polite"></p>
+      <div class="bogen-raster" id="raster"></div>
+    </div>`;
+  };
+
+  function herbarKarte(k) {
+    const warn = k.nurAeusserlich ? `<span class="marker"><span class="punkt">nur äußerlich</span></span>` : (k.kueche?.essbar ? `<span class="marker"><span class="punkt ess">essbar</span></span>` : "");
+    return `<a class="herbar" href="#/kraeuter/${k.id}">
+      <div class="foto">${warn}<img src="${bildSrc(k.id, "kraeuter")}" alt="${esc(k.name)} (${esc(k.latein)})" loading="lazy" width="480" height="600"></div>
+      <div class="etikett"><strong>${esc(k.name)}</strong><span class="latein">${esc(k.latein)}</span><span class="zeit">Ernte: ${monatsSpanne(k.ernte)}</span></div>
+    </a>`;
+  }
+
+  function kraeuterFiltern() {
+    const raster = document.getElementById("raster");
+    if (!raster) return;
+    const q = filterZustand.q.trim().toLowerCase();
+    const zeit = H.ZEITEN.find((z) => z.id === filterZustand.zeit);
+    const treffer = KR.filter((k) => {
+      if (q) {
+        const heu = [k.name, k.latein, ...(k.alias || []), k.kurz, ...(k.wirkung || []), ...(k.beschwerden || []).map((b) => BESCHWERDEN[b]?.name || "")].join(" ").toLowerCase();
+        if (!heu.includes(q)) return false;
+      }
+      if (zeit && !zeit.monate.some((m) => k.ernte?.includes(m))) return false;
+      if (filterZustand.beschwerde && !k.beschwerden?.includes(filterZustand.beschwerde)) return false;
+      if (filterZustand.essbar && !k.kueche?.essbar) return false;
+      return true;
+    });
+    raster.innerHTML = treffer.map(herbarKarte).join("") || `<p class="leer">Kein Kraut passt zu dieser Suche. Nimm einen Filter heraus oder such nach einem anderen Wort.</p>`;
+    document.getElementById("anzahl").textContent = `${treffer.length} von ${KR.length} Kräutern`;
+  }
+
+  function kraeuterAktivieren() {
+    const suche = document.getElementById("suche");
+    if (!suche) return;
+    suche.addEventListener("input", () => { filterZustand.q = suche.value; kraeuterFiltern(); });
+    document.querySelectorAll(".filter-gruppe").forEach((g) => {
+      g.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const gruppe = g.dataset.gruppe;
+        if (gruppe === "essbar") filterZustand.essbar = !filterZustand.essbar;
+        else filterZustand[gruppe] = filterZustand[gruppe] === b.dataset.wert ? "" : b.dataset.wert;
+        g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", gruppe === "essbar" ? String(filterZustand.essbar) : String(filterZustand[gruppe] === x.dataset.wert)));
+        kraeuterFiltern();
+      });
+    });
+    kraeuterFiltern();
+  }
+
+  function krautSeite(id) {
+    const k = kraut(id);
+    if (!k) return nichtGefunden();
+    const zb = K1.zubereitungen || [];
+    const dosisTabelle = k.dosis?.length ? `<div class="tabelle-wrap"><table class="dosis">
+        <thead><tr><th scope="col">Form</th><th scope="col">Menge</th><th scope="col">Wie oft</th></tr></thead>
+        <tbody>${k.dosis.map((d) => `<tr><td>${esc(d.form)}</td><td>${d.menge}</td><td>${d.haeufig || ""}${d.hinweis ? `<br><span class="klein">${d.hinweis}</span>` : ""}</td></tr>`).join("")}</tbody>
+      </table></div>` : "";
+    const sicherheit = [
+      k.gegen?.length ? `<h4>Nicht anwenden</h4>${liste(k.gegen)}` : "",
+      k.neben?.length ? `<h4>Mögliche Nebenwirkungen</h4>${liste(k.neben)}` : "",
+      k.wechsel?.length ? `<h4>Wechselwirkungen</h4>${liste(k.wechsel)}` : "",
+      k.schwanger ? `<h4>Schwangerschaft und Stillzeit</h4><p>${k.schwanger}</p>` : "",
+      k.kinder ? `<h4>Kinder</h4><p>${k.kinder}</p>` : "",
+    ].join("");
+    const verw = (k.verwechslung || []).map((v) => {
+      const g = gift(v.gift);
+      return `<li>${g ? `<a href="#/doppelgaenger#${g.id}"><strong>${esc(g.name)}</strong></a>` : `<strong>${esc(v.name || v.gift)}</strong>`}: ${v.text}</li>`;
+    }).join("");
+    const passendeSteine = ST.filter((s) => s.kraeuter.includes(k.id)).map((s) => s.id);
+    const zeichen = (window.TIERKREIS_INFO || []).filter((z) => z.kraeuter.includes(k.id)).map((z) => z.name);
+    const raeuchern = (window.RAEUCHERWERK || []).find((r) => r.kraut === k.id);
+    const rituale = (window.RITUALE || []).filter((r) => r.zutaten.kraeuter.includes(k.id));
+    const zeiten = jahreszeitenVon(k.ernte).map((z) => z.name).join(", ");
+
+    return `
+    <article class="seite">
+      <a class="zurueck" href="#/kraeuter">Zurück zum Herbal Guide</a>
+      <div class="kraut-kopf">
+        <figure class="kraut-bild">
+          <img src="${bildSrc(k.id, "kraeuter")}" alt="${esc(k.name)} (${esc(k.latein)}) am natürlichen Standort" width="720" height="900">
+          <figcaption>${bildNachweis(k.id)}</figcaption>
+        </figure>
+        <div class="kraut-titel">
+          <h1>${esc(k.name)}</h1>
+          <span class="latein">${esc(k.latein)}</span>
+          ${k.waca ? `<p class="einleitung" style="margin-top:1rem">${k.waca}</p>` : ""}
+          <dl class="steckbrief">
+            ${k.alias?.length ? `<dt>Auch genannt</dt><dd>${esc(k.alias.join(", "))}</dd>` : ""}
+            <dt>Familie</dt><dd>${esc(k.familie)}</dd>
+            <dt>Verwendet</dt><dd>${esc(k.teil)}</dd>
+            <dt>Blüte</dt><dd>${monatsSpanne(k.bluete)}</dd>
+            <dt>Ernte</dt><dd>${monatsSpanne(k.ernte)}${zeiten ? ` <span class="meta">(${zeiten})</span>` : ""}</dd>
+            ${k.standort ? `<dt>Standort</dt><dd>${esc(k.standort)}</dd>` : ""}
+            <dt>Grundlage</dt><dd>${esc(k.status || "")}</dd>
+          </dl>
+          ${k.nurAeusserlich ? `<div class="warnkasten"><h4>Nur äußerlich anwenden</h4><p>${k.nurAeusserlichText || "Dieses Kraut gehört nicht in Tee oder Essen."}</p></div>` : ""}
+          ${k.warnung ? `<div class="warnkasten"><h4>Achtung</h4><p>${k.warnung}</p></div>` : ""}
+        </div>
+      </div>
+
+      <div class="abschnitt">
+        <h2>Wofür es gut ist</h2>
+        ${absatz(k.kurz)}
+        ${liste(k.wirkung)}
+        ${k.beschwerden?.length ? `<ul class="verweise">${k.beschwerden.map((b) => BESCHWERDEN[b] ? `<li><a class="chip" href="#/beschwerden#${b}">${esc(BESCHWERDEN[b].name)}</a></li>` : "").join("")}</ul>` : ""}
+
+        <h2>Wie viel und wie</h2>
+        ${dosisTabelle}
+        ${k.dauer ? `<p><strong>Anwendungsdauer:</strong> ${k.dauer}</p>` : ""}
+        ${k.zubereitung?.length ? `<p>Passende Zubereitungen: ${k.zubereitung.map((z) => { const x = zb.find((y) => y.id === z); return x ? `<a href="#/zubereitung#${x.id}">${esc(x.name)}</a>` : ""; }).filter(Boolean).join(", ")}.</p>` : ""}
+        ${k.rezept ? `<div class="hinweis">${k.rezept}</div>` : ""}
+
+        ${sicherheit ? `<h2>Sicherheit</h2>${sicherheit}` : ""}
+        ${verw ? `<div class="warnkasten"><h3>Verwechslungsgefahr</h3><ul>${verw}</ul></div>` : ""}
+
+        <h2>Blüte, Ernte, Aufbewahrung</h2>
+        <div class="legende"><span><i style="background:var(--gold-hell)"></i>Blüte</span><span><i style="background:var(--akzent)"></i>Erntezeit</span></div>
+        ${monatsLeiste(k)}
+        ${absatz(k.sammeln)}
+        ${k.lagerung ? `<p><strong>Aufbewahrung:</strong> ${k.lagerung}</p>` : ""}
+
+        ${k.kueche ? `<h2>In der Küche</h2>
+          ${k.kueche.essbar ? "" : `<p class="meta">Kein Küchenkraut.</p>`}
+          ${absatz(k.kueche.text)}
+          ${liste(k.kueche.ideen)}
+          ${k.kueche.passt?.length ? `<p><strong>Passt zu:</strong> ${esc(k.kueche.passt.join(", "))}</p>` : ""}` : ""}
+
+        <h2>Im Kräuterzauber</h2>
+        ${absatz(k.magie)}
+        ${passendeSteine.length ? `<p>Passende Steine:</p>${chips(passendeSteine, steinChip)}` : ""}
+        ${zeichen.length ? `<p>Kraut der Sternzeichen <a href="#/sterne">${esc(zeichen.join(", "))}</a>.</p>` : ""}
+        ${raeuchern ? `<p>Als Räucherwerk: ${esc(raeuchern.wirkung)} <a href="#/raeuchern">Mehr zum Räuchern</a>.</p>` : ""}
+        ${rituale.length ? `<p>Verwendet in den Ritualen: ${rituale.map((r) => `<a href="#/rituale">${esc(r.name)}</a>`).join(", ")}.</p>` : ""}
+
+        <p class="quelle">Quellen: ${esc(k.quelle || "")}</p>
+      </div>
+    </article>`;
+  }
+
+  seiten["beschwerden"] = () => `
+    <div class="seite">
+      <h1>Healer's Remedies</h1>
+      <p class="einleitung">Die Hausapotheke, nach Beschwerden geordnet. Bei jedem Kraut steht kurz, wofür es hilft. Die genaue Menge findest du auf seinem Herbarbogen.</p>
+      <div class="warnkasten"><p>Kräuter helfen bei leichten Beschwerden. Hohes oder anhaltendes Fieber, Atemnot, Blut im Urin oder Stuhl, starke Schmerzen, Brustschmerz oder Beschwerden, die nach einigen Tagen nicht besser werden, gehören zur Ärztin oder zum Arzt.</p></div>
+      ${Object.entries(BESCHWERDEN).map(([key, b]) => {
+        const ks = KR.filter((k) => k.beschwerden?.includes(key));
+        return `<section id="${key}">
+          <h2>${esc(b.name)}</h2>
+          ${absatz(b.text)}
+          <ul class="text">${ks.map((k) => `<li><a href="#/kraeuter/${k.id}"><strong>${esc(k.name)}</strong></a>: ${esc(k.kurz)}</li>`).join("")}</ul>
+          ${b.mischung ? `<div class="hinweis text"><strong>Heilerinnen-Mischung:</strong> ${b.mischung}</div>` : ""}
+        </section>`;
+      }).join("")}
+    </div>`;
+
+  seiten["zubereitung"] = () => `
+    <div class="seite">
+      <h1>Preparations</h1>
+      <p class="einleitung">Ein Kraut ist nur so gut wie seine Zubereitung. Hier steht, wie aus Blättern, Blüten und Wurzeln Tee, Tinktur, Öl, Salbe und Sirup werden.</p>
+      ${K1.zubereitungIntro || ""}
+      <div class="raster-2">
+        ${(K1.zubereitungen || []).map((z) => `
+          <section class="blatt" id="${z.id}">
+            <h2 style="margin-top:0;font-size:1.6rem">${esc(z.name)}</h2>
+            <p class="meta">${esc(z.fuer)}</p>
+            ${absatz(z.text)}
+            ${z.zutaten ? `<h4>Du brauchst</h4>${liste(z.zutaten)}` : ""}
+            <h4>So geht es</h4>
+            <ol>${z.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>
+            ${z.haltbar ? `<p><strong>Haltbarkeit:</strong> ${z.haltbar}</p>` : ""}
+            ${z.achtung ? `<div class="warnkasten"><p>${z.achtung}</p></div>` : ""}
+            ${z.kraeuter?.length ? `<p class="meta">Gut geeignet:</p>${chips(z.kraeuter, krautChip)}` : ""}
+          </section>`).join("")}
+      </div>
+    </div>`;
+
+  seiten["kueche"] = () => `
+    <div class="seite">
+      <h1>Wild Kitchen</h1>
+      <p class="einleitung">Viele Heilkräuter sind auch Nahrung. Was die Zweibeiner Unkraut nennen, ist oft nahrhafter als der Salat aus dem Laden.</p>
+      <div class="warnkasten text"><p>Iss nur, was du zu hundert Prozent sicher bestimmt hast. Sammle nicht an Straßenrändern, gespritzten Feldern oder Hundewiesen, und wasche Wildkräuter gründlich. Wegen des Fuchsbandwurms gilt: bodennahe Pflanzen besser erhitzen (über 60 °C).</p></div>
+      <h2>Rezepte</h2>
+      <div class="raster-2">
+        ${(K1.rezepte || []).map((r) => `
+          <details class="blatt">
+            <summary>${esc(r.name)}</summary>
+            <p class="meta">${esc(r.zeit)}${r.menge ? `, ${esc(r.menge)}` : ""}</p>
+            ${absatz(r.text)}
+            <h4>Zutaten</h4>${liste(r.zutaten)}
+            <h4>Zubereitung</h4><ol>${r.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>
+            ${r.kraeuter?.length ? chips(r.kraeuter, krautChip) : ""}
+          </details>`).join("")}
+      </div>
+      <h2>Welches Kraut passt wozu</h2>
+      <div class="tabelle-wrap"><table class="dosis">
+        <thead><tr><th scope="col">Gericht</th><th scope="col">Kräuter</th><th scope="col">Tipp</th></tr></thead>
+        <tbody>${(K1.wuerztabelle || []).map((w) => `<tr><td><strong>${esc(w.gericht)}</strong></td><td>${w.kraeuter.map((id) => { const k = kraut(id); return k ? `<a href="#/kraeuter/${k.id}">${esc(k.name)}</a>` : esc(id); }).join(", ")}</td><td>${esc(w.tipp)}</td></tr>`).join("")}</tbody>
+      </table></div>
+      ${K1.kuecheRegeln || ""}
+    </div>`;
+
+  seiten["kalender"] = () => {
+    const m = new Date().getMonth() + 1;
+    const sortiert = [...KR].sort((a, b) => (Math.min(...(a.ernte || [13])) - Math.min(...(b.ernte || [13]))) || a.name.localeCompare(b.name));
+    const zelle = (k, i) => {
+      const bl = k.bluete?.includes(i), er = k.ernte?.includes(i);
+      const c = bl && er ? "be" : bl ? "bl" : er ? "er" : "";
+      return `<td class="${i === m ? "jetzt" : ""}">${c ? `<span class="${c}" title="${bl ? "Blüte" : ""}${bl && er ? " und " : ""}${er ? "Ernte" : ""}"></span>` : ""}</td>`;
+    };
+    return `
+    <div class="seite">
+      <h1>Harvest Calendar</h1>
+      <p class="einleitung">Wann blüht was, wann wird was geerntet? Der aktuelle Mond ist umrandet. Die Monate gelten für Mitteleuropa im Flachland. In den Bergen und nach kalten Blattleeren verschiebt sich alles um zwei bis vier Wochen.</p>
+      <div class="legende"><span><i style="background:var(--gold-hell)"></i>Blüte</span><span><i style="background:var(--akzent)"></i>Ernte</span><span><i style="background:linear-gradient(90deg,var(--gold-hell) 50%,var(--akzent) 50%)"></i>Blüte und Ernte</span></div>
+      <div class="tabelle-wrap"><table class="kalender">
+        <thead>
+          <tr class="jahreszeit-kopf"><th></th><th colspan="2">Blattleere</th><th colspan="3">Blattfrische</th><th colspan="3">Blattgrüne</th><th colspan="3">Blattfall</th><th>Bl.</th></tr>
+          <tr><th scope="col">Kraut</th>${MONATE.map((x, i) => `<th scope="col" class="${i + 1 === m ? "jetzt" : ""}">${x}</th>`).join("")}</tr>
+        </thead>
+        <tbody>${sortiert.map((k) => `<tr><td><a href="#/kraeuter/${k.id}">${esc(k.name)}</a></td>${MONATE.map((_, i) => zelle(k, i + 1)).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+      ${K1.kalenderText || ""}
+    </div>`;
+  };
+
+  seiten["sammeln"] = () => `<div class="seite"><div class="text">${K1.sammeln || ""}</div></div>`;
+
+  seiten["doppelgaenger"] = () => `
+    <div class="seite">
+      <h1>Poisonous Twins</h1>
+      <p class="einleitung">Für jedes Heilkraut wächst irgendwo ein Schatten, der ihm ähnlich sieht. Diese Seite ist die wichtigste im ganzen Buch.</p>
+      <div class="warnkasten text notruf">
+        <h3>Bei Verdacht auf Vergiftung</h3>
+        <p>Sofort den Giftnotruf anrufen, nicht abwarten, bis Beschwerden kommen. Pflanzenreste und Fotos mitnehmen. Kein Erbrechen auslösen, keine Milch geben.</p>
+        <p><strong>Deutschland:</strong> 112 im Notfall, Giftnotruf je nach Bundesland (z. B. Berlin 030 19240, München 089 19240, Bonn 0228 19240, Erfurt 0361 730730)<br><strong>Österreich:</strong> Vergiftungsinformationszentrale +43 1 406 43 43<br><strong>Schweiz:</strong> Tox Info Suisse 145</p>
+      </div>
+      ${K1.goldeneRegeln || ""}
+      ${GIFT.map((g) => {
+        const k = kraut(g.verwechselt[0]);
+        return `<section class="paar" id="${g.id}">
+          ${k ? `<figure><img src="${bildSrc(k.id, "kraeuter")}" alt="${esc(k.name)}" loading="lazy"><figcaption><strong>${esc(k.name)}</strong> <span class="latein">${esc(k.latein)}</span><br><span class="meta">Heilkraut</span><br><span class="klein">${bildNachweis(k.id)}</span></figcaption></figure>` : "<div></div>"}
+          <figure class="gift"><img src="${bildSrc(g.id, "gift")}" alt="${esc(g.name)}, giftig" loading="lazy"><figcaption><strong>${esc(g.name)}</strong> <span class="latein">${esc(g.latein)}</span><br><span class="meta" style="color:var(--warnung)">${esc(g.grad)}</span><br><span class="klein">${bildNachweis(g.id)}</span></figcaption></figure>
+          <div class="merkmale">
+            <h2 style="margin-top:.5rem">${k ? `${esc(k.name)} oder ${esc(g.name)}?` : esc(g.name)}</h2>
+            ${g.verwechselt.length > 1 ? `<p class="meta">Verwechselt mit: ${g.verwechselt.map((id) => { const x = kraut(id); return x ? `<a href="#/kraeuter/${x.id}">${esc(x.name)}</a>` : ""; }).filter(Boolean).join(", ")}</p>` : ""}
+            <div class="tabelle-wrap"><table><tbody>
+              ${g.merkmale.map((mm) => `<tr><th scope="row">${esc(mm[0])}</th><td>${mm[1]}</td></tr>`).join("")}
+            </tbody></table></div>
+            <p><strong>Gift und Wirkung:</strong> ${g.gift}</p>
+            ${g.tipp ? `<p><strong>Merkregel:</strong> ${g.tipp}</p>` : ""}
+          </div>
+        </section>`;
+      }).join("")}
+    </div>`;
+
+  /* ---------- Kapitel II ---------- */
+  const steinFilter = { chakra: "", energie: "" };
+  seiten["steine"] = (id) => {
+    if (id) return steinSeite(id);
+    const chakren = window.CHAKREN || [];
+    return `
+    <div class="seite">
+      <h1>Crystal Lexicon</h1>
+      <p class="einleitung">Steine sind die Knochen der Erde. Jeder trägt eine eigene Kraft, und jeder will auf seine Weise gepflegt werden.</p>
+      <div class="filter">
+        <div class="filter-gruppe" data-sgruppe="chakra"><span>Chakra:</span>
+          ${chakren.map((c) => { const key = c.name.toLowerCase().replace("chakra", "").replace("plexus", "plexus"); return `<button type="button" data-wert="${chakraKey(c.name)}" aria-pressed="${steinFilter.chakra === chakraKey(c.name)}">${esc(c.name.replace("chakra", ""))}</button>`; }).join("")}
+        </div>
+        <div class="filter-gruppe" data-sgruppe="energie"><span>Wofür:</span>
+          ${["Schutz", "Erdung", "Liebe", "Ruhe", "Mut", "Fülle", "Klarheit", "Intuition"].map((e) => `<button type="button" data-wert="${e}" aria-pressed="${steinFilter.energie === e}">${e}</button>`).join("")}
+        </div>
+      </div>
+      <p class="anzahl" id="anzahl" aria-live="polite"></p>
+      <div class="vitrine-raster" id="raster"></div>
+    </div>`;
+  };
+  const chakraKey = (n) => ({ "Wurzelchakra": "wurzel", "Sakralchakra": "sakral", "Solarplexus": "solarplexus", "Herzchakra": "herz", "Halschakra": "hals", "Stirnchakra": "stirn", "Kronenchakra": "krone" }[n]);
+  const ENERGIE_WORTE = { Schutz: ["Schutz", "Abschirmung"], Erdung: ["Erdung"], Liebe: ["Liebe", "Herz", "Sanftmut", "Selbstannahme", "Mitgefühl", "Vergebung"], Ruhe: ["Ruhe", "Gelassenheit", "Frieden", "Schlaf", "Harmonie"], Mut: ["Mut", "Kraft", "Ausdauer", "Willenskraft", "Leidenschaft", "Lebenskraft"], Fülle: ["Fülle", "Glück", "Wachstum"], Klarheit: ["Klarheit", "Fokus", "Konzentration", "Ordnung", "Logik", "Lernen", "Wahrheit"], Intuition: ["Intuition", "Träume", "Magie", "Weisheit"] };
+
+  function steineFiltern() {
+    const raster = document.getElementById("raster");
+    if (!raster) return;
+    const t = ST.filter((s) => {
+      if (steinFilter.chakra && s.chakra !== steinFilter.chakra) return false;
+      if (steinFilter.energie) {
+        const worte = ENERGIE_WORTE[steinFilter.energie];
+        if (!s.energie.some((e) => worte.some((w) => e.includes(w)))) return false;
+      }
+      return true;
+    });
+    raster.innerHTML = t.map((s) => `<a class="vitrine" href="#/steine/${s.id}"><div class="nische"><img src="${bildSrc(s.id, "steine")}" alt="${esc(s.name)}" loading="lazy" width="360" height="480"></div><strong>${esc(s.name)}</strong><span>${esc(s.energie.slice(0, 3).join(", "))}</span></a>`).join("") || `<p class="leer">Kein Stein passt zu beiden Filtern. Nimm einen heraus.</p>`;
+    document.getElementById("anzahl").textContent = `${t.length} von ${ST.length} Steinen`;
+  }
+  function steineAktivieren() {
+    document.querySelectorAll("[data-sgruppe]").forEach((g) => {
+      g.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const gr = g.dataset.sgruppe;
+        steinFilter[gr] = steinFilter[gr] === b.dataset.wert ? "" : b.dataset.wert;
+        g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(steinFilter[gr] === x.dataset.wert)));
+        steineFiltern();
+      });
+    });
+    steineFiltern();
+  }
+
+  const PFLEGE_NAMEN = { wasser: "Wasser", salz: "Salz", sonne: "Sonne", mond: "Mondlicht", erde: "Erde", rauch: "Rauch", klang: "Klang" };
+  const pflegeWort = (v) => (v === true ? "geeignet" : v === "kurz" ? "nur kurz" : "meiden");
+  const pflegeKlasse = (v) => (v === true ? "ja" : v === "kurz" ? "" : "nein");
+
+  function steinSeite(id) {
+    const s = stein(id);
+    if (!s) return nichtGefunden();
+    const ch = (window.CHAKREN || []).find((c) => chakraKey(c.name) === s.chakra);
+    return `
+    <article class="seite">
+      <a class="zurueck" href="#/steine">Zurück zum Crystal Lexicon</a>
+      <div class="stein-kopf">
+        <figure class="stein-bild"><img src="${bildSrc(s.id, "steine")}" alt="${esc(s.name)}" width="540" height="720"><figcaption>${bildNachweis(s.id)}</figcaption></figure>
+        <div>
+          <h1>${esc(s.name)}</h1>
+          ${s.alt ? `<p class="unterzeile">auch ${esc(s.alt)}</p>` : ""}
+          <p class="einleitung">${esc(s.text)}</p>
+          <dl class="steckbrief">
+            <dt>Farbe</dt><dd>${esc(s.farbe)}</dd>
+            <dt>Chakra</dt><dd>${ch ? `<a href="#/energie">${esc(ch.name)}</a>` : "–"}</dd>
+            <dt>Element</dt><dd>${esc(s.element)}</dd>
+            <dt>Planet</dt><dd>${esc(s.planet)}</dd>
+            <dt>Sternzeichen</dt><dd><a href="#/sterne">${esc(s.zeichen.join(", "))}</a></dd>
+            <dt>Energie</dt><dd>${esc(s.energie.join(", "))}</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="abschnitt">
+        <h2>Was er bewirkt</h2>
+        ${liste(s.wirkung)}
+        <h2>Reinigen und aufladen</h2>
+        <ul class="pflege">${Object.entries(PFLEGE_NAMEN).map(([k, n]) => `<li class="${pflegeKlasse(s.pflege[k])}"><b>${n}</b><span>${pflegeWort(s.pflege[k])}</span></li>`).join("")}</ul>
+        ${s.warnung ? `<div class="warnkasten"><p>${esc(s.pflegeText)}</p></div>` : `<p>${esc(s.pflegeText)}</p>`}
+        ${window.STEINE_KEIN_WASSER.includes(s.id) ? `<p><strong>Kein direktes Edelsteinwasser.</strong> Wenn überhaupt, dann nur <a href="#/wasser">indirekt</a>.</p>` : ""}
+        <p><a href="#/reinigen">Alle Reinigungsmethoden</a></p>
+        <h2>Mit diesen Kräutern</h2>
+        ${chips(s.kraeuter, krautChip)}
+      </div>
+    </article>`;
+  }
+
+  seiten["reinigen"] = () => `
+    <div class="seite">
+      <h1>Cleansing &amp; Charging</h1>
+      <p class="einleitung">Steine nehmen auf, was um sie herum geschieht, wie ein Fell, das den Geruch des Waldes annimmt. Darum wollen sie gereinigt und neu geladen werden.</p>
+      <div class="text">
+        <h2>Wann reinigen?</h2>
+        <ul>
+          <li>Wenn ein Stein neu zu dir kommt. Er hat schon viele Pfoten berührt.</li>
+          <li>Nach Heilarbeit, Streit, Krankheit oder schweren Tagen.</li>
+          <li>Regelmäßig zu <a href="#/mond">Neumond</a> die ganze Sammlung, zu Vollmond aufladen.</li>
+          <li>Wenn ein Stein sich „schwer“, stumpf oder fremd anfühlt.</li>
+        </ul>
+      </div>
+      <h2>Reinigen</h2>
+      <div class="raster-2">${(window.REINIGUNG || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p><p class="meta">${esc(r.wann)}</p></section>`).join("")}</div>
+      <h2>Aufladen</h2>
+      <div class="raster-2">${(window.AUFLADEN || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p></section>`).join("")}</div>
+      <h2>Was verträgt welcher Stein?</h2>
+      <p class="text">Das ist keine Magie, sondern Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab.</p>
+      <div class="tabelle-wrap"><table class="dosis">
+        <thead><tr><th scope="col">Stein</th>${Object.values(PFLEGE_NAMEN).map((n) => `<th scope="col">${n}</th>`).join("")}</tr></thead>
+        <tbody>${ST.map((s) => `<tr><td><a href="#/steine/${s.id}">${esc(s.name)}</a></td>${Object.keys(PFLEGE_NAMEN).map((k) => `<td style="${s.pflege[k] === false ? "color:var(--warnung)" : ""}">${pflegeWort(s.pflege[k])}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table></div>
+    </div>`;
+
+  seiten["sterne"] = () => {
+    const aktiv = H.TIERKREIS[H.sonnenzeichen(new Date())];
+    const mondZ = H.TIERKREIS[H.lage(new Date()).zeichenIndex];
+    return `
+    <div class="seite">
+      <h1>Star Signs</h1>
+      <p class="einleitung">Die Sonne wandert durch zwölf Häuser, der Mond eilt in gut zwei Tagen durch jedes einzelne. Jedes Zeichen hat seine Steine, Kräuter, Düfte und Farben.</p>
+      <p>Die Sonne steht gerade ${imZeichen(aktiv).replace(/(\S+)$/, "<strong>$1</strong>")}, der Mond ${imZeichen(mondZ).replace(/(\S+)$/, "<strong>$1</strong>")}.</p>
+      <div class="zeichen-raster">${(window.TIERKREIS_INFO || []).map((z) => `
+        <section class="zeichen-karte ${z.name === aktiv ? "aktiv" : ""}" id="${z.name.toLowerCase()}">
+          <span class="sym" aria-hidden="true">${z.sym}&#xFE0E;</span>
+          <h3>${z.name}</h3>
+          <p class="meta">${z.daten}</p>
+          <p>${esc(z.wesen)}</p>
+          <dl>
+            <dt>Element</dt><dd>${z.element}</dd>
+            <dt>Planet</dt><dd>${z.planet}</dd>
+            <dt>Körper</dt><dd>${z.koerper}</dd>
+            <dt>Räuchern</dt><dd>${z.rauch}</dd>
+            <dt>Kerze</dt><dd>${z.kerze}</dd>
+          </dl>
+          <p class="meta" style="margin:.6rem 0 .2rem">Steine</p>${chips(z.steine, steinChip)}
+          <p class="meta" style="margin:.2rem 0 .2rem">Kräuter</p>${chips(z.kraeuter, krautChip)}
+        </section>`).join("")}</div>
+      <h2>Die vier Elemente</h2>
+      <div class="raster-2 text-voll">
+        <section class="blatt"><h3>Feuer</h3><p>Widder, Löwe, Schütze. Mut, Leidenschaft, Tatkraft. Mondtage im Feuer sind Frucht- und Samentage.</p></section>
+        <section class="blatt"><h3>Erde</h3><p>Stier, Jungfrau, Steinbock. Beständigkeit, Körper, Fülle. Mondtage in der Erde sind Wurzeltage.</p></section>
+        <section class="blatt"><h3>Luft</h3><p>Zwillinge, Waage, Wassermann. Gedanken, Worte, Beziehungen. Mondtage in der Luft sind Blütentage.</p></section>
+        <section class="blatt"><h3>Wasser</h3><p>Krebs, Skorpion, Fische. Gefühl, Intuition, Träume. Mondtage im Wasser sind Blatttage.</p></section>
+      </div>
+    </div>`;
+  };
+
+  /* Mondkalender */
+  let mondMonat = null;
+  seiten["mond"] = () => {
+    const jetzt = new Date();
+    if (!mondMonat) mondMonat = new Date(jetzt.getFullYear(), jetzt.getMonth(), 1);
+    const l = H.lage(jetzt);
+    const ph = H.phaseDesTages(jetzt);
+    const info = (window.MONDPHASEN || {})[ph.id] || {};
+    const tagart = H.TAGART[H.ELEMENT[l.zeichenIndex % 4]];
+    const naechste = H.naechstePhasen(jetzt);
+    return `
+    <div class="seite">
+      <h1>Moon Calendar</h1>
+      <p class="einleitung">Der Mond ist die große Uhr der Kräuterkundigen. Er sagt, wann man sät und erntet, reinigt und lädt, beginnt und loslässt. Alle Werte werden live für deinen Ort und deine Zeit berechnet.</p>
+      <section class="mond-jetzt" aria-labelledby="mond-heute">
+        ${H.mondSVG(l.elong, 200, ph.name)}
+        <div>
+          <h2 id="mond-heute" style="margin-top:0">${ph.name}</h2>
+          <p class="unterzeile">${ph.waca}, ${Math.round(l.licht * 100)} % beleuchtet, ${l.zunehmend ? "zunehmend" : "abnehmend"}</p>
+          <p>${esc(info.energie || "")}</p>
+          <p>Der Mond steht <a href="#/sterne">${imZeichen(H.TIERKREIS[l.zeichenIndex])}</a> (${H.ELEMENT[l.zeichenIndex % 4]}), heute ist ein <strong>${tagart}</strong>: ${esc((window.MOND_TAGE || {})[tagart] || "")}</p>
+          <p><strong>Die nächsten Mondpunkte:</strong></p>
+          <ul>${naechste.map((n) => `<li>${n.phase.name}: ${n.zeit.toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} Uhr</li>`).join("")}</ul>
+        </div>
+      </section>
+      <section aria-labelledby="mm-titel">
+        <div class="mond-navi">
+          <button type="button" id="mond-zurueck" aria-label="Voriger Monat">‹</button>
+          <h3 id="mm-titel"></h3>
+          <button type="button" id="mond-vor" aria-label="Nächster Monat">›</button>
+          <button type="button" id="mond-heute-btn">Heute</button>
+        </div>
+        <div class="mondmonat" id="mondmonat"></div>
+      </section>
+      <h2>Die acht Gesichter des Mondes</h2>
+      <div class="phasen">${H.PHASEN.map((p, i) => {
+        const x = (window.MONDPHASEN || {})[p.id] || {};
+        return `<section class="phase">${H.mondSVG(i * 45, 48, p.name)}<h3>${p.name}</h3><p class="meta">${p.waca}</p><p>${esc(x.energie || "")}</p>${liste(x.tun)}<p><strong>Kräuterarbeit:</strong> ${esc(x.kraeuter || "")}</p>${chips(x.steine, steinChip)}</section>`;
+      }).join("")}</div>
+      <h2>Mond im Tierkreis: die Pflanztage</h2>
+      <div class="raster-2">${Object.entries(window.MOND_TAGE || {}).map(([k, v]) => `<section class="blatt"><h3>${k}</h3><p>${esc(v)}</p></section>`).join("")}</div>
+      <p class="meta text">Der Mondkalender nutzt hier den tropischen Tierkreis, wie die meisten Mondkalender im Handel. Berechnet nach den Formeln von J. Meeus. Die Zeiten weichen höchstens einige Minuten ab.</p>
+    </div>`;
+  };
+
+  function mondMonatZeichnen() {
+    const box = document.getElementById("mondmonat");
+    if (!box) return;
+    const j = mondMonat.getFullYear(), m = mondMonat.getMonth();
+    document.getElementById("mm-titel").textContent = `${MONATE_LANG[m]} ${j}`;
+    const tage = new Date(j, m + 1, 0).getDate();
+    const versatz = (new Date(j, m, 1).getDay() + 6) % 7;
+    const heute = new Date();
+    let html = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map((w) => `<div class="wt">${w}</div>`).join("");
+    for (let i = 0; i < versatz; i++) html += `<div></div>`;
+    for (let d = 1; d <= tage; d++) {
+      const t = new Date(j, m, d, 12);
+      const l = H.lage(t);
+      const ph = H.phaseDesTages(t);
+      const istHeute = heute.getFullYear() === j && heute.getMonth() === m && heute.getDate() === d;
+      const haupt = ph.winkel !== undefined;
+      html += `<div class="tag ${istHeute ? "heute" : ""}"><span class="nr">${d}</span>${H.mondSVG(l.elong, 26, ph.name)}${haupt ? `<span class="ev">${ph.name}</span>` : ""}<span class="zeichen">${H.TIERKREIS[l.zeichenIndex]}</span></div>`;
+    }
+    box.innerHTML = html;
+  }
+  function mondAktivieren() {
+    const v = (d) => { mondMonat = new Date(mondMonat.getFullYear(), mondMonat.getMonth() + d, 1); mondMonatZeichnen(); };
+    document.getElementById("mond-zurueck")?.addEventListener("click", () => v(-1));
+    document.getElementById("mond-vor")?.addEventListener("click", () => v(1));
+    document.getElementById("mond-heute-btn")?.addEventListener("click", () => { const n = new Date(); mondMonat = new Date(n.getFullYear(), n.getMonth(), 1); mondMonatZeichnen(); });
+    mondMonatZeichnen();
+  }
+
+  seiten["energie"] = () => `
+    <div class="seite">
+      <h1>Energy Work</h1>
+      <p class="einleitung">Alles Lebendige schwingt: der Baum, der Bach, die Katze auf der Mauer und du. Energiearbeit heißt, diese Schwingung wahrzunehmen, zu schützen und zu lenken.</p>
+      <div class="text">${(window.ENERGIE_TEXT || "")}</div>
+      <h2>Die sieben Chakren</h2>
+      <ul class="chakren">${(window.CHAKREN || []).map((c) => `<li><span class="farbe" style="background:${c.farbe}"></span><div><h3 style="margin:0">${c.name} <span class="meta">(${c.sanskrit})</span></h3><p class="meta" style="margin:0 0 .3rem">${c.ort}</p><p style="margin:0 0 .4rem">${c.thema}</p>${chips(c.steine, steinChip)}${chips(c.kraeuter, krautChip)}</div></li>`).join("")}</ul>
+    </div>`;
+
+  seiten["raeuchern"] = () => `
+    <div class="seite">
+      <h1>Smoke &amp; Incense</h1>
+      <p class="einleitung">Rauch trägt Gebete nach oben und Schweres nach draußen. Schon unsere Ahnen räucherten Haus und Stall in den langen Nächten der Blattleere.</p>
+      <div class="text">${window.RAEUCHERN_TEXT || ""}</div>
+      <h2>Räucherwerk</h2>
+      <div class="raster-2">${(window.RAEUCHERWERK || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p class="meta">${esc(r.teil)}. ${esc(r.anlass)}</p><p>${esc(r.wirkung)}</p>${r.hinweis ? `<p class="klein"><strong>Hinweis:</strong> ${esc(r.hinweis)}</p>` : ""}${r.kraut ? chips([r.kraut], krautChip) : ""}</section>`).join("")}</div>
+      <h2>Mischungen</h2>
+      <div class="raster-2">${(window.RAEUCHERMISCHUNGEN || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p><em>${esc(r.teile)}</em></p><p>${esc(r.text)}</p></section>`).join("")}</div>
+      <h2>Die Rauhnächte</h2>
+      <p class="text">${esc(window.RAUHNAECHTE || "")}</p>
+    </div>`;
+
+  seiten["kerzen"] = () => `
+    <div class="seite">
+      <h1>Candle Magic</h1>
+      <p class="einleitung">Eine Flamme ist ein kleines Stück Sonne, das du in die Nacht holst. Die Farbe der Kerze, der Tag und die Kräuter geben ihr die Richtung.</p>
+      <h2>Die Farben</h2>
+      <div class="tabelle-wrap"><table class="dosis"><tbody>${(window.KERZENFARBEN || []).map((f) => `<tr><td style="width:2.5rem"><span style="display:inline-block;width:1.4rem;height:2.2rem;border-radius:999px 999px 3px 3px;background:${f.hex};border:1px solid var(--bogen-rand)"></span></td><td><strong>${f.farbe}</strong></td><td>${f.wirkung}</td></tr>`).join("")}</tbody></table></div>
+      <h2>Die Wochentage</h2>
+      <div class="tabelle-wrap"><table class="dosis"><thead><tr><th>Tag</th><th>Planet</th><th>Farbe</th><th>Gut für</th><th>Stein</th><th>Kraut</th></tr></thead><tbody>${(window.WOCHENTAGE || []).map((w) => `<tr><td><strong>${w.tag}</strong></td><td>${w.planet}</td><td>${w.farbe}</td><td>${w.fuer}</td><td>${steinChip(w.stein)}</td><td>${krautChip(w.kraut)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="text">${window.KERZEN_TEXT || ""}</div>
+    </div>`;
+
+  seiten["wasser"] = () => `
+    <div class="seite">
+      <h1>Sacred Waters</h1>
+      <p class="einleitung">Wasser hat ein Gedächtnis, sagen die Alten. Es nimmt das Licht des Mondes auf, die Kraft des Sturms und die Stille des Schnees.</p>
+      <div class="hinweis text"><p>Für alle Wasser gilt: saubere Gläser, frisches Wasser, abdecken gegen Insekten und Staub. Regen-, Sturm- und Schneewasser sind nur für äußere Zwecke, nie zum Trinken.</p></div>
+      <div class="raster-2">${(window.WASSER || []).map((w) => `<section class="blatt" id="${w.id}"><h3>${esc(w.name)}</h3><p class="meta">${esc(w.wann)}</p><p>${esc(w.text)}</p><p><strong>Wofür:</strong> ${esc(w.nutzen)}</p><p><strong>Haltbarkeit:</strong> ${esc(w.haltbar)}</p>${w.warnung ? `<div class="warnkasten"><p>${esc(w.warnung)}</p></div>` : ""}</section>`).join("")}</div>
+    </div>`;
+
+  seiten["rituale"] = () => `
+    <div class="seite">
+      <h1>Rituals &amp; Wheel of the Year</h1>
+      <p class="einleitung">Hier fließt alles zusammen: Kraut und Stein, Mond und Kerze, Wasser und Rauch. Ein Ritual ist nichts anderes als eine Absicht, der man eine Form gibt.</p>
+      <h2>Rituale</h2>
+      <div class="raster-2">${(window.RITUALE || []).map((r) => `<details class="blatt"><summary>${esc(r.name)}</summary><p class="meta">Mondphase: ${esc(r.mond)}. Kerze: ${esc(r.zutaten.kerze)}</p><ol>${r.schritte.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="meta">Kräuter</p>${chips(r.zutaten.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(r.zutaten.steine, steinChip)}</details>`).join("")}</div>
+      <h2>Das Jahresrad</h2>
+      <p class="text">Acht Feste teilen das Jahr: vier Sonnenfeste (Sonnwenden und Tagundnachtgleichen) und vier Mondfeste dazwischen. Jedes hat seine Kräuter.</p>
+      <div class="jahresrad">${(window.JAHRESKREIS || []).map((f) => `<section class="blatt"><h3>${f.name}</h3><p class="meta">${f.datum}, ${f.zeit}</p><p>${esc(f.bedeutung)}</p><p><strong>Brauch:</strong> ${esc(f.brauch)}</p>${chips(f.kraeuter, krautChip)}${chips(f.steine, steinChip)}</section>`).join("")}</div>
+    </div>`;
+
+  seiten["quellen"] = () => `
+    <div class="seite">
+      <h1>Sources &amp; Credits</h1>
+      <div class="text">${K1.quellen || ""}</div>
+      <h2>Bildnachweise</h2>
+      <p class="text">Alle Fotos stammen von Wikimedia Commons und stehen unter freien Lizenzen. Ein Klick führt zur Originaldatei mit vollständigen Lizenzangaben.</p>
+      <ul class="credits">${Object.entries(BILD).map(([id, b]) => {
+        const name = kraut(id)?.name || stein(id)?.name || gift(id)?.name || id;
+        return `<li><strong>${esc(name)}</strong>: ${esc(b.author || "unbekannt")}, ${esc(b.license)}, <a href="${esc(b.source)}" rel="noopener" target="_blank">Quelle</a></li>`;
+      }).join("")}</ul>
+    </div>`;
+
+  function nichtGefunden() {
+    return `<div class="seite text"><h1>Diese Seite ist verweht</h1><p>Hier liegt kein Blatt. Vielleicht hat der Wind es mitgenommen. Geh zurück zum <a href="#/">Anfang</a> oder zum <a href="#/kraeuter">Herbal Guide</a>.</p></div>`;
+  }
+
+  /* ---------- Router ---------- */
+  function route() {
+    const hash = location.hash.replace(/^#\/?/, "");
+    const [pfad, anker] = hash.split("#");
+    const [teil, id] = pfad.split("/");
+    const fn = seiten[teil] || (teil ? nichtGefunden : seiten[""]);
+    document.body.dataset.chapter = NACHT.includes(teil) ? "nacht" : "tag";
+    main.innerHTML = fn(id);
+    const seite = main.firstElementChild;
+    if (seite) seite.classList.add("neu");
+    // Navigation markieren
+    document.querySelectorAll(".register a").forEach((a) => {
+      const ziel = a.getAttribute("href").replace(/^#\/?/, "");
+      if (ziel && ziel === teil) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    register(false);
+    // Titel
+    const h1 = main.querySelector("h1");
+    document.title = h1 && teil ? `${h1.textContent.replace(/\s+/g, " ").trim()} – Nature's Secrets` : "Nature's Secrets";
+    // Seitenspezifisch
+    if (teil === "kraeuter" && !id) kraeuterAktivieren();
+    if (teil === "steine" && !id) steineAktivieren();
+    if (teil === "mond") mondAktivieren();
+    if (anker) {
+      const z = document.getElementById(anker);
+      if (z) { z.scrollIntoView(); return; }
+    }
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+
+  /* Register (mobiles Menü) */
+  const knopf = document.querySelector(".menu-knopf");
+  const reg = document.getElementById("register");
+  function register(offen) {
+    reg.classList.toggle("offen", offen);
+    knopf.setAttribute("aria-expanded", String(offen));
+  }
+  knopf.addEventListener("click", () => register(!reg.classList.contains("offen")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") register(false); });
+  document.addEventListener("click", (e) => { if (reg.classList.contains("offen") && !reg.contains(e.target) && !knopf.contains(e.target)) register(false); });
+
+  /* Kopfzeile: Jahreszeit und Mond */
+  function kopfzeile() {
+    const n = new Date();
+    const ph = H.phaseDesTages(n);
+    document.getElementById("kopf-zeit").textContent = `${H.jahreszeit(n).name}, ${ph.waca}`;
+  }
+
+  window.addEventListener("hashchange", route);
+  kopfzeile();
+  route();
+})();

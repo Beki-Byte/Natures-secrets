@@ -1,0 +1,39 @@
+# Nature's Secrets
+
+Ein interaktives Kräuter- und Steinbuch, ganz auf Deutsch, mit einem Hauch Waldkatzen-Sprache (Blattfrische, Blattgrüne, Blattfall, Blattleere).
+
+- **Chapter I: Herbal Guide.** 49 Heilkräuter mit echten Fotos, Wirkung, Dosierung, Gegenanzeigen, Blüte- und Erntezeit, Aufbewahrung, Küche und Kräuterzauber. Dazu Zubereitungen (Tee, Tinktur, Öl, Salbe, Sirup, Oxymel…), Wildkräuterküche mit Rezepten, Sammelkalender, Sammel- und Lagerwissen und die giftigen Doppelgänger.
+- **Chapter II: Stones & Energy.** 35 Steine mit Energie und Pflege, Reinigen und Aufladen, Sternzeichen, ein live berechneter Mondkalender, Energiearbeit und Chakren, Räuchern, Kerzen, Mondwasser und andere Wasser, Rituale und das Jahresrad. Alles mit den Kräutern verknüpft.
+
+## Ansehen
+
+Einfach `index.html` im Browser öffnen. Es braucht keinen Server und keinen Build-Schritt.
+
+## Veröffentlichen mit GitHub Pages
+
+1. Diesen Stand nach `main` mergen.
+2. Im Repository unter **Settings → Pages** bei „Source“ **GitHub Actions** wählen.
+3. Der Workflow `.github/workflows/pages.yml` veröffentlicht die Seite bei jedem Push auf `main`.
+
+## Aufbau
+
+| Ordner | Inhalt |
+| --- | --- |
+| `index.html` | Seitengerüst |
+| `css/style.css` | Gestaltung (Kapitel I: Herbarium bei Tag, Kapitel II: Sternenkabinett bei Nacht) |
+| `js/app.js` | Seiten und Navigation |
+| `js/himmel.js` | Mondphasen, Mond im Tierkreis, Sonnwenden (nach J. Meeus) |
+| `data/kraeuter.js`, `data/kraeuter2.js` | Die Herbarbögen |
+| `data/gift.js` | Giftige Doppelgänger |
+| `data/kapitel1.js` | Einleitung, Beschwerden, Zubereitungen, Rezepte, Sammelwissen, Quellen |
+| `data/steine.js`, `data/kapitel2.js` | Steine, Mond, Sterne, Räuchern, Kerzen, Wasser, Rituale |
+| `data/bildnachweise.json` | Lizenzangaben der Fotos (Wikimedia Commons) |
+| `research_notes/`, `reports/` | Recherche: Abgleich mit den EU-Monographien (HMPC/EMA), BfR, Kommission E |
+
+Ein neues Kraut hinzufügen: einen Eintrag in `data/kraeuter2.js` nach dem Muster der anderen ergänzen und ein Foto als `img/kraeuter/<id>.jpg` ablegen. Für die Bildnachweise den Eintrag in `data/bildnachweise.json` ergänzen und `python3 tools/bildnachweise.py` ausführen.
+
+## Quellen und Sicherheit
+
+Dosierungen und Gegenanzeigen folgen den aktuellen EU-Monographien des HMPC (Europäische Arzneimittel-Agentur), geprüft am 30.11.2026. Wo es keine gibt, stützen sie sich auf die Kommission E oder sind als Volksheilkunde gekennzeichnet. Das Buch ersetzt keine ärztliche oder pharmazeutische Beratung.
+
+Fotos: Wikimedia Commons, freie Lizenzen, Nachweise im Anhang der Seite.
