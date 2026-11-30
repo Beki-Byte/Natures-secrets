@@ -26,6 +26,8 @@
     if (!b) return "";
     return `Foto: ${esc(b.author || "unbekannt")}, ${esc(b.license || "")}, <a href="${esc(b.source)}" rel="noopener" target="_blank">Wikimedia Commons</a>`;
   };
+  const IM_ZEICHEN = { Widder:"im Widder", Stier:"im Stier", Zwillinge:"in den Zwillingen", Krebs:"im Krebs", "Löwe":"im Löwen", Jungfrau:"in der Jungfrau", Waage:"in der Waage", Skorpion:"im Skorpion", "Schütze":"im Schützen", Steinbock:"im Steinbock", Wassermann:"im Wassermann", Fische:"in den Fischen" };
+  const imZeichen = (n) => IM_ZEICHEN[n] || `im ${n}`;
   const monatsName = (m) => MONATE_LANG[m - 1];
   const monatsSpanne = (arr) => {
     if (!arr || !arr.length) return "–";
@@ -519,7 +521,7 @@
     <div class="seite">
       <h1>Star Signs</h1>
       <p class="einleitung">Die Sonne wandert durch zwölf Häuser, der Mond eilt in gut zwei Tagen durch jedes einzelne. Jedes Zeichen hat seine Steine, Kräuter, Düfte und Farben.</p>
-      <p>Die Sonne steht gerade im <strong>${aktiv}</strong>, der Mond im <strong>${mondZ}</strong>.</p>
+      <p>Die Sonne steht gerade ${imZeichen(aktiv).replace(/(\S+)$/, "<strong>$1</strong>")}, der Mond ${imZeichen(mondZ).replace(/(\S+)$/, "<strong>$1</strong>")}.</p>
       <div class="zeichen-raster">${(window.TIERKREIS_INFO || []).map((z) => `
         <section class="zeichen-karte ${z.name === aktiv ? "aktiv" : ""}" id="${z.name.toLowerCase()}">
           <span class="sym" aria-hidden="true">${z.sym}&#xFE0E;</span>
@@ -566,7 +568,7 @@
           <h2 id="mond-heute" style="margin-top:0">${ph.name}</h2>
           <p class="unterzeile">${ph.waca}, ${Math.round(l.licht * 100)} % beleuchtet, ${l.zunehmend ? "zunehmend" : "abnehmend"}</p>
           <p>${esc(info.energie || "")}</p>
-          <p>Der Mond steht im <a href="#/sterne">${H.TIERKREIS[l.zeichenIndex]}</a> (${H.ELEMENT[l.zeichenIndex % 4]}), heute ist ein <strong>${tagart}</strong>: ${esc((window.MOND_TAGE || {})[tagart] || "")}</p>
+          <p>Der Mond steht <a href="#/sterne">${imZeichen(H.TIERKREIS[l.zeichenIndex])}</a> (${H.ELEMENT[l.zeichenIndex % 4]}), heute ist ein <strong>${tagart}</strong>: ${esc((window.MOND_TAGE || {})[tagart] || "")}</p>
           <p><strong>Die nächsten Mondpunkte:</strong></p>
           <ul>${naechste.map((n) => `<li>${n.phase.name}: ${n.zeit.toLocaleString("de-DE", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} Uhr</li>`).join("")}</ul>
         </div>

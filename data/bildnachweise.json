@@ -726,5 +726,29 @@
   "author": "",
   "license": "Public domain",
   "wiki": "Rauchquarz"
+ },
+ "turmalin": {
+  "file": "img/steine/turmalin.jpg",
+  "commons": "Schorl tourmaline 7.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Schorl_tourmaline_7.jpg",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "wiki": "Schörl"
+ },
+ "mondstein": {
+  "file": "img/steine/mondstein.jpg",
+  "commons": "Moonstone (iridescent sodic feldspar) 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Moonstone_(iridescent_sodic_feldspar)_1.jpg",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "wiki": "Mondstein"
+ },
+ "lapislazuli": {
+  "file": "img/steine/lapislazuli.jpg",
+  "commons": "Lapis_lazuli_block.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lapis_lazuli_block.jpg",
+  "author": "",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Lapislazuli"
  }
 }
