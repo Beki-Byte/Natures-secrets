@@ -2,12 +2,12 @@
 window.KAPITEL1 = {
 
 einleitung: `
-<p>Komm näher, junge Heilerschülerin, junger Heilerschüler, und setz dich zu mir ans Feuer. Der Wind streicht durch die Farne, und draußen zieht die Nacht ihre Kreise. Lange habe ich darauf gewartet, dass jemand kommt, dem ich dieses Buch weitergeben kann.</p>
+<p>Komm näher, junge Heilerschülerin, junger Heilerschüler, und setz dich zu mir ans Feuer. Der Wind streicht durch die Farne, und über uns funkelt das Silbervlies, wo die Krieger des SternenClans über uns wachen. Lange habe ich darauf gewartet, dass jemand kommt, dem ich dieses Buch weitergeben kann.</p>
 <p>Was du in den Pfoten hältst, ist das Wissen vieler Blattfrischen und Blattleeren. Es erzählt, welches Kraut den Husten löst und welches den Schlaf bringt, wann die Holunderblüte duftet und wann die Hagebutte reif ist, wie man aus Ringelblumen eine Salbe rührt und aus Löwenzahn einen Salat, der nach Sonne schmeckt. Und es erzählt von dem, was hinter den Pflanzen liegt: von Steinen, die Kraft speichern, vom Mond, der die Zeit misst, vom Rauch, der reinigt, und von Wasser, das Licht trinkt.</p>
-<p>Eines aber musst du mir versprechen, bevor du das erste Blatt umschlägst: Pflücke nie, was du nicht sicher kennst. Für jedes Heilkraut wächst irgendwo ein Schatten, der ihm ähnelt, und mancher Schatten tötet. Eine gute Heilerin erkennt man nicht daran, wie viel sie sammelt, sondern daran, was sie stehen lässt.</p>
-<p>Nimm von jeder Pflanze nur so viel, wie du brauchst, und lass genug für die Bienen, die Vögel und die nächste Blattfrische. Bedanke dich bei der Erde. Und wenn ein Leiden größer ist als dein Wissen, dann schick die Kranken zu den Zweibeinern mit ihren weißen Kitteln. Auch das ist Heilkunst.</p>
-<p>Das erste Kapitel gehört den Kräutern, dem Tag und der Sonne. Das zweite gehört den Steinen, der Nacht und dem Mond. Geh langsam. Das Wissen läuft dir nicht davon.</p>
-<p class="gruss">Möge dein Pfad immer von Kräutern gesäumt sein.</p>`,
+<p>Eines aber musst du mir versprechen, bevor du das erste Blatt umschlägst: Pflücke nie, was du nicht sicher kennst. Für jedes Heilkraut wächst irgendwo ein Schatten, der ihm ähnelt, und mancher Schatten schickt dich schneller zum SternenClan, als dir lieb ist. Eine gute Heilerin erkennt man nicht daran, wie viel sie sammelt, sondern daran, was sie stehen lässt.</p>
+<p>Nimm von jeder Pflanze nur so viel, wie du brauchst, und lass genug für die Bienen, die Vögel und die nächste Blattfrische. Bedanke dich bei der Erde und beim SternenClan. Und wenn ein Leiden größer ist als dein Wissen, dann schick die Kranken zu den Zweibeinern mit ihren weißen Kitteln. Auch das ist Heilkunst.</p>
+<p>Das erste Kapitel gehört den Kräutern, dem Tag und der Sonne. Das zweite gehört den Steinen, der Nacht und dem Mond, und dem Himmel, an dem der SternenClan leuchtet. Geh langsam. Das Wissen läuft dir nicht davon.</p>
+<p class="gruss">Möge der SternenClan deinen Weg erleuchten.</p>`,
 
 beschwerden: {
   erkaeltung: { name:"Erkältung und Fieber", text:"Schweißtreibende Blütentees am Abend, heiß getrunken, danach ins Bett. Bei Fieber über 39 °C, das länger als drei Tage anhält, bei Atemnot oder starkem Krankheitsgefühl gehört man zum Arzt.", mischung:"Holunderblüten und Lindenblüten zu gleichen Teilen, 2 TL auf eine große Tasse, 10 Minuten abgedeckt ziehen lassen, so heiß wie möglich trinken." },
