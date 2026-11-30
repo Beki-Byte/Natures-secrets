@@ -23,7 +23,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Frisch in Tabouleh, Joghurtsoßen, Obstsalat, Limonade, Schokolade und zu Lamm.", ideen:["Minz-Limonade mit Zitrone","Joghurt-Minz-Dip","Erbsensuppe mit Minze"], passt:["Lamm","Erbsen","Joghurt","Obst","Schokolade","Getränke"]},
   zubereitung:["aufguss","tinktur"],
   verwechslung:[],
-  magie:"Ein Kraut des Merkur und der Luft. Es klärt den Geist, bringt Geld (Minzblätter im Geldbeutel) und Erfolg auf Reisen. Pfefferminztee vor dem Lernen hilft beim Behalten.",
   quelle:"EMA/HMPC/572705/2014 (Menthae piperitae folium, Revision 1)" },
 
 { id:"melisse", name:"Zitronenmelisse", latein:"Melissa officinalis", familie:"Lippenblütler (Lamiaceae)", alias:["Melisse","Herztrost","Bienenkraut"], teil:"Blätter",
@@ -45,7 +44,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Frisch in Obstsalat, Bowle, Limonade, Kräuterquark, Salat und zu Fisch. Nicht mitkochen, sonst verfliegt das Aroma.", ideen:["Melissen-Limonade","Erdbeeren mit Melisse","Melissenpesto"], passt:["Obst","Fisch","Salat","Getränke","Desserts"]},
   zubereitung:["aufguss","tinktur","bad"],
   verwechslung:[],
-  magie:"Ein Kraut der Venus, des Mondes und der Bienen. Es heilt Liebeskummer, bringt Freundschaft und macht fröhlich. Paracelsus nannte sie das Lebenselixier. In der Nähe der Bienenstöcke gepflanzt, halten die Bienen ihrem Stock die Treue.",
   quelle:"EMA/HMPC/196745/2012 (Melissae folium)" },
 
 { id:"salbei", name:"Echter Salbei", latein:"Salvia officinalis", familie:"Lippenblütler (Lamiaceae)", alias:["Gartensalbei","Königssalbei"], teil:"Blätter",
@@ -70,7 +68,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Zu Pasta mit brauner Butter, Saltimbocca, Kürbis, Leber, Gnocchi und Bohnen. Kurz in Butter gebraten werden die Blätter knusprig.", ideen:["Salbeibutter zu Gnocchi","Salbeiblätter im Teig (Mäuschen)","Kürbis mit Salbei"], passt:["Pasta","Kürbis","Kalb","Leber","Bohnen"]},
   zubereitung:["aufguss","tinktur","umschlag","oxymel"],
   verwechslung:[],
-  magie:"Das große Reinigungskraut. Sein Name kommt von „salvare“, heilen und retten. Salbeirauch reinigt Räume, Steine und die Aura. Ein Salbeiblatt, auf das man einen Wunsch schreibt und unter das Kissen legt, soll ihn in Erfüllung gehen lassen. Er schenkt Weisheit und ein langes Leben.",
   quelle:"EMA/HMPC/277152/2015 (Salviae officinalis folium, Revision 1); HMPC Public Statement zu Thujon" },
 
 { id:"thymian", name:"Echter Thymian", latein:"Thymus vulgaris", familie:"Lippenblütler (Lamiaceae)", alias:["Gartenthymian","Kuttelkraut","Römischer Quendel"], teil:"Kraut (Blätter und Blüten)",
@@ -94,7 +91,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Zu Kartoffeln, Tomaten, Pilzen, Lamm, Hähnchen, Eintöpfen, Bohnen und in die Kräuter der Provence. Darf lange mitgaren.", ideen:["Thymiankartoffeln","Thymian-Honig","Kräuter der Provence"], passt:["Kartoffeln","Tomaten","Lamm","Geflügel","Pilze","Bohnen"]},
   zubereitung:["aufguss","sirup","oxymel","tinktur","bad"],
   verwechslung:[],
-  magie:"Ein Kraut des Mutes. Ritterinnen und Ritter bekamen Tücher mit gestickten Thymianzweigen. Unter dem Kopfkissen vertreibt er Albträume, im Rauch reinigt er Krankenzimmer. Feen sollen in Thymianpolstern tanzen.",
   quelle:"EMA/HMPC/342332/2013 (Thymi herba)" },
 
 { id:"lavendel", name:"Echter Lavendel", latein:"Lavandula angustifolia", familie:"Lippenblütler (Lamiaceae)", alias:["Lavendula","Speik"], teil:"Blüten",
@@ -117,7 +113,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Sehr sparsam! In Shortbread, Lavendelzucker, Honig, Eis, Limonade und in Kräutern der Provence. Zu viel schmeckt nach Seife.", ideen:["Lavendelzucker","Lavendel-Shortbread","Lavendellimonade"], passt:["Gebäck","Honig","Lamm","Desserts","Getränke"]},
   zubereitung:["aufguss","oelauszug","tinktur","bad"],
   verwechslung:[],
-  magie:"Ein Kraut des Merkur, der Luft und des Friedens. Lavendel im Kopfkissen bringt Schlaf, im Kleiderschrank vertreibt er Motten und böse Gedanken. Sein Rauch reinigt sanft, ein Lavendelbad bei Vollmond öffnet für Liebe und Hellsicht.",
   quelle:"EMA/HMPC/734125/2010 (Lavandulae flos)" },
 
 { id:"rosmarin", name:"Rosmarin", latein:"Salvia rosmarinus (Rosmarinus officinalis)", familie:"Lippenblütler (Lamiaceae)", alias:["Meertau","Kranzkraut","Brautkraut"], teil:"Blätter (Nadeln)",
@@ -140,7 +135,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Zu Kartoffeln, Lamm, Wild, Geflügel, Focaccia, Tomatensoße und gegrilltem Gemüse. Darf lange mitgaren.", ideen:["Rosmarinkartoffeln","Focaccia mit Rosmarin","Rosmarinsalz","Rosmarin-Zitronen-Limonade"], passt:["Kartoffeln","Lamm","Wild","Brot","Ofengemüse"]},
   zubereitung:["aufguss","bad","oelauszug","tinktur","oxymel"],
   verwechslung:[],
-  magie:"Das Kraut der Erinnerung und der Treue. Bräute trugen Rosmarinkränze, Trauernde warfen Zweige ins Grab. Rosmarin schützt das Haus, reinigt (er wurde in Krankenzimmern verbrannt) und schärft den Geist. Unter dem Kissen vertreibt er böse Träume.",
   quelle:"EMA/HMPC/513940/2021 (Rosmarini folium, Revision 1)" },
 
 { id:"fenchel", name:"Fenchel", latein:"Foeniculum vulgare", familie:"Doldenblütler (Apiaceae)", alias:["Bitterfenchel","Süßfenchel","Brotsamen"], teil:"Früchte (Samen)",
@@ -164,7 +158,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Samen ins Brot, zu Fisch, Schweinebraten, Kohl und in Currys. Das Fenchelgrün wie Dill zu Fisch und Salat. Die Knolle (Gemüsefenchel) roh oder geschmort.", ideen:["Fenchelbrot","Fisch mit Fenchelgrün","Gemüsefenchel aus dem Ofen"], passt:["Brot","Fisch","Schwein","Kohl","Orangen"]},
   zubereitung:["aufguss","sirup"],
   verwechslung:[{gift:"schierling", text:"Wilder Fenchel und andere Doldenblütler können mit Schierling verwechselt werden. Fenchel duftet eindeutig nach Anis. Nur aus dem Garten oder der Apotheke."}],
-  magie:"Ein Kraut des Merkur und des Schutzes. In der Johannisnacht über die Tür gehängt, hält er böse Geister ab. Fenchelsamen im Schlüsselloch sollen Gespenster aussperren. Er schenkt Mut und Stärke.",
   quelle:"EMA/HMPC/372841/2016 und EMA/HMPC/372839/2016 (Foeniculi fructus, Revision 1); HMPC Public Statement zu Estragol" },
 
 { id:"kuemmel", name:"Kümmel", latein:"Carum carvi", familie:"Doldenblütler (Apiaceae)", alias:["Wiesenkümmel","Feldkümmel","Brotkümmel"], teil:"Früchte (Samen)",
@@ -185,7 +178,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"In Brot, Sauerkraut, Kohl, Kartoffeln, Gulasch, Käse und Schweinebraten. Junge Blätter und Wurzeln sind ebenfalls essbar.", ideen:["Kümmelkartoffeln","Krautsalat mit Kümmel","Kümmelbrot"], passt:["Kohl","Kartoffeln","Brot","Schwein","Käse"]},
   zubereitung:["aufguss","tinktur"],
   verwechslung:[{gift:"schierling", text:"Wilder Kümmel wächst auf Wiesen neben Schierling und Hundspetersilie. Die Samen duften eindeutig nach Kümmel, das Kraut nur schwach."},{gift:"hundspetersilie", text:"glänzende Blattunterseite und hängender „Bart“ unter den Döldchen."}],
-  magie:"Ein Kraut der Treue. Kümmel im Geldbeutel schützt vor Dieben, Kümmel im Brot hält Liebende zusammen. Hühner und Tauben, die Kümmel fressen, sollen nicht weglaufen.",
   quelle:"EMA/HMPC/715092/2013 (Carvi fructus)" },
 
 { id:"anis", name:"Anis", latein:"Pimpinella anisum", familie:"Doldenblütler (Apiaceae)", alias:["Süßer Kümmel","Brotsamen"], teil:"Früchte (Samen)",
@@ -206,10 +198,9 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"In Weihnachtsgebäck (Springerle, Anisplätzchen), Brot, Kompott, Rotkohl und Fischsuppe.", ideen:["Anisplätzchen","Birnenkompott mit Anis","Anis im Brot"], passt:["Gebäck","Brot","Obst","Rotkohl"]},
   zubereitung:["aufguss","sirup"],
   verwechslung:[{gift:"schierling", text:"Wie bei allen Doldenblütlern: Anis nur aus dem Garten oder der Apotheke. Er duftet eindeutig süß nach Anis."}],
-  magie:"Ein Kraut des Schutzes und der Jugend. Anis im Kopfkissen vertreibt Albträume, Anis im Bad soll vor dem bösen Blick schützen.",
   quelle:"EMA/HMPC/321184/2012 (Anisi fructus)" },
 
-{ id:"baerlauch", name:"Bärlauch", latein:"Allium ursinum", familie:"Amaryllisgewächse (Amaryllidaceae)", alias:["Wilder Knoblauch","Waldknoblauch","Hexenzwiebel"], teil:"Blätter, Knospen, Blüten",
+{ id:"baerlauch", name:"Bärlauch", latein:"Allium ursinum", familie:"Amaryllisgewächse (Amaryllidaceae)", alias:["Wilder Knoblauch","Waldknoblauch"], teil:"Blätter, Knospen, Blüten",
   status:"Keine Arzneimittel-Monographie. Nahrungspflanze. BfR-Warnungen zu Verwechslungen.", standort:"Feuchte, schattige Laub- und Auwälder, oft in großen Teppichen",
   waca:"Wenn der Bär aus dem Winterschlaf erwacht, frisst er ihn als Erstes, so sagt man. Sein Duft erfüllt im Frühling ganze Wälder. Aber zwischen ihm wachsen die tödlichsten Schatten.",
   kurz:"Ein wildes Frühlingsgemüse mit Knoblauchduft. Tödliche Verwechslungsgefahr mit Maiglöckchen, Herbstzeitlose und Aronstab!",
@@ -225,7 +216,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Roh als Pesto, in Kräuterbutter, Quark, Spätzle, Suppe, Risotto. Knospen in Essig als Kapern, Blüten im Salat. Nicht lange kochen.", ideen:["Bärlauchpesto","Bärlauchbutter","Bärlauch-Spätzle","Bärlauchsuppe","Bärlauchkapern"], passt:["Nudeln","Kartoffeln","Quark","Brot","Eier","Suppen"]},
   zubereitung:[],
   verwechslung:[{gift:"maigloeckchen", text:"zwei Blätter, die sich am Grund tütenartig umfassen, glänzende Unterseite, kein Knoblauchgeruch."},{gift:"herbstzeitlose", text:"stiellose Blätter in einer Rosette, oft mit Samenkapsel in der Mitte. Tödlich, kein Gegengift."},{gift:"aronstab", text:"pfeilförmige Blätter mit netzartigen Adern."}],
-  magie:"Ein Kraut des Mars, der Kraft und des Schutzes. Er vertreibt Hexen und Vampire wie sein Bruder, der Knoblauch. Wer im Frühling Bärlauch isst, holt sich die Kraft des erwachenden Bären.",
   quelle:"BfR-Presseinformationen zu Bärlauch-Verwechslungen (2023, 2025)" },
 
 { id:"oregano", name:"Oregano (Dost)", latein:"Origanum vulgare", familie:"Lippenblütler (Lamiaceae)", alias:["Wilder Majoran","Wohlgemut","Dost"], teil:"Blühendes Kraut",
@@ -244,7 +234,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Auf Pizza, in Tomatensoße, zu Pasta, Bohnen, Gegrilltem, Feta und Ofengemüse. Getrocknet würzt er stärker als frisch.", ideen:["Tomatensoße","Kräuteröl (getrocknet)","Griechischer Salat"], passt:["Tomaten","Pizza","Bohnen","Feta","Lamm","Ofengemüse"]},
   zubereitung:["aufguss","oxymel"],
   verwechslung:[],
-  magie:"Ein Kraut der Freude und des Glücks. Hochzeitspaare im alten Griechenland trugen Oreganokränze. Auf Gräbern gepflanzt, schenkt er den Toten Frieden. Er gehört in den Kräuterbuschen.",
   quelle:"Volksheilkunde" },
 
 { id:"ingwer", name:"Ingwer", latein:"Zingiber officinale", familie:"Ingwergewächse (Zingiberaceae)", alias:["Ingber","Imber"], teil:"Wurzelstock (Rhizom)",
@@ -267,10 +256,9 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Frisch gerieben in Currys, Wok-Gerichte, Suppen, Marinaden, Lebkuchen und Limonade.", ideen:["Ingwer-Zitronen-Tee mit Honig","Ingwer-Shots","Kürbissuppe mit Ingwer","Lebkuchen"], passt:["Kürbis","Möhren","Fisch","Huhn","Reis","Gebäck"]},
   zubereitung:["abkochung","sirup","oxymel"],
   verwechslung:[],
-  magie:"Ein Kraut des Mars und des Feuers. Es beschleunigt jeden Zauber, gibt Mut und Leidenschaft und lockt Erfolg an. Ein Stück Ingwer in der Tasche soll vor Erkältung und schlechter Laune schützen.",
   quelle:"EMA/HMPC/885789/2022 (Zingiberis rhizoma, Revision 1)" },
 
-{ id:"baldrian", name:"Echter Baldrian", latein:"Valeriana officinalis", familie:"Geißblattgewächse (Caprifoliaceae)", alias:["Katzenkraut","Stinkwurz","Hexenkraut"], teil:"Wurzel",
+{ id:"baldrian", name:"Echter Baldrian", latein:"Valeriana officinalis", familie:"Geißblattgewächse (Caprifoliaceae)", alias:["Katzenkraut","Stinkwurz"], teil:"Wurzel",
   status:"HMPC-Monographie (EMA/HMPC/150848/2015): Extrakte allgemein anerkannt, Tee traditionell", standort:"Feuchte Wiesen, Gräben, Waldränder, Gärten",
   waca:"Seine Wurzel riecht nach altem Fell und macht jede Katze verrückt. Den Zweibeinern aber schenkt sie tiefen Schlaf.",
   kurz:"Bei nervöser Anspannung und Einschlafstörungen. Wirkt erst nach regelmäßiger Anwendung über einige Wochen voll.",
@@ -290,7 +278,6 @@ window.KRAEUTER.push(
   kueche:{essbar:false, text:"Kein Küchenkraut.", ideen:[], passt:[]},
   zubereitung:["aufguss","tinktur","bad"],
   verwechslung:[{gift:"wasserschierling", text:"Baldrian hat gefiederte Blätter und rosa-weiße Blütenschirme, die an Doldenblütler erinnern. Er riecht an der Wurzel aber unverwechselbar."}],
-  magie:"Ein Kraut der Venus und des Schlafs. Es schützt vor Unwetter und bösen Geistern („Baldrian, Dost und Dill, kann die Hex nicht, wie sie will“). Katzen werden von seiner Wurzel magisch angezogen. Baldrian im Liebessäckchen soll Streit zwischen Liebenden schlichten.",
   quelle:"EMA/HMPC/150848/2015 Corr. 1 (Valerianae radix)" },
 
 { id:"engelwurz", name:"Echte Engelwurz", latein:"Angelica archangelica", familie:"Doldenblütler (Apiaceae)", alias:["Angelika","Brustwurz","Heiligenbitter"], teil:"Wurzel",
@@ -311,7 +298,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Junge Stängel werden kandiert (Angelika in Marzipan und Stollen). Die Wurzel aromatisiert Kräuterliköre wie Chartreuse.", ideen:["Kandierte Angelika","Engelwurzlikör"], passt:["Gebäck","Liköre"]},
   zubereitung:["aufguss","abkochung","tinktur"],
   verwechslung:[{gift:"wasserschierling", text:"gekammerter Wurzelstock mit gelbem Saft, wächst im Wasser."},{gift:"schierling", text:"rot gefleckter Stängel, Mäusegeruch."},{gift:"baerenklau", text:"riesig, rot gefleckte, borstige Stängel, phototoxischer Saft."},{gift:"eisenhut", text:"blaue Helmblüten, handförmige Blätter, gleicher feuchter Standort."}],
-  magie:"Das große Schutzkraut der Engel. Ihre Wurzel wurde gegen Pest, Hexerei und Unheil getragen. Als Räucherwerk vertreibt sie dunkle Energien und gibt Kraft in Zeiten der Schwäche, besonders in den Rauhnächten.",
   quelle:"Kommission E (Angelicae radix); BfR und Giftinformationszentren zu Doldenblütler-Verwechslungen" },
 
 { id:"beinwell", name:"Echter Beinwell", latein:"Symphytum officinale", familie:"Raublattgewächse (Boraginaceae)", alias:["Wallwurz","Schwarzwurz","Comfrey"], teil:"Wurzel, Kraut (nur äußerlich)",
@@ -333,7 +319,6 @@ window.KRAEUTER.push(
   kueche:{essbar:false, text:"<strong>Nicht essen.</strong> Alte Rezepte für frittierte Beinwellblätter („Beinwellschnitzel“) sind wegen der Pyrrolizidinalkaloide nicht zu empfehlen.", ideen:[], passt:[]},
   zubereitung:[],
   verwechslung:[{gift:"fingerhut", text:"Fingerhutblätter sind weich und gekerbt, Beinwellblätter rau und ganzrandig, ihr Blattgrund läuft am Stängel herab. Es sind Vergiftungen durch Beinwell-„Tee“ dokumentiert, der in Wahrheit Fingerhut war."}],
-  magie:"Ein Kraut des Saturn und der Erde. Es schützt Reisende, wenn man es ins Gepäck legt, und hält Geld zusammen. Die Wurzel wurde in Schutzamulette eingenäht.",
   quelle:"EMA/HMPC/572846/2009 Corr. 1 (Symphyti radix); HMPC Public Statement zu Pyrrolizidinalkaloiden (EMA/HMPC/893108/2011 Rev. 1); BfR zu PA" },
 
 { id:"hopfen", name:"Echter Hopfen", latein:"Humulus lupulus", familie:"Hanfgewächse (Cannabaceae)", alias:["Hopfenzapfen","Bierhopfen"], teil:"Zapfen (weibliche Blütenstände)",
@@ -357,7 +342,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Die jungen Triebspitzen im Frühling („Hopfenspargel“) sind eine Delikatesse, wie Spargel zubereitet.", ideen:["Hopfenspargel mit Butter","Hopfensprossen-Omelett"], passt:["Eier","Butter","Spargelgerichte"]},
   zubereitung:["aufguss","tinktur"],
   verwechslung:[],
-  magie:"Ein Kraut des Mars und des Schlafs. Das Hopfenkissen ist der älteste Schlafzauber. Hopfen im Traumsäckchen schenkt ruhige, heilende Träume.",
   quelle:"EMA/HMPC/682384/2013 (Lupuli flos, Revision 1)" },
 
 { id:"eibisch", name:"Echter Eibisch", latein:"Althaea officinalis", familie:"Malvengewächse (Malvaceae)", alias:["Samtpappel","Heilwurz","Ibischwurz"], teil:"Wurzel, Blätter",
@@ -381,7 +365,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Aus dem Wurzelschleim wurden früher die ersten Marshmallows gemacht (englisch: Marsh Mallow, Sumpf-Malve). Junge Blätter in Salat und Suppe.", ideen:["Blätter in der Gemüsesuppe"], passt:["Suppen"]},
   zubereitung:["kaltauszug","sirup"],
   verwechslung:[],
-  magie:"Ein Kraut der Venus, des Mondes und des Schutzes. Eibisch auf dem Altar zieht gute Geister an. Er stärkt die Fähigkeit, Geister und Ahnen wahrzunehmen.",
   quelle:"EMA/HMPC/436679/2015 (Althaeae radix)" },
 
 { id:"brombeere", name:"Brombeere", latein:"Rubus fruticosus agg.", familie:"Rosengewächse (Rosaceae)", alias:["Kratzbeere","Brame"], teil:"Blätter, Früchte",
@@ -395,12 +378,11 @@ window.KRAEUTER.push(
   gegen:["Keine bekannt."],
   schwanger:"Keine Daten zur Arznei. Die Beeren sind ein Lebensmittel.",
   bluete:[5,6,7,8], ernte:[4,5,6,8,9],
-  sammeln:"Junge, hellgrüne Blätter im April bis Juni. Beeren im August und September, wenn sie tiefschwarz und weich sind. Nach alter Sage spuckt der Teufel am 29. September auf die Brombeeren, danach soll man keine mehr pflücken.",
+  sammeln:"Junge, hellgrüne Blätter im April bis Juni. Beeren im August und September, wenn sie tiefschwarz und weich sind. Nach Ende September werden sie oft wässrig und schimmeln leicht.",
   lagerung:"Blätter schattig trocknen. Für einen milderen Haustee die Blätter vorher fermentieren (anwelken, rollen, in feuchtem Tuch 2 bis 3 Tage ruhen lassen, dann trocknen).",
   kueche:{essbar:true, text:"Beeren frisch, als Marmelade, Gelee, Kompott, Saft, Kuchen und Likör. Blätter als milder Haustee.", ideen:["Brombeermarmelade","Brombeer-Crumble","Brombeerlikör"], passt:["Desserts","Joghurt","Wild","Kuchen"]},
   zubereitung:["aufguss"],
   verwechslung:[],
-  magie:"Ein Kraut der Venus und des Schutzes. Unter einem Brombeerbogen hindurchzukriechen soll von Krankheiten heilen. Die Beeren sind das Erntegeschenk zu Lughnasadh. Brombeerranken um das Haus halten böse Geister fern.",
   quelle:"Kommission E (Rubi fruticosi folium)" },
 
 { id:"himbeere", name:"Himbeere", latein:"Rubus idaeus", familie:"Rosengewächse (Rosaceae)", alias:["Hindbeere","Waldhimbeere"], teil:"Blätter, Früchte",
@@ -422,7 +404,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Früchte frisch, als Marmelade, Sirup, Essig und in Desserts. Blätter für milden Haustee.", ideen:["Himbeeressig","Himbeersirup","Himbeerblätter im Haustee"], passt:["Desserts","Salat-Dressing","Joghurt"]},
   zubereitung:["aufguss","sirup"],
   verwechslung:[],
-  magie:"Ein Kraut der Venus, der Liebe und der Frauen. Himbeerzweige über der Tür halten wandernde Geister fern. Die Früchte sind eine Liebesgabe.",
   quelle:"EMA/HMPC/44211/2012 (Rubi idaei folium)" },
 
 { id:"birke", name:"Hänge-Birke", latein:"Betula pendula", familie:"Birkengewächse (Betulaceae)", alias:["Weißbirke","Sandbirke"], teil:"Junge Blätter",
@@ -444,7 +425,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Ganz junge Blätter im Salat. Birkensaft im März und April als frühlingsfrisches Getränk.", ideen:["Junge Birkenblätter im Salat","Birkensaft"], passt:["Salat","Getränke"]},
   zubereitung:["aufguss"],
   verwechslung:[],
-  magie:"Der Baum des Neubeginns und der Reinigung. Birkenreisig kehrt das Alte aus (der Hexenbesen ist aus Birke). Zu Beltane und Pfingsten schmückt man Häuser mit Birkenzweigen. Die Birke steht für Imbolc und das erste Licht.",
   quelle:"EMA/HMPC/573241/2014 (Betulae folium)" },
 
 { id:"heidelbeere", name:"Heidelbeere", latein:"Vaccinium myrtillus", familie:"Heidekrautgewächse (Ericaceae)", alias:["Blaubeere","Schwarzbeere","Bickbeere"], teil:"Getrocknete Früchte",
@@ -467,7 +447,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Frisch, als Kompott, Marmelade, Kuchen, Pfannkuchen (Heidelbeerdatschi) und Saft.", ideen:["Heidelbeerpfannkuchen","Heidelbeerkompott","Heidelbeerkuchen"], passt:["Desserts","Pfannkuchen","Joghurt","Wild"]},
   zubereitung:["abkochung"],
   verwechslung:[{gift:"rauschbeere", text:"innen hell, Blätter blaugrün und ganzrandig."},{gift:"tollkirsche", text:"hohe Staude, einzelne, kirschgroße glänzende Beeren mit grünem Stern."}],
-  magie:"Ein Kraut des Mondes und des Schutzes. Heidelbeeren unter der Fußmatte sollen ungebetene Gäste fernhalten. Ihr Saft färbt die Tinte für Schutzzeichen.",
   quelle:"EMA/HMPC/678995/2013 (Myrtilli fructus siccus)" },
 
 { id:"sonnenhut", name:"Purpur-Sonnenhut", latein:"Echinacea purpurea", familie:"Korbblütler (Asteraceae)", alias:["Echinacea","Roter Sonnenhut","Igelkopf"], teil:"Frisches blühendes Kraut (Presssaft)",
@@ -490,7 +469,6 @@ window.KRAEUTER.push(
   kueche:{essbar:false, text:"Kein Küchenkraut. Die Blütenblätter sind essbar, aber kaum aromatisch.", ideen:[], passt:[]},
   zubereitung:["tinktur","salbe"],
   verwechslung:[],
-  magie:"Ein Kraut der Stärke und des Schutzes. Es verstärkt jeden Zauber, den man ihm anvertraut. Als Opfergabe für die Geister des Ortes wurde es von den Plains-Völkern verwendet.",
   quelle:"EMA/HMPC/48704/2014 Corr. 1 (Echinaceae purpureae herba recens)" },
 
 { id:"mariendistel", name:"Mariendistel", latein:"Silybum marianum", familie:"Korbblütler (Asteraceae)", alias:["Frauendistel","Christi Krone","Milchdistel"], teil:"Früchte (Samen)",
@@ -514,7 +492,6 @@ window.KRAEUTER.push(
   kueche:{essbar:true, text:"Früher wurden die jungen Blätter (entstachelt) und die Blütenböden wie Artischocken gegessen. Gemahlene Samen über Müsli.", ideen:["Gemahlene Samen im Müsli"], passt:["Müsli"]},
   zubereitung:["aufguss"],
   verwechslung:[],
-  magie:"Ein Kraut der Mutter, des Schutzes und der Reinigung. Sie wehrt Schlangen und böse Geister ab. Ihre Stacheln stehen für Schutz, ihr Milchsaft für Fürsorge.",
   quelle:"EMA/HMPC/294187/2013 (Silybi mariani fructus)" },
 
 { id:"goldrute", name:"Echte Goldrute", latein:"Solidago virgaurea", familie:"Korbblütler (Asteraceae)", alias:["Heidnisch Wundkraut","Gülden Wundkraut"], teil:"Blühendes Kraut",
@@ -537,6 +514,5 @@ window.KRAEUTER.push(
   kueche:{essbar:false, text:"Kein Küchenkraut. Die Blüten färben Wolle goldgelb.", ideen:[], passt:[]},
   zubereitung:["aufguss","tinktur"],
   verwechslung:[{gift:"kreuzkraut", text:"Greiskraut hat flache, schirmförmige Blütenstände. Goldrute trägt ihre kleinen Körbchen in langen Rispen."}],
-  magie:"Ein Kraut des Goldes und der Wünschelrute. Wo sie plötzlich wächst, soll ein Schatz verborgen sein. Goldrute in der Tasche lockt Geld und Glück an.",
   quelle:"EMEA/HMPC/285758/2007 (Solidaginis virgaureae herba)" }
 );

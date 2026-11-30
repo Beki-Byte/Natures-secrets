@@ -101,7 +101,7 @@ rezepte: [
     schritte:["Löwenzahnblätter waschen, in Streifen schneiden. Wer es milder mag, legt sie 20 Minuten in lauwarmes Wasser.","Dressing aus Öl, Essig, Honig, Salz und Pfeffer verrühren.","Blätter mit Vogelmiere und dem Dressing mischen.","Mit Ei oder Brotwürfeln anrichten und mit Gänseblümchen bestreuen."],
     kraeuter:["loewenzahn","gaensebluemchen","vogelmiere"] },
   { name:"Brennnesselsuppe", zeit:"Blattfrische, 30 Minuten", menge:"für 4",
-    text:"Die Suppe der Kräuterhexen: grün, kräftig und voller Eisen.",
+    text:"Die Suppe der Heilerinnen: grün, kräftig und voller Eisen.",
     zutaten:["4 Handvoll junge Brennnesselspitzen (mit Handschuhen pflücken)","1 Zwiebel, 2 mehligkochende Kartoffeln","1 EL Butter, 1 l Gemüsebrühe","100 ml Sahne, Salz, Pfeffer, Muskat"],
     schritte:["Brennnesseln waschen, die Stängel entfernen.","Zwiebel in Butter glasig dünsten, gewürfelte Kartoffeln dazugeben, mit Brühe ablöschen und 15 Minuten kochen.","Brennnesseln hinzufügen und 3 Minuten mitkochen. Beim Erhitzen verlieren sie ihr Brennen.","Pürieren, Sahne einrühren, mit Salz, Pfeffer und Muskat abschmecken."],
     kraeuter:["brennnessel","giersch"] },
@@ -258,7 +258,7 @@ sammeln: `
 <tr><td>Eingefrorene Kräuter</td><td>etwa 6 bis 12 Monate</td></tr>
 </tbody></table></div>
 
-<h2>Was eine Kräuterhexe sonst noch weiß</h2>
+<h2>Was eine Heilerin sonst noch weiß</h2>
 <ul>
 <li><strong>Das Kräuterbuch führen:</strong> Notiere, was du wann und wo gesammelt hast, wie du es zubereitet hast und wie es gewirkt hat. Das ist dein eigenes Herbarium.</li>
 <li><strong>Ein Herbarium anlegen:</strong> Pflanzen zwischen Zeitungspapier in einem schweren Buch zwei bis drei Wochen pressen, auf Karton kleben und beschriften. So lernst du sie wirklich kennen.</li>

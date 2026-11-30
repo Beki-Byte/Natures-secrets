@@ -64,7 +64,7 @@
   }
 
   /* ---------- Kapitel-Zuordnung ---------- */
-  const NACHT = ["steine", "reinigen", "sterne", "mond", "energie", "raeuchern", "kerzen", "wasser", "rituale"];
+  const NACHT = ["steine", "reinigen", "sterne", "mond", "energie", "raeuchern", "kerzen", "wasser", "rituale", "jahr"];
 
   /* ---------- Seiten ---------- */
   const seiten = {};
@@ -111,7 +111,7 @@
         <a class="tuer nacht" href="#/steine">
           <span class="kap">Chapter II</span>
           <h2>Stones &amp; Energy</h2>
-          <p>${ST.length} Steine und ihre Kräfte, Sternzeichen, Mondkalender, Energiearbeit, Räuchern, Kerzen, Mondwasser und Rituale mit den Kräutern aus Kapitel I.</p>
+          <p>${ST.length} Steine und ihre Kräfte, Sternzeichen, Mondkalender, Energiearbeit, Räuchern, Kerzen, Mondwasser und das Kräuterjahr, alles verbunden mit den Kräutern aus Kapitel I.</p>
         </a>
       </section>
     </div>`;
@@ -268,12 +268,11 @@
           ${liste(k.kueche.ideen)}
           ${k.kueche.passt?.length ? `<p><strong>Passt zu:</strong> ${esc(k.kueche.passt.join(", "))}</p>` : ""}` : ""}
 
-        <h2>Im Kräuterzauber</h2>
-        ${absatz(k.magie)}
+        ${passendeSteine.length || zeichen.length || raeuchern || rituale.length ? `<h2>Kräuter und Steine</h2>` : ""}
         ${passendeSteine.length ? `<p>Passende Steine:</p>${chips(passendeSteine, steinChip)}` : ""}
         ${zeichen.length ? `<p>Kraut der Sternzeichen <a href="#/sterne">${esc(zeichen.join(", "))}</a>.</p>` : ""}
-        ${raeuchern ? `<p>Als Räucherwerk: ${esc(raeuchern.wirkung)} <a href="#/raeuchern">Mehr zum Räuchern</a>.</p>` : ""}
-        ${rituale.length ? `<p>Verwendet in den Ritualen: ${rituale.map((r) => `<a href="#/rituale">${esc(r.name)}</a>`).join(", ")}.</p>` : ""}
+        ${raeuchern ? `<p>Zum Räuchern: ${esc(raeuchern.wirkung)} <a href="#/raeuchern">Mehr zum Räuchern</a>.</p>` : ""}
+        ${rituale.length ? `<p>Verwendet in: ${rituale.map((r) => `<a href="#/jahr">${esc(r.name)}</a>`).join(", ")}.</p>` : ""}
 
         <p class="quelle">Quellen: ${esc(k.quelle || "")}</p>
       </div>
@@ -418,7 +417,7 @@
     </div>`;
   };
   const chakraKey = (n) => ({ "Wurzelchakra": "wurzel", "Sakralchakra": "sakral", "Solarplexus": "solarplexus", "Herzchakra": "herz", "Halschakra": "hals", "Stirnchakra": "stirn", "Kronenchakra": "krone" }[n]);
-  const ENERGIE_WORTE = { Schutz: ["Schutz", "Abschirmung"], Erdung: ["Erdung"], Liebe: ["Liebe", "Herz", "Sanftmut", "Selbstannahme", "Mitgefühl", "Vergebung"], Ruhe: ["Ruhe", "Gelassenheit", "Frieden", "Schlaf", "Harmonie"], Mut: ["Mut", "Kraft", "Ausdauer", "Willenskraft", "Leidenschaft", "Lebenskraft"], Fülle: ["Fülle", "Glück", "Wachstum"], Klarheit: ["Klarheit", "Fokus", "Konzentration", "Ordnung", "Logik", "Lernen", "Wahrheit"], Intuition: ["Intuition", "Träume", "Magie", "Weisheit"] };
+  const ENERGIE_WORTE = { Schutz: ["Schutz", "Abschirmung"], Erdung: ["Erdung"], Liebe: ["Liebe", "Herz", "Sanftmut", "Selbstannahme", "Mitgefühl", "Vergebung"], Ruhe: ["Ruhe", "Gelassenheit", "Frieden", "Schlaf", "Harmonie"], Mut: ["Mut", "Kraft", "Ausdauer", "Willenskraft", "Leidenschaft", "Lebenskraft"], Fülle: ["Fülle", "Glück", "Wachstum"], Klarheit: ["Klarheit", "Fokus", "Konzentration", "Ordnung", "Logik", "Lernen", "Wahrheit"], Intuition: ["Intuition", "Träume", "Weisheit"] };
 
   function steineFiltern() {
     const raster = document.getElementById("raster");
@@ -507,7 +506,7 @@
       <h2>Aufladen</h2>
       <div class="raster-2">${(window.AUFLADEN || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p></section>`).join("")}</div>
       <h2>Was verträgt welcher Stein?</h2>
-      <p class="text">Das ist keine Magie, sondern Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab.</p>
+      <p class="text">Das ist reine Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab.</p>
       <div class="tabelle-wrap"><table class="dosis">
         <thead><tr><th scope="col">Stein</th>${Object.values(PFLEGE_NAMEN).map((n) => `<th scope="col">${n}</th>`).join("")}</tr></thead>
         <tbody>${ST.map((s) => `<tr><td><a href="#/steine/${s.id}">${esc(s.name)}</a></td>${Object.keys(PFLEGE_NAMEN).map((k) => `<td style="${s.pflege[k] === false ? "color:var(--warnung)" : ""}">${pflegeWort(s.pflege[k])}</td>`).join("")}</tr>`).join("")}</tbody>
@@ -639,39 +638,44 @@
       <div class="raster-2">${(window.RAEUCHERWERK || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p class="meta">${esc(r.teil)}. ${esc(r.anlass)}</p><p>${esc(r.wirkung)}</p>${r.hinweis ? `<p class="klein"><strong>Hinweis:</strong> ${esc(r.hinweis)}</p>` : ""}${r.kraut ? chips([r.kraut], krautChip) : ""}</section>`).join("")}</div>
       <h2>Mischungen</h2>
       <div class="raster-2">${(window.RAEUCHERMISCHUNGEN || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p><em>${esc(r.teile)}</em></p><p>${esc(r.text)}</p></section>`).join("")}</div>
-      <h2>Die Rauhnächte</h2>
-      <p class="text">${esc(window.RAUHNAECHTE || "")}</p>
     </div>`;
 
   seiten["kerzen"] = () => `
     <div class="seite">
-      <h1>Candle Magic</h1>
-      <p class="einleitung">Eine Flamme ist ein kleines Stück Sonne, das du in die Nacht holst. Die Farbe der Kerze, der Tag und die Kräuter geben ihr die Richtung.</p>
-      <h2>Die Farben</h2>
-      <div class="tabelle-wrap"><table class="dosis"><tbody>${(window.KERZENFARBEN || []).map((f) => `<tr><td style="width:2.5rem"><span style="display:inline-block;width:1.4rem;height:2.2rem;border-radius:999px 999px 3px 3px;background:${f.hex};border:1px solid var(--bogen-rand)"></span></td><td><strong>${f.farbe}</strong></td><td>${f.wirkung}</td></tr>`).join("")}</tbody></table></div>
-      <h2>Die Wochentage</h2>
-      <div class="tabelle-wrap"><table class="dosis"><thead><tr><th>Tag</th><th>Planet</th><th>Farbe</th><th>Gut für</th><th>Stein</th><th>Kraut</th></tr></thead><tbody>${(window.WOCHENTAGE || []).map((w) => `<tr><td><strong>${w.tag}</strong></td><td>${w.planet}</td><td>${w.farbe}</td><td>${w.fuer}</td><td>${steinChip(w.stein)}</td><td>${krautChip(w.kraut)}</td></tr>`).join("")}</tbody></table></div>
+      <h1>Candles &amp; Stones</h1>
+      <p class="einleitung">Eine Flamme ist ein kleines Stück Sonne, das du in die Nacht holst. Neben einem Stein bringt sie Farben und Kristalle zum Leuchten, und mit dem richtigen Duft wird aus einem Abend ein Wohlfühlabend.</p>
+      <h2>Welche Kerze passt zu welchem Stein</h2>
+      <p class="text">Drei Farben pro Stein, die neben ihm schön aussehen. Stell den Stein etwa eine Handbreit neben die Flamme, nie direkt daneben, damit er nicht heiß wird.</p>
+      <div class="raster-2">${(window.KERZE_STEIN || []).map((p) => { const st = stein(p.stein); return `<section class="blatt kerzenpaar">
+        <div class="kp-kopf">${st ? `<img src="${bildSrc(st.id, "steine")}" alt="${esc(st.name)}" loading="lazy" width="96" height="96">` : ""}<h3>${st ? `<a href="#/steine/${st.id}">${esc(st.name)}</a>` : ""}</h3></div>
+        <ul class="kp-farben">${p.kerzen.map(([n, hex]) => `<li><span class="kerze" style="background:${hex}"></span>${esc(n)}</li>`).join("")}</ul>
+        <p>${esc(p.text)}</p></section>`; }).join("")}</div>
+      <h2>Was Farben ausstrahlen</h2>
+      <div class="tabelle-wrap"><table class="dosis"><tbody>${(window.KERZENFARBEN || []).map((f) => `<tr><td style="width:2.5rem"><span class="kerze" style="background:${f.hex}"></span></td><td><strong>${f.farbe}</strong></td><td>${f.wirkung}</td></tr>`).join("")}</tbody></table></div>
+      <h2>Duftkerzen</h2>
+      <p class="text">Duftpaare aus Kräutern und Blüten, jeweils mit einem Stein, der gut dazu aussieht.</p>
+      <div class="raster-2">${(window.DUFTKERZEN || []).map((d) => `<section class="blatt"><h3>${esc(d.name)}</h3><p class="meta">${esc(d.duft)}</p><p>${esc(d.text)}</p>${chips([d.stein], steinChip)}</section>`).join("")}</div>
       <div class="text">${window.KERZEN_TEXT || ""}</div>
     </div>`;
 
   seiten["wasser"] = () => `
     <div class="seite">
-      <h1>Sacred Waters</h1>
-      <p class="einleitung">Wasser hat ein Gedächtnis, sagen die Alten. Es nimmt das Licht des Mondes auf, die Kraft des Sturms und die Stille des Schnees.</p>
+      <h1>Moon &amp; Sun Waters</h1>
+      <p class="einleitung">Wasser nimmt das Licht des Mondes auf, die Wärme der Sonne und die Frische von Regen und Schnee.</p>
       <div class="hinweis text"><p>Für alle Wasser gilt: saubere Gläser, frisches Wasser, abdecken gegen Insekten und Staub. Regen-, Sturm- und Schneewasser sind nur für äußere Zwecke, nie zum Trinken.</p></div>
       <div class="raster-2">${(window.WASSER || []).map((w) => `<section class="blatt" id="${w.id}"><h3>${esc(w.name)}</h3><p class="meta">${esc(w.wann)}</p><p>${esc(w.text)}</p><p><strong>Wofür:</strong> ${esc(w.nutzen)}</p><p><strong>Haltbarkeit:</strong> ${esc(w.haltbar)}</p>${w.warnung ? `<div class="warnkasten"><p>${esc(w.warnung)}</p></div>` : ""}</section>`).join("")}</div>
     </div>`;
 
-  seiten["rituale"] = () => `
+  seiten["jahr"] = () => `
     <div class="seite">
-      <h1>Rituals &amp; Wheel of the Year</h1>
-      <p class="einleitung">Hier fließt alles zusammen: Kraut und Stein, Mond und Kerze, Wasser und Rauch. Ein Ritual ist nichts anderes als eine Absicht, der man eine Form gibt.</p>
-      <h2>Rituale</h2>
-      <div class="raster-2">${(window.RITUALE || []).map((r) => `<details class="blatt"><summary>${esc(r.name)}</summary><p class="meta">Mondphase: ${esc(r.mond)}. Kerze: ${esc(r.zutaten.kerze)}</p><ol>${r.schritte.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="meta">Kräuter</p>${chips(r.zutaten.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(r.zutaten.steine, steinChip)}</details>`).join("")}</div>
-      <h2>Das Jahresrad</h2>
-      <p class="text">Acht Feste teilen das Jahr: vier Sonnenfeste (Sonnwenden und Tagundnachtgleichen) und vier Mondfeste dazwischen. Jedes hat seine Kräuter.</p>
-      <div class="jahresrad">${(window.JAHRESKREIS || []).map((f) => `<section class="blatt"><h3>${f.name}</h3><p class="meta">${f.datum}, ${f.zeit}</p><p>${esc(f.bedeutung)}</p><p><strong>Brauch:</strong> ${esc(f.brauch)}</p>${chips(f.kraeuter, krautChip)}${chips(f.steine, steinChip)}</section>`).join("")}</div>
+      <h1>The Herbal Year</h1>
+      <p class="einleitung">Hier fließt alles zusammen: Kraut und Stein, Mond und Kerze, Wasser und Rauch. Durch die vier Jahreszeiten und mit kleinen Anwendungen, die Körper und Seele guttun.</p>
+      <h2>Das Kräuterjahr</h2>
+      <div class="jahresrad">${(window.JAHRESKREIS || []).map((f) => `<section class="blatt"><h3>${f.name}</h3><p class="meta">${f.datum}, ${f.zeit}</p><p>${esc(f.bedeutung)}</p><p><strong>Was jetzt zu tun ist:</strong> ${esc(f.brauch)}</p><p class="meta">Kräuter</p>${chips(f.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(f.steine, steinChip)}</section>`).join("")}</div>
+      <h2>Wohlfühl-Anwendungen</h2>
+      <div class="raster-2">${(window.RITUALE || []).map((r) => `<details class="blatt"><summary>${esc(r.name)}</summary><p class="meta">Passende Mondphase: ${esc(r.mond)}. Kerze: ${esc(r.zutaten.kerze)}</p><ol>${r.schritte.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="meta">Kräuter</p>${chips(r.zutaten.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(r.zutaten.steine, steinChip)}</details>`).join("")}</div>
     </div>`;
+  seiten["rituale"] = seiten["jahr"];
 
   seiten["quellen"] = () => `
     <div class="seite">

@@ -2,8 +2,8 @@
 
 Ein interaktives Kräuter- und Steinbuch, ganz auf Deutsch, mit einem Hauch Waldkatzen-Sprache (Blattfrische, Blattgrüne, Blattfall, Blattleere).
 
-- **Chapter I: Herbal Guide.** 49 Heilkräuter mit echten Fotos, Wirkung, Dosierung, Gegenanzeigen, Blüte- und Erntezeit, Aufbewahrung, Küche und Kräuterzauber. Dazu Zubereitungen (Tee, Tinktur, Öl, Salbe, Sirup, Oxymel…), Wildkräuterküche mit Rezepten, Sammelkalender, Sammel- und Lagerwissen und die giftigen Doppelgänger.
-- **Chapter II: Stones & Energy.** 35 Steine mit Energie und Pflege, Reinigen und Aufladen, Sternzeichen, ein live berechneter Mondkalender, Energiearbeit und Chakren, Räuchern, Kerzen, Mondwasser und andere Wasser, Rituale und das Jahresrad. Alles mit den Kräutern verknüpft.
+- **Chapter I: Herbal Guide.** 49 Heilkräuter mit echten Fotos, Wirkung, Dosierung, Gegenanzeigen, Blüte- und Erntezeit, Aufbewahrung, Küche und passenden Steinen. Dazu Zubereitungen (Tee, Tinktur, Öl, Salbe, Sirup, Oxymel…), Wildkräuterküche mit Rezepten, Sammelkalender, Sammel- und Lagerwissen und die giftigen Doppelgänger.
+- **Chapter II: Stones & Energy.** 35 Steine mit Energie und Pflege, Reinigen und Aufladen, Sternzeichen, ein live berechneter Mondkalender, Energiearbeit und Chakren, Räuchern, Kerzen und Steine (Farbpaare, Duftkerzen), Mond- und Sonnenwasser, das Kräuterjahr und Wohlfühl-Anwendungen. Alles mit den Kräutern verknüpft.
 
 ## Ansehen
 
@@ -26,7 +26,7 @@ Einfach `index.html` im Browser öffnen. Es braucht keinen Server und keinen Bui
 | `data/kraeuter.js`, `data/kraeuter2.js` | Die Herbarbögen |
 | `data/gift.js` | Giftige Doppelgänger |
 | `data/kapitel1.js` | Einleitung, Beschwerden, Zubereitungen, Rezepte, Sammelwissen, Quellen |
-| `data/steine.js`, `data/kapitel2.js` | Steine, Mond, Sterne, Räuchern, Kerzen, Wasser, Rituale |
+| `data/steine.js`, `data/kapitel2.js` | Steine, Mond, Sterne, Räuchern, Kerzen, Wasser, Kräuterjahr |
 | `data/bildnachweise.json` | Lizenzangaben der Fotos (Wikimedia Commons) |
 | `research_notes/`, `reports/` | Recherche: Abgleich mit den EU-Monographien (HMPC/EMA), BfR, Kommission E |
 

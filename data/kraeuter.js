@@ -22,7 +22,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter wie Spinat: in Suppen, Quiche, Smoothies, Pesto, als Chips. Gekocht, gedünstet oder gehackt verlieren sie ihr Brennen. Geröstete Samen sind ein nussiger Topping.", ideen:["Brennnesselsuppe","Brennnessel-Spinat mit Kartoffeln","Brennnesselchips","Samen über Müsli und Salat"], passt:["Kartoffeln","Eier","Käse","Reis","Suppen"]},
   zubereitung:["aufguss","tinktur"],
   verwechslung:[{name:"Taubnessel", text:"ungiftig und essbar, brennt nicht und hat Lippenblüten. Keine gefährliche Verwechslung."}],
-  magie:"Ein Kraut des Mars und des Feuers. Die Brennnessel schützt, wehrt Unheil ab und gibt Mut. Ein Säckchen Brennnessel unter der Türschwelle soll Unfrieden fernhalten. Im Schutzzauber wird sie mit Schafgarbe kombiniert.",
   quelle:"EMA/HMPC/508015/2007 (Urticae folium); BfR; Volksheilkunde zu Speisezwecken" },
 
 { id:"loewenzahn", name:"Löwenzahn", latein:"Taraxacum officinale", familie:"Korbblütler (Asteraceae)", alias:["Pusteblume","Kuhblume","Butterblume","Bettseicher"], teil:"Wurzel mit Kraut, Blätter, Blüten",
@@ -48,7 +47,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter roh im Salat, ältere kurz gedünstet. Blütenknospen in Essig wie Kapern. Blüten in Sirup, Gelee und Salat. Geröstete Wurzel als Kaffee-Ersatz.", ideen:["Löwenzahnsalat mit Ei und Speck","Löwenzahnhonig (Blütensirup)","Löwenzahnkapern","Löwenzahnwurzelkaffee"], passt:["Salat","Eier","Kartoffeln","Speck","Senf-Dressing"]},
   zubereitung:["abkochung","aufguss","tinktur","sirup"],
   verwechslung:[{name:"Ferkelkraut, Habichtskraut, Pippau", text:"ähneln mit Rosette und gelber Blüte, sind aber ebenfalls ungiftig. Löwenzahn erkennt man am hohlen, unverzweigten Stängel mit weißem Milchsaft und nur einer Blüte pro Stängel."}],
-  magie:"Ein Kraut der Sonne und des Luftelements. Die Pusteblume trägt Wünsche in den Wind: Wer alle Samen mit einem Atemzug fortbläst, dessen Wunsch geht in Erfüllung. Löwenzahntee vor einem Ritual soll die Intuition wecken.",
   quelle:"EMA/HMPC/212895/2008 Corr 1; EMA/HMPC/475726/2020 (Taraxaci radix)" },
 
 { id:"spitzwegerich", name:"Spitzwegerich", latein:"Plantago lanceolata", familie:"Wegerichgewächse (Plantaginaceae)", alias:["Lungenblattl","Schlangenzunge"], teil:"Blätter",
@@ -71,7 +69,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter fein geschnitten in Salat, Quark und Kräuterbutter. Die Blütenknospen schmecken nach Champignons, kurz in Butter gebraten.", ideen:["Spitzwegerich-Knospen in Butter","Hustensirup mit Honig","Blätter fein gehackt im Wildkräuterquark"], passt:["Salat","Quark","Pilzgerichte","Suppen"]},
   zubereitung:["aufguss","kaltauszug","sirup","umschlag","salbe"],
   verwechslung:[{name:"Junge Herbstzeitlose", text:"Junge Blätter in der Rosette können an Spitzwegerich erinnern. Spitzwegerich hat deutlich längsgerippte, schmale Blätter mit 3 bis 7 parallelen Hauptnerven, die beim Abreißen fadenartig herausziehen."}],
-  magie:"Ein Kraut der Wanderer und des Schutzes auf Reisen. Ein Blatt im Schuh soll vor Müdigkeit bewahren. Er gehört zu den neun Kräutern des angelsächsischen Neunkräutersegens.",
   quelle:"EMA/HMPC/887979/2022 (Plantaginis lanceolatae folium, Revision 1)" },
 
 { id:"breitwegerich", name:"Breitwegerich", latein:"Plantago major", familie:"Wegerichgewächse (Plantaginaceae)", alias:["Wegtritt","Rippenkraut"], teil:"Blätter",
@@ -91,7 +88,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter in Suppen und Gemüse. Die zähen Blattnerven vorher herausziehen.", ideen:["Wildkräutersuppe","Blätter in der Gemüsepfanne"], passt:["Suppen","Gemüse"]},
   zubereitung:["umschlag","salbe","aufguss"],
   verwechslung:[],
-  magie:"Ein Schutzkraut für die Reise und gegen Erschöpfung. In Nordamerika hieß er „White Man's Foot“, weil er sich mit den Siedlern ausbreitete.",
   quelle:"Volksheilkunde; Lexika der Phytotherapie (keine Monographie)" },
 
 { id:"schafgarbe", name:"Gemeine Schafgarbe", latein:"Achillea millefolium", familie:"Korbblütler (Asteraceae)", alias:["Augenbraue der Venus","Achilleskraut","Grundheil","Bauchwehkraut"], teil:"Blühendes Kraut",
@@ -116,7 +112,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter sehr fein gehackt als würzig-bitteres Kraut in Quark, Kräuterbutter und Salat. Nur sparsam verwenden.", ideen:["Kräuterbutter","Wildkräuterquark","Ein paar Blüten im Kräuterlikör"], passt:["Quark","Kartoffeln","Fleisch","Kräuterbutter"]},
   zubereitung:["aufguss","tinktur","umschlag","bad"],
   verwechslung:[{gift:"schierling", text:"Doldenblütler mit weißen Dolden sehen von weitem ähnlich aus. Schafgarbe hat aber Korbblüten (viele winzige Körbchen) und fein gefiederte, „tausendblättrige“ Blätter."}],
-  magie:"Benannt nach Achilles, der mit ihr die Wunden seiner Krieger heilte. Ein Kraut der Venus, der Liebe und der Weissagung. Die Stängel werden im chinesischen I Ging zum Orakeln verwendet. Unter dem Kopfkissen soll sie den zukünftigen Liebsten im Traum zeigen.",
   quelle:"EMA/HMPC/376416/2019 (Millefolii herba, Revision 1)" },
 
 { id:"gaensebluemchen", name:"Gänseblümchen", latein:"Bellis perennis", familie:"Korbblütler (Asteraceae)", alias:["Maßliebchen","Tausendschön","Augenblümchen"], teil:"Blüten, Blätter",
@@ -134,7 +129,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Blüten und junge Blätter roh in Salat, auf Butterbrot, Quark und Suppen. Knospen in Essig als falsche Kapern.", ideen:["Löwenzahnsalat mit Gänseblümchen","Gänseblümchen-Kapern","Blütenbutter"], passt:["Salat","Butterbrot","Quark","Desserts"]},
   zubereitung:["aufguss","salbe"],
   verwechslung:[],
-  magie:"Ein Kraut der Unschuld, der Kinder und der Liebe. „Er liebt mich, er liebt mich nicht…“ Ein Kranz aus Gänseblümchen soll Kinder vor bösen Geistern schützen. Wer im Frühling das erste Gänseblümchen findet, dem wird das Jahr glücken.",
   quelle:"Volksheilkunde" },
 
 { id:"giersch", name:"Giersch", latein:"Aegopodium podagraria", familie:"Doldenblütler (Apiaceae)", alias:["Geißfuß","Zipperleinskraut","Dreiblatt"], teil:"Junge Blätter",
@@ -153,7 +147,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Roh in Salat, Pesto, Kräuterquark, oder wie Spinat gedünstet. Junge Stängel schmecken nach Möhre.", ideen:["Giersch-Spinat","Gierschpesto","Giersch-Quiche","Gierschlimonade"], passt:["Kartoffeln","Eier","Nudeln","Suppen","Quark"]},
   zubereitung:["aufguss"],
   verwechslung:[{gift:"schierling", text:"Schierling hat runde, gefleckte Stängel, fein gefiederte Blätter und riecht nach Mäuseurin. Giersch: dreikantiger Stängel, keine Flecken, Petersilien-Möhren-Duft."},{gift:"hundspetersilie", text:"glänzende Blattunterseite, „Bart“ unter den Döldchen, unangenehmer Geruch."}],
-  magie:"Ein Kraut der Beharrlichkeit und der Erde. In der Nähe des Hauses gepflanzt, soll er die Familie zusammenhalten. Der Name „Geißfuß“ kommt von der Blattform.",
   quelle:"Volksheilkunde; Fleischhauer u. a. (Essbare Wildpflanzen) als Lektüreempfehlung; BfR zu Doldenblütler-Verwechslungen" },
 
 { id:"vogelmiere", name:"Vogelmiere", latein:"Stellaria media", familie:"Nelkengewächse (Caryophyllaceae)", alias:["Hühnerdarm","Sternmiere","Mäusedarm"], teil:"Kraut",
@@ -172,12 +165,11 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Schmeckt nach jungem Mais oder Erbsen. Roh in Salat, auf Brot, in Smoothies.", ideen:["Wildkräuterquark","Vogelmiere-Salat","Auf Butterbrot mit Salz"], passt:["Salat","Brot","Quark","Smoothies"]},
   zubereitung:["umschlag"],
   verwechslung:[{name:"Acker-Gauchheil", text:"leicht giftig. Vierkantiger, kahler Stängel ohne Haarlinie, orangerote (manchmal blaue) Blüten. Vogelmiere hat weiße Sternblüten und die Haarlinie."}],
-  magie:"Ein Kraut des Mondes, der Treue und der Liebe. Als Futter für die Hühner und Singvögel wurde sie geschätzt, und den Vögeln soll man immer etwas übrig lassen.",
   quelle:"Volksheilkunde" },
 
 { id:"gundermann", name:"Gundermann", latein:"Glechoma hederacea", familie:"Lippenblütler (Lamiaceae)", alias:["Gundelrebe","Erdefeu","Donnerrebe"], teil:"Blühendes Kraut",
   status:"Keine HMPC-Monographie. Volksheilkunde.", standort:"Hecken, Waldränder, feuchte Wiesen, Gärten",
-  waca:"Er kriecht wie ein Efeu über den Boden und duftet herb. Die Alten setzten sich einen Kranz aus Gundermann auf, um Hexen zu erkennen.",
+  waca:"Er kriecht wie ein Efeu über den Boden und duftet herb. Früher würzten die Zweibeiner damit sogar ihr Bier.",
   kurz:"Ein kräftiges Würzkraut der alten Küche, traditionell bei Erkältung und schlecht heilenden Wunden. Nur in kleinen Mengen.",
   wirkung:["Volksheilkunde: bei Husten und Verschleimung","Äußerlich bei schlecht heilenden Wunden und Ekzemen","Bitter und verdauungsfördernd"],
   beschwerden:["husten","magen"],
@@ -192,7 +184,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Würzig, leicht minzig-bitter. Sehr sparsam in Kräuterbutter, Quark, Suppen und Gründonnerstagssuppe. Früher zum Bierbrauen verwendet.", ideen:["Gundermann-Kräuterbutter","Gründonnerstagssuppe","Ein paar Blüten im Salat"], passt:["Kräuterbutter","Quark","Suppen","Kartoffeln"]},
   zubereitung:["aufguss"],
   verwechslung:[],
-  magie:"Ein starkes Schutzkraut. Wer in der Walpurgisnacht einen Gundermannkranz trägt, soll die Hexen erkennen können. Er gehört in den Kräuterbuschen zu Mariä Himmelfahrt.",
   quelle:"Volksheilkunde; Hinweise zur Giftigkeit für Tiere aus veterinärmedizinischer Literatur" },
 
 { id:"frauenmantel", name:"Frauenmantel", latein:"Alchemilla vulgaris agg.", familie:"Rosengewächse (Rosaceae)", alias:["Taublatt","Marienmantel","Sinau"], teil:"Kraut zur Blütezeit",
@@ -211,7 +202,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter mild, etwas herb, im Salat oder in Suppen.", ideen:["Wildkräutersalat","Frauenmanteltee mit Schafgarbe"], passt:["Salat","Suppen"]},
   zubereitung:["aufguss","umschlag"],
   verwechslung:[],
-  magie:"Ein Kraut der Venus und der Großen Mutter. Sein gefalteter Mantel schützt Frauen in allen Lebenszeiten. Der Tau aus seinen Blättern ist das Himmelswasser der Alchemisten und gehört in jedes Schönheitsritual.",
   quelle:"Kommission E (Alchemillae herba, 1986); Volksheilkunde" },
 
 { id:"schachtelhalm", name:"Acker-Schachtelhalm", latein:"Equisetum arvense", familie:"Schachtelhalmgewächse (Equisetaceae)", alias:["Zinnkraut","Katzenschwanz","Pferdeschwanz"], teil:"Grüne, sterile Sommertriebe",
@@ -234,10 +224,9 @@ window.KRAEUTER = [
   kueche:{essbar:false, text:"Kein Küchenkraut. Die jungen, braunen Sporentriebe wurden in Notzeiten gegessen, das ist aber nicht zu empfehlen.", ideen:[], passt:[]},
   zubereitung:["aufguss","abkochung","umschlag","bad"],
   verwechslung:[{gift:"sumpfschachtelhalm", text:"Beim Acker-Schachtelhalm ist das unterste Glied der Seitenäste länger als die Scheide am Hauptstängel. Beim Sumpf-Schachtelhalm ist es kürzer."}],
-  magie:"Ein Kraut des Saturn und der Ausdauer. Er verbindet mit dem uralten Wissen der Erde. Zinnkraut wurde verwendet, um Kessel und Ritualgefäße zu reinigen.",
   quelle:"EMA/HMPC/278091/2015 (Equiseti herba); Uni Bayreuth und KIT zur Unterscheidung" },
 
-{ id:"johanniskraut", name:"Echtes Johanniskraut", latein:"Hypericum perforatum", familie:"Johanniskrautgewächse (Hypericaceae)", alias:["Herrgottsblut","Sonnwendkraut","Hexenkraut","Tüpfel-Johanniskraut"], teil:"Blühendes Kraut, Blüten",
+{ id:"johanniskraut", name:"Echtes Johanniskraut", latein:"Hypericum perforatum", familie:"Johanniskrautgewächse (Hypericaceae)", alias:["Herrgottsblut","Sonnwendkraut","Tüpfel-Johanniskraut"], teil:"Blühendes Kraut, Blüten",
   status:"HMPC-Monographie, Revision 1 (EMA/HMPC/7695/2021): traditionelle Anwendung (Tee, Öl), allgemein anerkannt (Extrakte bei Depression)", standort:"Sonnige Wiesen, Waldlichtungen, Böschungen",
   waca:"Es trägt die Sonne der längsten Tage in sich. Zerreibst du seine Blüten, färben sie deine Pfoten rot wie Blut.",
   kurz:"Bei vorübergehender geistiger Erschöpfung und nervöser Unruhe. Als Rotöl für Haut, kleine Wunden und Sonnenbrand. Mit ernsten Wechselwirkungen.",
@@ -260,7 +249,6 @@ window.KRAEUTER = [
   zubereitung:["aufguss","oelauszug","tinktur","umschlag","salbe"],
   rezept:"<strong>Johanniskraut-Rotöl:</strong> Frische Blüten und Knospen einen Tag anwelken lassen, locker in ein Glas füllen und mit Olivenöl bedecken. Mit einem Tuch abdecken (nicht fest verschließen) und 4 bis 6 Wochen in die Sonne stellen, bis das Öl tiefrot ist. Abseihen und dunkel lagern. Für Massagen, bei Verspannungen und kleinen Hautreizungen, nicht vor Sonnenbädern.",
   verwechslung:[{gift:"kreuzkraut", text:"Jakobs-Greiskraut hat Korbblüten mit vielen Zungenblüten. Johanniskraut hat fünf Blütenblätter mit schwarzen Pünktchen, und seine Blüten färben die Finger rot."},{name:"Andere Johanniskräuter", text:"Geflecktes oder Kanten-Johanniskraut haben kaum Öldrüsen und vierkantige Stängel und sind weniger wirksam."}],
-  magie:"Das Sonnwendkraut. Es vertreibt Dämonen, Blitz und Schwermut (lateinisch hieß es „fuga daemonum“, Teufelsflucht). In der Johannisnacht über das Feuer gesprungen oder als Kranz getragen, soll es vor Unglück schützen. Ein Bündel über der Tür hält Unheil fern.",
   quelle:"EMA/HMPC/7695/2021 (Hyperici herba, Revision 1)" },
 
 { id:"kamille", name:"Echte Kamille", latein:"Matricaria chamomilla (M. recutita)", familie:"Korbblütler (Asteraceae)", alias:["Feldkamille","Mutterkraut","Hermel"], teil:"Blütenköpfchen",
@@ -288,7 +276,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Blüten in Desserts, Sirup, Gelee und als Teegetränk. Kamillensirup über Pfannkuchen.", ideen:["Kamillengelee","Kamillen-Panna-Cotta","Kamillenlimonade mit Honig"], passt:["Desserts","Honig","Milchreis"]},
   zubereitung:["aufguss","umschlag","bad","oelauszug","salbe"],
   verwechslung:[{gift:"hundskamille", text:"Bei der Hundskamille ist der Blütenboden gefüllt, sie riecht kaum oder unangenehm. Blüte durchschneiden und riechen!"}],
-  magie:"Ein Kraut der Sonne, des Friedens und des Geldes. Spieler wuschen sich die Hände in Kamillentee, um Glück zu haben. Ein Kamillenkranz über der Wiege beruhigt Kinder. Mit Kamille streut man Frieden in ein Haus nach Streit.",
   quelle:"EMA/HMPC/55843/2011 (Matricariae flos)" },
 
 { id:"ringelblume", name:"Ringelblume", latein:"Calendula officinalis", familie:"Korbblütler (Asteraceae)", alias:["Calendula","Totenblume","Sonnenwende","Goldblume"], teil:"Blüten (Zungenblüten oder ganze Körbchen)",
@@ -312,12 +299,11 @@ window.KRAEUTER = [
   zubereitung:["oelauszug","salbe","umschlag","tinktur"],
   rezept:"<strong>Ringelblumensalbe:</strong> Eine Handvoll getrockneter Blüten 3 bis 4 Wochen in 100 ml Olivenöl ausziehen (oder 2 Stunden im Wasserbad bei 50 °C). Abseihen und mit 10 g Bienenwachs zu einer Salbe schmelzen.",
   verwechslung:[],
-  magie:"Ein Kraut der Sonne, der Treue und der Toten. Man pflanzte sie auf Gräber, damit die Seelen den Weg ins Licht finden. Unter dem Kopfkissen soll sie prophetische Träume schenken. Ringelblumen an der Tür halten Böses fern.",
   quelle:"EMA/HMPC/437450/2017 (Calendulae flos, Revision 1)" },
 
 { id:"holunder", name:"Schwarzer Holunder", latein:"Sambucus nigra", familie:"Moschuskrautgewächse (Adoxaceae)", alias:["Holler","Fliederbusch","Holderbusch"], teil:"Blüten, Beeren (nur gekocht)",
   status:"HMPC-Monographie, traditionelle Anwendung, Revision 1 (EMA/HMPC/611512/2016, Blüten)", standort:"Waldränder, Hecken, Gärten, Hofstellen",
-  waca:"Vor dem Holler zieht man den Hut, sagten die Alten. In ihm wohnt Frau Holle, die Hüterin von Haus und Ahnen.",
+  waca:"Vor dem Holler zieht man den Hut, sagten die Alten. Er wächst gern nah bei den Bauten und schenkt im Frühling Blüten, im Herbst Beeren.",
   kurz:"Schweißtreibender Blütentee bei den ersten Erkältungszeichen. Blüten für Sirup und Küchle, gekochte Beeren für Saft.",
   wirkung:["Blüten: bei frühen Erkältungssymptomen","Volksheilkunde: schweißtreibend bei fieberhafter Erkältung","Gekochte Beeren: reich an Vitamin C und Farbstoffen (Volksheilkunde bei Erkältung)"],
   beschwerden:["erkaeltung"],
@@ -336,7 +322,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Blüten für Sirup, Küchle, Limonade, Sekt und Gelee. Gekochte Beeren für Saft, Gelee, Suppe und Hollerröster.", ideen:["Holunderblütensirup","Holunderküchle","Holunderbeersaft (gekocht!)","Holundersuppe mit Grießklößchen"], passt:["Desserts","Pfannkuchen","Getränke","Wild (Beerensauce)"]},
   zubereitung:["aufguss","sirup","tinktur"],
   verwechslung:[{gift:"attich", text:"Der Zwerg-Holunder ist krautig, stinkt und trägt seine Beeren in aufrechten Dolden."},{name:"Roter Holunder (Traubenholunder)", text:"blüht früher (April) mit gelblichen, kugeligen Rispen und trägt rote Beeren. Die Kerne sind giftig, nur entkernt und gekocht verwertbar."}],
-  magie:"Der Baum der Frau Holle und der Ahnen. Man fällt ihn nicht und verbrennt sein Holz nicht. Ein Holunder am Haus schützt vor Blitz, Feuer und bösen Geistern. Unter ihm schlafen soll man in die Anderswelt sehen. Bitte den Baum um Erlaubnis, bevor du erntest.",
   quelle:"EMA/HMPC/611512/2016 (Sambuci flos, Revision 1); Giftinformationszentren zu rohen Beeren" },
 
 { id:"linde", name:"Linde", latein:"Tilia cordata, Tilia platyphyllos", familie:"Malvengewächse (Malvaceae)", alias:["Winterlinde","Sommerlinde"], teil:"Blüten mit Hochblatt",
@@ -359,12 +344,11 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Lindenblätter sind ein milder, schleimiger Salat. Blüten für Sirup, Gelee und Limonade.", ideen:["Lindenblütensirup","Junge Blätter im Salat","Lindenblütenlimonade"], passt:["Desserts","Getränke","Salat"]},
   zubereitung:["aufguss","bad","sirup"],
   verwechslung:[],
-  magie:"Der Baum der Liebe, der Freya und der Gerechtigkeit. Unter der Linde lügt man nicht. Lindenblüten im Kissen bringen Frieden, ein Lindenblütenbad lässt Streit vergessen.",
   quelle:"EMA/HMPC/337066/2011 (Tiliae flos)" },
 
 { id:"weissdorn", name:"Weißdorn", latein:"Crataegus monogyna, Crataegus laevigata", familie:"Rosengewächse (Rosaceae)", alias:["Hagedorn","Mehlbeere","Heckendorn"], teil:"Blätter mit Blüten, Früchte",
   status:"HMPC-Monographie, traditionelle Anwendung (EMA/HMPC/159075/2014)", standort:"Hecken, Waldränder, Feldraine",
-  waca:"Er ist das Tor zur Feenwelt und der Hüter der Herzen. Wer an Beltane unter seinen Blüten schläft, hört die alten Lieder.",
+  waca:"Er ist der Hüter der Herzen. Im Mai verwandelt er jede Hecke in eine weiße Wolke, die nach Honig duftet.",
   kurz:"Das Herzkraut: bei vorübergehenden nervösen Herzbeschwerden, aber nur, nachdem ein Arzt Ernstes ausgeschlossen hat.",
   wirkung:["Bei vorübergehenden nervösen Herzbeschwerden wie Herzklopfen oder Herzstolpern bei leichter Angst, nach ärztlicher Abklärung","Extrakte aus der Apotheke bei leichtem Stress und zum Einschlafen"],
   beschwerden:["herz","schlaf"],
@@ -381,7 +365,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Die mehligen roten Früchte für Mus und Gelee (Kerne entfernen). Junge Blätter waren früher Brotersatz in Notzeiten.", ideen:["Weißdornmus","Weißdorngelee mit Äpfeln"], passt:["Wild","Desserts"]},
   zubereitung:["aufguss","tinktur"],
   verwechslung:[],
-  magie:"Ein Feenbaum. Einen einzeln stehenden Weißdorn fällt man nie. Zu Beltane schmückt man Haus und Tür mit seinen blühenden Zweigen (aber nicht im Haus aufbewahren, das bringt Unglück). Er schützt das Herz in jeder Bedeutung des Wortes.",
   quelle:"EMA/HMPC/159075/2014 (Crataegi folium cum flore)" },
 
 { id:"maedesuess", name:"Echtes Mädesüß", latein:"Filipendula ulmaria", familie:"Rosengewächse (Rosaceae)", alias:["Wiesenkönigin","Spierstaude","Rüsterstaude"], teil:"Blüten, blühendes Kraut",
@@ -405,7 +388,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Die Blüten aromatisieren Bowle, Sirup, Met, Desserts und Panna cotta mit Honig-Mandel-Duft.", ideen:["Mädesüß-Sirup","Mädesüß-Panna-Cotta","Blüten in der Maibowle"], passt:["Desserts","Getränke","Sahne","Obst"]},
   zubereitung:["aufguss","tinktur","sirup"],
   verwechslung:[],
-  magie:"Eines der drei heiligen Kräuter der Druiden (mit Eisenkraut und Wasserminze). Man streute es bei Hochzeiten auf den Boden, darum heißt es im Englischen „Meadowsweet“ oder Brautkraut. Es bringt Liebe, Frieden und Freude ins Haus.",
   quelle:"EMA/HMPC/434894/2010 (Filipendulae ulmariae flos); EMA/HMPC/434881/2010 (herba)" },
 
 { id:"arnika", name:"Arnika", latein:"Arnica montana", familie:"Korbblütler (Asteraceae)", alias:["Bergwohlverleih","Kraftwurz","Fallkraut"], teil:"Blüten",
@@ -429,7 +411,6 @@ window.KRAEUTER = [
   kueche:{essbar:false, text:"Giftig, kein Küchenkraut.", ideen:[], passt:[]},
   zubereitung:["tinktur","salbe","oelauszug","umschlag"],
   verwechslung:[{name:"Gemswurz, Habichtskraut", text:"ähnliche gelbe Korbblüten. Arnika hat gegenständige Blätter am Stängel und eine grundständige Blattrosette, ihre Zungenblüten sind etwas zerzaust. Eine Verwechslung ist bei äußerlicher Anwendung nicht gefährlich, aber Arnika ist geschützt."}],
-  magie:"Ein Kraut der Sonnwende und des Schutzes. Arnikabüschel an den Feldecken sollten das Korn vor dem Bilwis-Schnitter schützen. Sie gibt Kraft nach Schlägen des Schicksals.",
   quelle:"EMA/HMPC/198793/2012 (Arnicae flos); Bundesartenschutzverordnung" },
 
 { id:"schluesselblume", name:"Echte Schlüsselblume", latein:"Primula veris", familie:"Primelgewächse (Primulaceae)", alias:["Himmelsschlüssel","Primel","Petersschlüssel"], teil:"Blüten, Wurzel",
@@ -453,7 +434,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Blüten (aus dem Garten) als Dekoration auf Salat und Desserts, für Schlüsselblumenwein.", ideen:["Blüten auf Frühlingssalat","Kandierte Blüten"], passt:["Salat","Desserts"]},
   zubereitung:["aufguss","abkochung","tinktur"],
   verwechslung:[],
-  magie:"Der Himmelsschlüssel, den Petrus fallen ließ. Sie öffnet Schätze und die Tür zur Feenwelt. Wer eine Schlüsselblume bei sich trägt, dem stehen Türen offen.",
   quelle:"EMA/HMPC/136582/2012 (Primulae flos); EMA/HMPC/104095/2012 (Primulae radix); Bundesartenschutzverordnung" },
 
 { id:"malve", name:"Wilde Malve", latein:"Malva sylvestris", familie:"Malvengewächse (Malvaceae)", alias:["Käsepappel","Rosspappel","Große Käsepappel"], teil:"Blüten, Blätter",
@@ -474,7 +454,6 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Junge Blätter wie Spinat oder im Salat. Blüten essbar und hübsch. Die unreifen Früchtchen („Käselaibchen“) knabbern Kinder seit jeher.", ideen:["Malvenblüten im Salat","Blätter in der Suppe","Blauer Malventee, der mit Zitrone rosa wird"], passt:["Salat","Suppen","Desserts"]},
   zubereitung:["aufguss","kaltauszug"],
   verwechslung:[],
-  magie:"Ein Kraut der Venus und des Mondes. Malven schützen vor bösem Zauber und stimmen milde. Ein Malvenbad soll eine verlorene Liebe zurückbringen.",
   quelle:"EMA/HMPC/749511/2016 (Malvae sylvestris flos); EMA/HMPC/749510/2016 (folium)" },
 
 { id:"koenigskerze", name:"Königskerze", latein:"Verbascum densiflorum, V. thapsus, V. phlomoides", familie:"Braunwurzgewächse (Scrophulariaceae)", alias:["Wollkraut","Himmelbrand","Fackelkraut"], teil:"Blüten (Blütenkrone)",
@@ -495,7 +474,6 @@ window.KRAEUTER = [
   zubereitung:["aufguss","oelauszug","sirup"],
   rezept:"<strong>Königskerzen-Ohrenöl der Volksmedizin</strong> wird heute nicht mehr empfohlen: Ohrenschmerzen gehören zum Arzt.",
   verwechslung:[{gift:"fingerhut", text:"Die Rosette des Fingerhuts im ersten Jahr kann an Königskerze erinnern. Königskerzenblätter sind dick wollig-filzig, Fingerhut nur fein behaart und am Rand gekerbt."},{gift:"bilsenkraut", text:"Bilsenkraut ist klebrig, stinkt und hat gelbe Blüten mit violettem Adernetz."}],
-  magie:"Eine Lichtpflanze. Zu Mariä Himmelfahrt bildet sie die Mitte des Kräuterbuschens. Sie schützt vor Blitz und bösen Geistern, ihre Stängel waren die Hexenfackeln. Ein Königskerzenblatt im Schuh hält kalte Füße warm.",
   quelle:"EMA/HMPC/611537/2016 (Verbasci flos)" },
 
 { id:"rotklee", name:"Rotklee", latein:"Trifolium pratense", familie:"Hülsenfrüchtler (Fabaceae)", alias:["Wiesenklee","Honigklee"], teil:"Blütenköpfchen",
@@ -516,13 +494,12 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Blüten sind essbar und süß: im Salat, auf Pfannkuchen, als Sirup. Junge Blätter in Suppen.", ideen:["Blüten im Salat","Rotkleesirup"], passt:["Salat","Desserts"]},
   zubereitung:["aufguss"],
   verwechslung:[{gift:"kreuzkraut", text:"Keine eigentliche Verwechslung, aber auf Weiden stehen beide oft nebeneinander. Gelbe Blüten im Rotkleestrauß gehören nicht hinein."}],
-  magie:"Das Kleeblatt steht für Glück, Schutz und die Dreiheit. Ein vierblättriges Kleeblatt öffnet die Augen für Feen. Rotklee im Badewasser soll für finanzielle Fülle sorgen.",
   quelle:"BfR zu Isoflavonen in Nahrungsergänzungsmitteln; Volksheilkunde" },
 
 { id:"hagebutte", name:"Hunds-Rose (Hagebutte)", latein:"Rosa canina", familie:"Rosengewächse (Rosaceae)", alias:["Hagebutte","Hiffe","Heckenrose","Dornröschen"], teil:"Früchte (Schalen), Blüten",
   status:"Keine HMPC-Monographie. Kommission E: Hagebuttenschalen ohne belegte Heilwirkung, unbedenklich. Volksheilkunde.", standort:"Hecken, Waldränder, Feldraine",
   waca:"Im Blattfall leuchten ihre Früchte wie kleine Laternen in der Hecke. Wer den Dornen trotzt, findet in ihnen den Vorrat für die ganze Blattleere.",
-  kurz:"Ein vitaminreicher Tee und ein feines Mus für die Blattleere. Die Blüten für Liebeszauber und Rosenwasser.",
+  kurz:"Ein vitaminreicher Tee und ein feines Mus für die Blattleere. Die Blüten für Rosenwasser und Gelee.",
   wirkung:["Reich an Vitamin C (frische Früchte)","Volksheilkunde: bei Erkältung, zur Stärkung, leicht harntreibend","Hagebuttenpulver wird bei Gelenkbeschwerden untersucht (ESCOP)"],
   beschwerden:["erkaeltung","staerkung"],
   dosis:[{form:"Tee aus Hagebuttenschalen", menge:"2–2,5 g (1 TL) auf 150 ml", haeufig:"mehrmals täglich", hinweis:"Kurz aufkochen oder 10 Minuten ziehen lassen. Durch das Trocknen geht viel Vitamin C verloren."}],
@@ -535,14 +512,13 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Hagebuttenmus, Marmelade, Suppe, Likör. Die Kerne geröstet als Kernlestee. Blüten für Rosenwasser, Sirup und Gelee.", ideen:["Hagebuttenmus","Hagebuttensuppe","Rosenblütengelee"], passt:["Wild","Desserts","Frühstück","Tee"]},
   zubereitung:["aufguss","abkochung","sirup"],
   verwechslung:[],
-  magie:"Die Rose ist die Blume der Venus und der Liebe. Hagebutten auf eine Schnur gefädelt bringen Liebe und Schutz. Rosenblätter im Badewasser öffnen das Herz. Im Märchen schläft Dornröschen hinter einer Hecke aus Hundsrosen.",
   quelle:"Kommission E (Rosae pseudofructus); Volksheilkunde" },
 
-{ id:"beifuss", name:"Gewöhnlicher Beifuß", latein:"Artemisia vulgaris", familie:"Korbblütler (Asteraceae)", alias:["Sonnwendgürtel","Mugwort","Gänsekraut","Mutterkraut"], teil:"Blühende Triebspitzen",
+{ id:"beifuss", name:"Gewöhnlicher Beifuß", latein:"Artemisia vulgaris", familie:"Korbblütler (Asteraceae)", alias:["Mugwort","Gänsekraut","Mutterkraut"], teil:"Blühende Triebspitzen",
   status:"Kommission E: Wirksamkeit nicht belegt. Volksheilkunde und Gewürz.", standort:"Wegränder, Schuttplätze, Flussufer",
-  waca:"Das älteste der Zauberkräuter. Wanderer trugen ihn im Schuh, damit ihre Pfoten nie müde wurden, und Seherinnen räucherten ihn, um durch die Nacht zu sehen.",
+  waca:"Eines der ältesten Kräuter am Wegesrand. Wanderer trugen ihn im Schuh, damit ihre Pfoten nie müde wurden, und sein würziger Rauch reinigte die Luft im Bau.",
   kurz:"Ein Würzkraut für fette Speisen und das Mutterkraut der Räucherkunst.",
-  wirkung:["Volksheilkunde: Bitterkraut, macht fette Speisen bekömmlich","Volksheilkunde: bei Verdauungsbeschwerden und Menstruationsbeschwerden","Räucherwerk für Reinigung, Schutz und Traumarbeit"],
+  wirkung:["Volksheilkunde: Bitterkraut, macht fette Speisen bekömmlich","Volksheilkunde: bei Verdauungsbeschwerden und Menstruationsbeschwerden","Räucherwerk, das die Luft reinigt und würzig duftet"],
   beschwerden:["magen"],
   dosis:[{form:"Tee (Volksheilkunde)", menge:"½–1 TL auf 150 ml", haeufig:"vor dem Essen, höchstens 2 Tassen täglich, nur kurze Zeit"},
          {form:"Als Gewürz", menge:"ein Zweiglein", haeufig:"im Schmorgericht mitgaren"}],
@@ -555,6 +531,5 @@ window.KRAEUTER = [
   kueche:{essbar:true, text:"Das klassische Gänsebratengewürz. Ein Zweig im Schmorgericht macht Gans, Ente, Schweinebraten und Aal bekömmlicher.", ideen:["Gänsebraten mit Beifuß","Beifuß im Schweinebraten"], passt:["Gans","Ente","Schweinebraten","Fetter Fisch"]},
   zubereitung:["aufguss"],
   verwechslung:[{name:"Rainfarn, Wermut", text:"Beifuß erkennt man an der silbrig-weißen, filzigen Blattunterseite und dem kräftig-würzigen Duft. Rainfarn hat gelbe Knopfblüten und ist giftig."}],
-  magie:"Das Mutterkraut der Räucherkunst, der Artemis geweiht. Zur Sonnwende trug man einen Gürtel aus Beifuß, tanzte ums Feuer und warf ihn hinein: So verbrannte alles Unglück des Jahres. Beifuß unter dem Kopfkissen schenkt klare, prophetische Träume. Er schützt Reisende und öffnet die Schwelle zwischen den Welten.",
   quelle:"Kommission E (Artemisiae vulgaris herba, Negativmonographie); Volksheilkunde" }
 ];
