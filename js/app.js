@@ -687,6 +687,10 @@
         const name = kraut(id)?.name || stein(id)?.name || gift(id)?.name || id;
         return `<li><strong>${esc(name)}</strong>: ${esc(b.author || "unbekannt")}, ${esc(b.license)}, <a href="${esc(b.source)}" rel="noopener" target="_blank">Quelle</a></li>`;
       }).join("")}</ul>
+      <div class="buchende">
+        <p>Hier endet das Buch. Möge der SternenClan deinen Weg erleuchten.</p>
+        <button type="button" class="buch-zu" data-zu="hinten">Buch zuklappen</button>
+      </div>
     </div>`;
 
   function nichtGefunden() {
@@ -721,11 +725,13 @@
       if (z) { z.scrollIntoView(); return; }
     }
     window.scrollTo(0, 0);
+    const blatt = document.getElementById("blatt-rechts");
+    if (blatt) blatt.scrollTop = 0;
     main.focus({ preventScroll: true });
   }
 
   /* Register (mobiles Menü) */
-  const knopf = document.querySelector(".menu-knopf");
+  const knopf = document.querySelector(".baendchen");
   const reg = document.getElementById("register");
   function register(offen) {
     reg.classList.toggle("offen", offen);
@@ -742,7 +748,84 @@
     document.getElementById("kopf-zeit").textContent = `${H.jahreszeit(n).name}, ${ph.waca}`;
   }
 
-  window.addEventListener("hashchange", route);
+  /* ---------- Das Buch: öffnen, schließen, umdrehen ---------- */
+  const szene = document.getElementById("szene");
+  const buch3d = document.getElementById("buch3d");
+  const buch = document.getElementById("buch");
+  const btnAuf = document.getElementById("buch-oeffnen");
+  const btnDreh = document.getElementById("buch-umdrehen");
+  const ruhig = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const warte = (ms) => new Promise((r) => setTimeout(r, ruhig() ? 0 : ms));
+  const merke = (v) => { try { sessionStorage.setItem("buchOffen", v); } catch (e) { /* privat */ } };
+  const gemerkt = () => { try { return sessionStorage.getItem("buchOffen") === "1"; } catch (e) { return false; } };
+  let laeuft = false;
+
+  function zeigeSzene() {
+    szene.hidden = false;
+    szene.classList.remove("weg");
+    buch.setAttribute("aria-hidden", "true");
+    buch.inert = true;
+  }
+  function zeigeBuch() {
+    szene.hidden = true;
+    buch.removeAttribute("aria-hidden");
+    buch.inert = false;
+    buch.classList.remove("erscheint"); void buch.offsetWidth; buch.classList.add("erscheint");
+  }
+
+  async function oeffnen() {
+    if (laeuft) return; laeuft = true;
+    buch3d.classList.remove("hinten");
+    buch3d.classList.add("dreht");
+    await warte(650);
+    buch3d.classList.add("offen");
+    await warte(1150);
+    szene.classList.add("weg");
+    await warte(450);
+    if (location.hash.replace(/^#\/?/, "") === "") route();
+    zeigeBuch();
+    merke("1");
+    main.focus({ preventScroll: true });
+    laeuft = false;
+  }
+
+  async function schliessen(seite) {
+    if (laeuft) return; laeuft = true;
+    register(false);
+    merke("0");
+    btnAuf.hidden = seite === "hinten";
+    btnDreh.hidden = seite !== "hinten";
+    if (seite === "hinten") {
+      buch3d.classList.remove("offen", "dreht");
+      buch3d.classList.add("hinten");
+      zeigeSzene();
+    } else {
+      buch3d.classList.remove("hinten");
+      buch3d.classList.add("dreht", "offen");
+      zeigeSzene();
+      await warte(80);
+      buch3d.classList.remove("offen");
+      await warte(1100);
+      buch3d.classList.remove("dreht");
+    }
+    (seite === "hinten" ? btnDreh : btnAuf).focus();
+    laeuft = false;
+  }
+
+  btnAuf.addEventListener("click", oeffnen);
+  btnDreh.addEventListener("click", () => {
+    buch3d.classList.remove("hinten");
+    btnDreh.hidden = true; btnAuf.hidden = false; btnAuf.focus();
+  });
+  buch3d.addEventListener("click", () => { if (!buch3d.classList.contains("hinten")) oeffnen(); });
+  document.addEventListener("click", (e) => {
+    const zu = e.target.closest("[data-zu]");
+    if (zu) schliessen(zu.dataset.zu);
+  });
+
+  window.addEventListener("hashchange", () => { if (!szene.hidden && !laeuft) { zeigeBuch(); merke("1"); } route(); });
   kopfzeile();
   route();
+  const startseite = location.hash.replace(/^#\/?/, "") === "";
+  if (startseite && !gemerkt()) zeigeSzene(); else zeigeBuch();
 })();

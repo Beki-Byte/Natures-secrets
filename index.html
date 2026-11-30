@@ -14,14 +14,25 @@
 <body data-chapter="intro">
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="kopf">
-  <button class="menu-knopf" aria-expanded="false" aria-controls="register">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-    <span>Register</span>
-  </button>
-  <a class="marke" href="#/">Nature's Secrets</a>
-  <span class="kopf-zeit" id="kopf-zeit"></span>
-</header>
+<section class="szene" id="szene" aria-label="Das geschlossene Buch" hidden>
+  <div class="buch3d" id="buch3d">
+    <div class="b-schnitt" aria-hidden="true"></div>
+    <div class="b-ruecken" aria-hidden="true"><img src="img/buch/ruecken.jpg" alt=""></div>
+    <div class="b-papier" aria-hidden="true"><span class="bp-titel">Nature's Secrets</span><span class="bp-unter">Das Buch der Kräuterkundigen</span></div>
+    <div class="b-hinten" aria-hidden="true"><img src="img/buch/rueckseite.jpg" alt=""></div>
+    <div class="b-deckel" id="b-deckel">
+      <img class="b-vorne" src="img/buch/cover.jpg" alt="Buchcover: Natures Secrets, mit Lavendel, Kamille, Schafgarbe, Sonnenhut und einem Mörser">
+      <div class="b-innenseite" aria-hidden="true"><img src="img/buch/rueckseite.jpg" alt=""></div>
+    </div>
+  </div>
+  <div class="szene-knopf">
+    <button type="button" id="buch-oeffnen">Buch öffnen</button>
+    <button type="button" id="buch-umdrehen" hidden>Zum Cover umdrehen</button>
+  </div>
+</section>
+
+<div class="buch" id="buch">
+<div class="einband" aria-hidden="true"></div>
 
 <nav class="register" id="register" aria-label="Inhaltsverzeichnis">
   <a class="register-titel" href="#/">Nature's Secrets</a>
@@ -51,13 +62,26 @@
   <ul>
     <li><a href="#/quellen">Sources &amp; Credits</a></li>
   </ul>
+  <button type="button" class="buch-zu" data-zu="vorne">Buch schließen</button>
 </nav>
+<button type="button" class="baendchen menu-knopf" aria-expanded="false" aria-controls="register"><span>Inhalt</span></button>
+
+<div class="blatt-rechts" id="blatt-rechts">
+<header class="kopf">
+  <a class="marke" href="#/">Nature's Secrets</a>
+  <span class="kopf-zeit" id="kopf-zeit"></span>
+</header>
+
+
 
 <main id="inhalt" tabindex="-1"></main>
 
 <footer class="fuss">
   <p>Nature's Secrets ersetzt keinen Arzt und keine Apotheke. Bei ernsten, anhaltenden oder unklaren Beschwerden, in Schwangerschaft und Stillzeit und bei Kindern gilt: erst fragen, dann brauen.</p>
 </footer>
+</div>
+</div>
+
 
 <script src="data/kraeuter.js"></script>
 <script src="data/kraeuter2.js"></script>

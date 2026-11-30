@@ -5,6 +5,10 @@ Ein interaktives Kräuter- und Steinbuch, ganz auf Deutsch, mit einem Hauch Wald
 - **Chapter I: Herbal Guide.** 49 Heilkräuter mit echten Fotos, Wirkung, Dosierung, Gegenanzeigen, Blüte- und Erntezeit, Aufbewahrung, Küche und passenden Steinen. Dazu Zubereitungen (Tee, Tinktur, Öl, Salbe, Sirup, Oxymel…), Wildkräuterküche mit Rezepten, Sammelkalender, Sammel- und Lagerwissen und die giftigen Doppelgänger.
 - **Chapter II: Stones & Energy.** 35 Steine mit Energie und Pflege, Reinigen und Aufladen, Sternzeichen, ein live berechneter Mondkalender, Energiearbeit und Chakren, Räuchern, Kerzen und Steine (Farbpaare, Duftkerzen), Mond- und Sonnenwasser, das Kräuterjahr und Wohlfühl-Anwendungen. Alles mit den Kräutern verknüpft.
 
+## Das Buch
+
+Die Seite startet mit dem geschlossenen Buch (Cover, Buchrücken und Rückseite in `img/buch/`). „Buch öffnen“ klappt den Deckel auf. Am Computer liegt das Buch als Doppelseite da: links das Inhaltsverzeichnis, rechts der Inhalt. Am Handy öffnet das rote Lesebändchen das Inhaltsverzeichnis.
+
 ## Ansehen
 
 Einfach `index.html` im Browser öffnen. Es braucht keinen Server und keinen Build-Schritt.
