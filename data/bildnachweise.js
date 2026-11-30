@@ -10,10 +10,10 @@ window.BILDER = {
  },
  "loewenzahn": {
   "file": "img/kraeuter/loewenzahn.jpg",
-  "commons": "Taraxacum_officinale_-_Köhler–s_Medizinal-Pflanzen-135.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Taraxacum_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-135.jpg",
-  "author": "Walther Otto Müller",
-  "license": "Public domain",
+  "commons": "Bombus ruderarius - Taraxacum officinale - Keila.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bombus_ruderarius_-_Taraxacum_officinale_-_Keila.jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
   "wiki": "Gewöhnlicher Löwenzahn"
  },
  "spitzwegerich": {
@@ -34,10 +34,10 @@ window.BILDER = {
  },
  "schafgarbe": {
   "file": "img/kraeuter/schafgarbe.jpg",
-  "commons": "Achillea_millefiolium_sp3.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Achillea_millefiolium_sp3.JPG",
-  "author": "Benjamin Zwittnig",
-  "license": "CC BY 2.5 si",
+  "commons": "Yarrow (Achillea millefolium).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Yarrow_(Achillea_millefolium).jpg",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
   "wiki": "Gemeine Schafgarbe"
  },
  "giersch": {
@@ -74,9 +74,9 @@ window.BILDER = {
  },
  "schachtelhalm": {
   "file": "img/kraeuter/schachtelhalm.jpg",
-  "commons": "Equisetum_arvense_(Field_Horsetail)_MRD.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Equisetum_arvense_(Field_Horsetail)_MRD.jpg",
-  "author": "Mike Dickison",
+  "commons": "Equisetum arvense sterile stem close.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Equisetum_arvense_sterile_stem_close.jpg",
+  "author": "Dcrjsr",
   "license": "CC BY 4.0",
   "wiki": "Acker-Schachtelhalm"
  },
@@ -98,33 +98,33 @@ window.BILDER = {
  },
  "ringelblume": {
   "file": "img/kraeuter/ringelblume.jpg",
-  "commons": "Calendula_officinalis_-_001x.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Calendula_officinalis_-_001x.jpg",
-  "author": "Oceancetaceen - Alice Chodura",
-  "license": "Public domain",
+  "commons": "Calendula (Calendula officinalis).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Calendula_(Calendula_officinalis).jpg",
+  "author": "Ввласенко",
+  "license": "CC BY-SA 3.0",
   "wiki": "Ringelblume"
  },
  "holunder": {
   "file": "img/kraeuter/holunder.jpg",
-  "commons": "Sambucus_nigra_004.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Sambucus_nigra_004.jpg",
-  "author": "Willow",
-  "license": "CC BY 2.5",
+  "commons": "Elder flowers, Sambucus nigra - geograph.org.uk - 5006459.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Elder_flowers,_Sambucus_nigra_-_geograph.org.uk_-_5006459.jpg",
+  "author": "Jonathan Billinger",
+  "license": "CC BY-SA 2.0",
   "wiki": "Schwarzer Holunder"
  },
  "linde": {
   "file": "img/kraeuter/linde.jpg",
-  "commons": "Tilia_cordata_-_Köhler–s_Medizinal-Pflanzen-139.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Tilia_cordata_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-139.jpg",
-  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-  "license": "Public domain",
+  "commons": "Tilia cordata flowers.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tilia_cordata_flowers.jpg",
+  "author": "Gmihail at Serbian Wikipedia",
+  "license": "CC BY-SA 3.0 rs",
   "wiki": "Winter-Linde"
  },
  "weissdorn": {
   "file": "img/kraeuter/weissdorn.jpg",
-  "commons": "Crataegus_monogyna_-_Common_hawthorn.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Crataegus_monogyna_-_Common_hawthorn.jpg",
-  "author": "",
+  "commons": "Blooming hawthorn (Crataegus monogyna).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Blooming_hawthorn_(Crataegus_monogyna).jpg",
+  "author": "Ввласенко",
   "license": "CC BY-SA 3.0",
   "wiki": "Eingriffeliger Weißdorn"
  },
@@ -162,74 +162,74 @@ window.BILDER = {
  },
  "pfefferminze": {
   "file": "img/kraeuter/pfefferminze.jpg",
-  "commons": "Mentha_×_piperita_-_Köhler–s_Medizinal-Pflanzen-095.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Mentha_%C3%97_piperita_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-095.jpg",
-  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-  "license": "Public domain",
+  "commons": "Field of Mentha x piperita 04.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Field_of_Mentha_x_piperita_04.jpg",
+  "author": "Rillke",
+  "license": "CC BY-SA 3.0",
   "wiki": "Pfefferminze"
  },
  "melisse": {
   "file": "img/kraeuter/melisse.jpg",
-  "commons": "Melissa_Köhler.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Melissa_K%C3%B6hler.jpg",
-  "author": "Unknown authorUnknown author",
-  "license": "Public domain",
+  "commons": "Melissa officinalis 298706390.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Melissa_officinalis_298706390.jpg",
+  "author": "Alex Abair",
+  "license": "CC BY 4.0",
   "wiki": "Zitronenmelisse"
  },
  "salbei": {
   "file": "img/kraeuter/salbei.jpg",
-  "commons": "Salvia_officinalis_-_Köhler–s_Medizinal-Pflanzen-126.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Salvia_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-126.jpg",
-  "author": "Walther Otto Müller",
-  "license": "Public domain",
+  "commons": "Growing leaves of garden sage (Salvia officinalis).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Growing_leaves_of_garden_sage_(Salvia_officinalis).jpg",
+  "author": "Jonathunder",
+  "license": "GFDL 1.2",
   "wiki": "Echter Salbei"
  },
  "thymian": {
   "file": "img/kraeuter/thymian.jpg",
-  "commons": "Thymus_fasce.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Thymus_fasce.jpg",
-  "author": "Fontema",
-  "license": "CC BY-SA 3.0",
+  "commons": "Flowering Thymus vulgaris.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Flowering_Thymus_vulgaris.jpg",
+  "author": "Pharmattila",
+  "license": "CC BY-SA 4.0",
   "wiki": "Echter Thymian"
  },
  "lavendel": {
   "file": "img/kraeuter/lavendel.jpg",
-  "commons": "Lavandula_angustifolia_-_Köhler–s_Medizinal-Pflanzen-087.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-087.jpg",
-  "author": "Franz Eugen Köhler, Köhler's Medizinal-Pflanzen",
-  "license": "Public domain",
+  "commons": "Lavandula angustifolia - lavender - Lavendel - 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_-_lavender_-_Lavendel_-_01.jpg",
+  "author": "Norbert Nagel",
+  "license": "CC BY-SA 3.0",
   "wiki": "Echter Lavendel"
  },
  "rosmarin": {
   "file": "img/kraeuter/rosmarin.jpg",
-  "commons": "Köhler_Rosmarin1.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler_Rosmarin1.jpg",
-  "author": "Unknown authorUnknown author",
-  "license": "Public domain",
+  "commons": "Rosmarinus officinalis (rosemary), flowering shrubs (SaatPilot).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Rosmarinus_officinalis_(rosemary),_flowering_shrubs_(SaatPilot).jpg",
+  "author": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
   "wiki": "Rosmarin"
  },
  "fenchel": {
   "file": "img/kraeuter/fenchel.jpg",
-  "commons": "Köhler_Foeniculum.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler_Foeniculum.jpg",
-  "author": "Unknown authorUnknown author",
-  "license": "Public domain",
+  "commons": "Foeniculum vulgare (fennel), umbels of small yellow flowers (SaatPilot).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Foeniculum_vulgare_(fennel),_umbels_of_small_yellow_flowers_(SaatPilot).jpg",
+  "author": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
   "wiki": "Fenchel"
  },
  "kuemmel": {
   "file": "img/kraeuter/kuemmel.jpg",
-  "commons": "Carum_carvi_001.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Carum_carvi_001.JPG",
-  "author": "H. Zell",
-  "license": "CC BY-SA 3.0",
+  "commons": "Carum carvi (caraway), closer view of white flower umbels and feathery leaves (SaatPilot).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carum_carvi_(caraway),_closer_view_of_white_flower_umbels_and_feathery_leaves_(SaatPilot).jpg",
+  "author": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
   "wiki": "Wiesen-Kümmel"
  },
  "anis": {
   "file": "img/kraeuter/anis.jpg",
-  "commons": "Illustration_Pimpinella_anisum0.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Illustration_Pimpinella_anisum0.jpg",
-  "author": "Prof. Dr. Otto Wilhelm Thomé",
-  "license": "Public domain",
+  "commons": "Pimpinella anisum-1-hrs-yercaud-salem-India.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pimpinella_anisum-1-hrs-yercaud-salem-India.jpg",
+  "author": "Yercaud-elango",
+  "license": "CC BY-SA 4.0",
   "wiki": "Anis"
  },
  "oregano": {
@@ -242,10 +242,10 @@ window.BILDER = {
  },
  "ingwer": {
   "file": "img/kraeuter/ingwer.jpg",
-  "commons": "Zingiber_officinale_-_Köhler–s_Medizinal-Pflanzen-146.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Zingiber_officinale_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-146.jpg",
-  "author": "Franz Eugen Köhler",
-  "license": "Public domain",
+  "commons": "Fresh ginger rhizome 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Fresh_ginger_rhizome_01.jpg",
+  "author": "Friday musa",
+  "license": "CC BY-SA 4.0",
   "wiki": "Ingwer"
  },
  "baldrian": {
@@ -258,10 +258,10 @@ window.BILDER = {
  },
  "beinwell": {
   "file": "img/kraeuter/beinwell.jpg",
-  "commons": "Symphytum_officinale_01.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Symphytum_officinale_01.jpg",
-  "author": "Agnieszka Kwiecień (Nova)",
-  "license": "CC BY 2.5",
+  "commons": "Beinwell (Symphytum officinale) focus stack-2023-RM-124905.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Beinwell_(Symphytum_officinale)_focus_stack-2023-RM-124905.jpg",
+  "author": "Reinhold Möller Ermell",
+  "license": "CC BY-SA 4.0",
   "wiki": "Echter Beinwell"
  },
  "hopfen": {
@@ -282,10 +282,10 @@ window.BILDER = {
  },
  "himbeere": {
   "file": "img/kraeuter/himbeere.jpg",
-  "commons": "Köhler's_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erläuterndem_Texte_(Plate_43)_BHL303648.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler%27s_Medizinal-Pflanzen_in_naturgetreuen_Abbildungen_mit_kurz_erl%C3%A4uterndem_Texte_(Plate_43)_BHL303648.jpg",
-  "author": "Brandt, Wilhelm; Gürke, M.; Köhler, F. E.; Pabst, G.; Schellenberg, G.; Vogtherr, Max.",
-  "license": "Public domain",
+  "commons": "Raspberries (Rubus idaeus).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Raspberries_(Rubus_idaeus).jpg",
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
   "wiki": "Himbeere"
  },
  "birke": {
@@ -330,10 +330,10 @@ window.BILDER = {
  },
  "maigloeckchen": {
   "file": "img/gift/maigloeckchen.jpg",
-  "commons": "Illustration_Convallaria_majalis0a.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Illustration_Convallaria_majalis0a.jpg",
-  "author": "",
-  "license": "Public domain",
+  "commons": "Lelietje-van-dalen of meiklokje (Convallaria majalis). 14-05-2021 (actm.) 01.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lelietje-van-dalen_of_meiklokje_(Convallaria_majalis)._14-05-2021_(actm.)_01.jpg",
+  "author": "Agnes Monkelbaan",
+  "license": "CC BY-SA 4.0",
   "wiki": "Maiglöckchen"
  },
  "aronstab": {
@@ -346,24 +346,24 @@ window.BILDER = {
  },
  "schierling": {
   "file": "img/gift/schierling.jpg",
-  "commons": "Köhler_Conium_maculatum.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:K%C3%B6hler_Conium_maculatum.jpg",
-  "author": "Unknown authorUnknown author",
-  "license": "Public domain",
+  "commons": "Conium maculatum (poison hemlock), purple-blotched stem (SaatPilot).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Conium_maculatum_(poison_hemlock),_purple-blotched_stem_(SaatPilot).jpg",
+  "author": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
   "wiki": "Gefleckter Schierling"
  },
  "wasserschierling": {
   "file": "img/gift/wasserschierling.jpg",
-  "commons": "Cicuta_virosa_Oulu,_Finland_18.07.2013.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Cicuta_virosa_Oulu,_Finland_18.07.2013.jpg",
-  "author": "Matti Virtala",
-  "license": "CC0",
+  "commons": "Cicuta virosa kz08.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Cicuta_virosa_kz08.jpg",
+  "author": "Krzysztof Ziarnek, Kenraiz",
+  "license": "CC BY-SA 4.0",
   "wiki": "Wasserschierling"
  },
  "hundspetersilie": {
   "file": "img/gift/hundspetersilie.jpg",
-  "commons": "Aethusa_cynapium_001.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Aethusa_cynapium_001.JPG",
+  "commons": "Aethusa cynapium 002.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Aethusa_cynapium_002.JPG",
   "author": "H. Zell",
   "license": "CC BY-SA 3.0",
   "wiki": "Hundspetersilie"
@@ -386,10 +386,10 @@ window.BILDER = {
  },
  "tollkirsche": {
   "file": "img/gift/tollkirsche.jpg",
-  "commons": "Illustration_Atropa_bella-donna0_clean.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Illustration_Atropa_bella-donna0_clean.jpg",
-  "author": "User:Kilom691",
-  "license": "Public domain",
+  "commons": "Atropa belladonna (deadly nightshade), flowers and black berries (SaatPilot).jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Atropa_belladonna_(deadly_nightshade),_flowers_and_black_berries_(SaatPilot).jpg",
+  "author": "Steffen Bauer (www.saatpilot.de)",
+  "license": "CC BY 4.0",
   "wiki": "Schwarze Tollkirsche"
  },
  "bilsenkraut": {
@@ -450,9 +450,9 @@ window.BILDER = {
  },
  "rauschbeere": {
   "file": "img/gift/rauschbeere.jpg",
-  "commons": "Juolukkaa_Vellinsärpimäojan_luona.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Juolukkaa_Vellins%C3%A4rpim%C3%A4ojan_luona.jpg",
-  "author": "Kospo75",
+  "commons": "Vaccinium uliginosum berries.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Vaccinium_uliginosum_berries.jpg",
+  "author": "Wkee4ager",
   "license": "CC BY-SA 4.0",
   "wiki": "Rauschbeere"
  },
@@ -711,5 +711,69 @@ window.BILDER = {
   "author": "Ra'ike (see also: de:Benutzer:Ra'ike)",
   "license": "CC BY-SA 3.0",
   "wiki": "Rosenquarz"
+ },
+ "bergkristall": {
+  "file": "img/steine/bergkristall.jpg",
+  "commons": "Single clear quartz, rock crystal 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Single_clear_quartz,_rock_crystal_1.jpg",
+  "author": "W.carter",
+  "license": "CC BY-SA 4.0",
+  "wiki": "Bergkristall"
+ },
+ "rauchquarz": {
+  "file": "img/steine/rauchquarz.jpg",
+  "commons": "USDA_Mineral_Smokey_Quartz_93v3949.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:USDA_Mineral_Smokey_Quartz_93v3949.jpg",
+  "author": "",
+  "license": "Public domain",
+  "wiki": "Rauchquarz"
+ },
+ "turmalin": {
+  "file": "img/steine/turmalin.jpg",
+  "commons": "Schorl tourmaline 7.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Schorl_tourmaline_7.jpg",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "wiki": "Schörl"
+ },
+ "mondstein": {
+  "file": "img/steine/mondstein.jpg",
+  "commons": "Moonstone (iridescent sodic feldspar) 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Moonstone_(iridescent_sodic_feldspar)_1.jpg",
+  "author": "James St. John",
+  "license": "CC BY 2.0",
+  "wiki": "Mondstein"
+ },
+ "lapislazuli": {
+  "file": "img/steine/lapislazuli.jpg",
+  "commons": "Lapis_lazuli_block.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lapis_lazuli_block.jpg",
+  "author": "",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Lapislazuli"
+ },
+ "aventurin": {
+  "file": "img/steine/aventurin.jpg",
+  "commons": "GreenAventurine.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:GreenAventurine.jpg",
+  "author": "Maatpublishing",
+  "license": "CC BY-SA 4.0",
+  "wiki": "Aventurin"
+ },
+ "sodalith": {
+  "file": "img/steine/sodalith.jpg",
+  "commons": "Sodalite,_pyrite_2.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Sodalite,_pyrite_2.JPG",
+  "author": "Parent Géry",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Sodalith"
+ },
+ "onyx": {
+  "file": "img/steine/onyx.jpg",
+  "commons": "Black oval onyx cabochons 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_oval_onyx_cabochons_1.jpg",
+  "author": "W.carter",
+  "license": "CC BY 4.0",
+  "wiki": "Onyx"
  }
 };
