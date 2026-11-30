@@ -266,10 +266,10 @@ window.BILDER = {
  },
  "hopfen": {
   "file": "img/kraeuter/hopfen.jpg",
-  "commons": "Illustration_Humulus_lupulus0.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Illustration_Humulus_lupulus0.jpg",
-  "author": "",
-  "license": "Public domain",
+  "commons": "Humulus lupulus cones.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Humulus_lupulus_cones.jpg",
+  "author": "Magdalena Šajinovićová",
+  "license": "CC BY-SA 3.0",
   "wiki": "Echter Hopfen"
  },
  "eibisch": {
@@ -570,10 +570,10 @@ window.BILDER = {
  },
  "jaspis": {
   "file": "img/steine/jaspis.jpg",
-  "commons": "BellaJaspe.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:BellaJaspe.JPG",
-  "author": "Kervoo",
-  "license": "CC BY-SA 3.0",
+  "commons": "Two plain-cut rectangular red jasper pieces 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Two_plain-cut_rectangular_red_jasper_pieces_1.jpg",
+  "author": "W.carter",
+  "license": "CC BY 4.0",
   "wiki": "Jaspis"
  },
  "bernstein": {
@@ -791,5 +791,21 @@ window.BILDER = {
   "author": "Robert M. Lavinsky",
   "license": "CC BY-SA 3.0",
   "wiki": "Rhodonit"
+ },
+ "gaensebluemchen": {
+  "file": "img/kraeuter/gaensebluemchen.jpg",
+  "commons": "Gaensebluemchen-Krusenkoppel-2022_05_msu-7425-7154.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Gaensebluemchen-Krusenkoppel-2022_05_msu-7425-7154.jpg",
+  "author": "Matthias Süßen",
+  "license": "CC BY-SA 4.0",
+  "wiki": ""
+ },
+ "koenigskerze": {
+  "file": "img/kraeuter/koenigskerze.jpg",
+  "commons": "VerbascumDensiflorum.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:VerbascumDensiflorum.jpg",
+  "author": "Christian Fischer",
+  "license": "CC BY-SA 3.0",
+  "wiki": ""
  }
 };
