@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-chapter="intro">
-<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<a class="skip" href="#buchbereich">Zum Buch springen</a>
 
 <section class="szene" id="szene" aria-label="Das geschlossene Buch" hidden>
   <div class="buch3d" id="buch3d">
@@ -27,6 +27,7 @@
   </div>
   <div class="szene-knopf">
     <button type="button" id="buch-oeffnen">Buch öffnen</button>
+    <button type="button" id="buch-lesezeichen" hidden>Beim Lesezeichen weiterlesen</button>
     <button type="button" id="buch-umdrehen" hidden>Zum Cover umdrehen</button>
   </div>
 </section>
@@ -62,25 +63,28 @@
   <ul>
     <li><a href="#/quellen">Sources &amp; Credits</a></li>
   </ul>
-  <button type="button" class="buch-zu" data-zu="vorne">Buch schließen</button>
+  <div class="register-knoepfe">
+    <button type="button" class="buch-zu" data-lz-springen hidden>Zum Lesezeichen</button>
+    <button type="button" class="buch-zu" data-zu="vorne">Buch schließen</button>
+  </div>
 </nav>
 <button type="button" class="baendchen menu-knopf" aria-expanded="false" aria-controls="register"><span>Inhalt</span></button>
 
-<div class="blatt-rechts" id="blatt-rechts">
-<header class="kopf">
-  <a class="marke" href="#/">Nature's Secrets</a>
-  <span class="kopf-zeit" id="kopf-zeit"></span>
-</header>
-
-
-
-<main id="inhalt" tabindex="-1"></main>
-
-<footer class="fuss">
-  <p>Nature's Secrets ersetzt keinen Arzt und keine Apotheke. Bei ernsten, anhaltenden oder unklaren Beschwerden, in Schwangerschaft und Stillzeit und bei Kindern gilt: erst fragen, dann brauen.</p>
-</footer>
+<div class="buchbereich" id="buchbereich">
+  <div class="buchrahmen" id="buchrahmen" aria-label="Das aufgeschlagene Buch. Zum Blättern wischen, an der Seitenecke ziehen oder die Pfeiltasten benutzen.">
+    <div id="buchblock"></div>
+    <p class="binden" aria-live="polite">Das Buch wird gebunden…</p>
+  </div>
+  <div class="steuerleiste">
+    <button type="button" class="blaetter-knopf" id="zurueck-blaettern" aria-label="Zurückblättern">‹</button>
+    <span class="seitenanzeige" id="seitenanzeige"></span>
+    <button type="button" class="blaetter-knopf" id="vor-blaettern" aria-label="Weiterblättern">›</button>
+    <button type="button" class="lz-knopf" id="lesezeichen-setzen" aria-pressed="false"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1h12v20l-6-5-6 5z"/></svg><span>Lesezeichen setzen</span></button>
+  </div>
+  <div class="messung" aria-hidden="true"><div class="buchseite"><div class="seiteninhalt" id="mess"></div></div></div>
 </div>
 </div>
+
 
 
 <script src="data/kraeuter.js"></script>
@@ -90,6 +94,7 @@
 <script src="data/steine.js"></script>
 <script src="data/kapitel2.js"></script>
 <script src="data/bildnachweise.js"></script>
+<script src="js/vendor/page-flip.browser.js"></script>
 <script src="js/himmel.js"></script>
 <script src="js/app.js"></script>
 </body>
