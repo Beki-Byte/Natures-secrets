@@ -1,0 +1,389 @@
+/* ==========================================================
+   Nature's Secrets – Herbarium bei Tag, Sternenkabinett bei Nacht
+   ========================================================== */
+
+:root {
+  /* Kapitel I – Herbarium (Tag) */
+  --papier: #E4E8DA;      /* Flechte: blasses Salbeigrau */
+  --bogen: #F1F3EA;       /* Herbarbogen */
+  --bogen-rand: #C9D0BA;
+  --tinte: #1F2A22;       /* Eichengallustinte, grünstichig */
+  --tinte-2: #4D5C4F;
+  --akzent: #2F5A3C;      /* Farn */
+  --gold: #9A6E1C;        /* Ginster/Johanniskraut */
+  --gold-hell: #E7C66B;
+  --warnung: #8E2F3A;     /* Tollkirschrot */
+  --warnung-grund: #F3DEDC;
+  --klebeband: rgba(214, 205, 160, .72);
+  --schatten: 0 1px 0 rgba(31,42,34,.08), 0 8px 22px -14px rgba(31,42,34,.45);
+  --fokus: #1D6FB8;
+
+  --schrift-titel: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --schrift-text: "Alegreya", "Iowan Old Style", Georgia, serif;
+
+  --spalte: 42rem;
+  --breit: 72rem;
+  --rail: 16.5rem;
+  color-scheme: light;
+}
+
+/* Kapitel II – Sternenkabinett (Nacht) */
+body[data-chapter="nacht"] {
+  --papier: #1A1930;
+  --bogen: #24223F;
+  --bogen-rand: #3A3760;
+  --tinte: #E6E4F0;
+  --tinte-2: #ABA8C8;
+  --akzent: #BCCBE0;      /* Mondsilber */
+  --gold: #E0BC62;        /* Kerzenschein */
+  --gold-hell: #E0BC62;
+  --warnung: #F0A3AA;
+  --warnung-grund: #3A2233;
+  --schatten: 0 10px 30px -16px rgba(0,0,0,.8);
+  --fokus: #9CC7FF;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+body {
+  margin: 0;
+  background: var(--papier);
+  color: var(--tinte);
+  font-family: var(--schrift-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  transition: background-color .9s ease, color .9s ease;
+}
+body[data-chapter="nacht"] {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(188,203,224,.10), transparent 60%),
+    var(--papier);
+  background-attachment: fixed;
+}
+
+img { max-width: 100%; display: block; }
+a { color: var(--akzent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--fokus); outline-offset: 2px; border-radius: 2px; }
+
+h1, h2, h3, h4 { font-family: var(--schrift-titel); font-weight: 400; line-height: 1.15; margin: 0 0 .5em; letter-spacing: .005em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.4rem); margin-top: 1.6em; }
+h3 { font-size: 1.45rem; margin-top: 1.4em; }
+h4 { font-size: 1.15rem; margin-top: 1.2em; }
+p, ul, ol, dl, table { margin: 0 0 1em; }
+.latein { font-style: italic; }
+small, .klein { font-size: .9rem; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--tinte); color: var(--papier); padding: .5rem 1rem; z-index: 99; }
+.skip:focus { left: 1rem; }
+
+/* ---------- Kopf & Register ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 1rem;
+  padding: .55rem 1rem;
+  background: color-mix(in srgb, var(--papier) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--bogen-rand);
+}
+.marke { font-family: var(--schrift-titel); font-size: 1.35rem; color: var(--tinte); text-decoration: none; }
+.kopf-zeit { margin-left: auto; font-size: .95rem; color: var(--tinte-2); font-style: italic; text-align: right; }
+.menu-knopf {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font: inherit; font-size: 1rem; color: var(--tinte);
+  background: none; border: 1px solid var(--bogen-rand); border-radius: 999px;
+  padding: .3rem .8rem .3rem .55rem; cursor: pointer;
+}
+.menu-knopf svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.register {
+  position: fixed; inset: 0 auto 0 0; width: min(85vw, var(--rail));
+  overflow-y: auto; padding: 1.25rem 1.25rem 3rem;
+  background: var(--bogen); border-right: 1px solid var(--bogen-rand);
+  transform: translateX(-102%); transition: transform .3s ease;
+  z-index: 30;
+}
+.register.offen { transform: none; box-shadow: 0 0 0 100vmax rgba(10,12,10,.35); }
+.register-titel { font-family: var(--schrift-titel); font-size: 1.6rem; color: var(--tinte); text-decoration: none; display: block; margin-bottom: 1rem; }
+.register-teil { font-family: var(--schrift-titel); font-size: 1.15rem; margin: 1.4rem 0 .35rem; color: var(--tinte); }
+.register-teil span { display: block; font-family: var(--schrift-text); font-style: italic; font-size: .9rem; color: var(--tinte-2); }
+.register ul { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--bogen-rand); }
+.register li a {
+  display: block; padding: .28rem 0 .28rem .85rem; margin-left: -1px;
+  color: var(--tinte-2); text-decoration: none; border-left: 2px solid transparent; font-size: 1.02rem;
+}
+.register li a:hover { color: var(--tinte); }
+.register li a[aria-current="page"] { color: var(--tinte); border-left-color: var(--akzent); font-weight: 500; }
+
+@media (min-width: 1060px) {
+  .menu-knopf { display: none; }
+  .kopf { padding-left: calc(var(--rail) + 2rem); }
+  .kopf .marke { display: none; }
+  .register { transform: none; width: var(--rail); box-shadow: none !important; }
+  main, .fuss { margin-left: var(--rail); }
+}
+
+/* ---------- Hauptbereich ---------- */
+main { padding: 2rem 1rem 4rem; outline: none; }
+.seite { max-width: var(--breit); margin: 0 auto; }
+.text { max-width: var(--spalte); }
+.text-mitte { max-width: var(--spalte); margin-inline: auto; }
+.einleitung { font-size: 1.25rem; line-height: 1.55; color: var(--tinte); max-width: 38rem; }
+.unterzeile { font-style: italic; color: var(--tinte-2); margin-top: -.25rem; }
+
+.fuss { border-top: 1px solid var(--bogen-rand); padding: 1.5rem 1rem 2.5rem; color: var(--tinte-2); font-size: .95rem; }
+.fuss p { max-width: var(--spalte); margin: 0 auto; }
+
+/* Seitenwechsel: eine einzige, ruhige Bewegung */
+.seite.neu { animation: blatt .45s ease both; }
+@keyframes blatt { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Titelseite ---------- */
+.titelseite { display: grid; gap: 2.5rem; max-width: var(--breit); margin: 0 auto; }
+.titel-block h1 {
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  line-height: .92; margin: .2em 0 .25em; letter-spacing: -.01em;
+}
+.titel-block h1 .zeile2 { display: block; padding-left: .9em; font-style: italic; }
+.titel-block .untertitel { font-size: 1.2rem; color: var(--tinte-2); font-style: italic; max-width: 30rem; }
+
+.heute {
+  background: var(--bogen); border: 1px solid var(--bogen-rand); padding: 1.25rem 1.25rem 1rem;
+  display: grid; gap: 1rem; grid-template-columns: auto 1fr; align-items: start; box-shadow: var(--schatten);
+}
+.heute .mond-gross { width: 84px; height: 84px; }
+.heute h2 { margin: 0 0 .2em; font-size: 1.6rem; }
+.heute p { margin: 0 0 .5em; }
+.heute .jetzt-liste { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 0; padding: 0; list-style: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem;
+  padding: .15rem .65rem; border-radius: 999px; border: 1px solid var(--bogen-rand);
+  background: var(--papier); color: var(--tinte); text-decoration: none; font-size: .98rem; line-height: 1.6;
+}
+a.chip:hover { border-color: var(--akzent); }
+.chip.warn { border-color: var(--warnung); color: var(--warnung); }
+
+.brief { max-width: 40rem; font-size: 1.2rem; line-height: 1.7; }
+.brief p:first-of-type::first-letter {
+  font-family: var(--schrift-titel); float: left; font-size: 4.1em; line-height: .8; padding: .08em .1em 0 0; color: var(--akzent);
+}
+.brief .gruss { font-style: italic; text-align: right; }
+
+.tueren { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+.tuer {
+  position: relative; display: block; text-decoration: none; color: var(--tinte);
+  padding: 1.5rem 1.5rem 1.25rem; min-height: 14rem;
+  border: 1px solid var(--bogen-rand); background: var(--bogen);
+}
+.tuer h2 { margin: .2em 0 .35em; font-size: 2rem; }
+.tuer .kap { font-style: italic; color: var(--tinte-2); }
+.tuer p { margin: 0; color: var(--tinte-2); }
+.tuer.nacht { background: #1A1930; color: #E6E4F0; border-color: #3A3760; border-radius: 50% 50% 0 0 / 3.5rem 3.5rem 0 0; }
+.tuer.nacht p, .tuer.nacht .kap { color: #ABA8C8; }
+.tuer:hover { box-shadow: var(--schatten); }
+
+/* ---------- Filterleiste ---------- */
+.filter { display: grid; gap: .75rem; margin: 1rem 0 1.5rem; }
+.suche {
+  font: inherit; width: 100%; max-width: 28rem; padding: .55rem .9rem;
+  border: 1px solid var(--bogen-rand); background: var(--bogen); color: var(--tinte); border-radius: 999px;
+}
+.filter-gruppe { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.filter-gruppe > span { font-style: italic; color: var(--tinte-2); margin-right: .25rem; font-size: .98rem; }
+.filter button {
+  font: inherit; font-size: .98rem; cursor: pointer;
+  padding: .12rem .7rem; border-radius: 999px; border: 1px solid var(--bogen-rand);
+  background: transparent; color: var(--tinte);
+}
+.filter button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: var(--papier); }
+.anzahl { color: var(--tinte-2); font-style: italic; margin: 0 0 1rem; }
+.leer { padding: 2rem 0; font-style: italic; color: var(--tinte-2); }
+
+/* ---------- Herbarbögen (Kapitel I) ---------- */
+.bogen-raster { display: grid; gap: 1.5rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); }
+.herbar {
+  position: relative; display: flex; flex-direction: column;
+  background: var(--bogen); border: 1px solid var(--bogen-rand); padding: .7rem .7rem .6rem;
+  text-decoration: none; color: var(--tinte); box-shadow: var(--schatten);
+}
+.herbar .foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--papier); }
+.herbar .foto img { width: 100%; height: 100%; object-fit: cover; }
+.herbar .foto::before, .herbar .foto::after {
+  content: ""; position: absolute; width: 46px; height: 16px; background: var(--klebeband); z-index: 1;
+}
+.herbar .foto::before { top: 6px; left: -10px; transform: rotate(-32deg); }
+.herbar .foto::after { bottom: 8px; right: -10px; transform: rotate(-28deg); }
+.etikett {
+  margin-top: .6rem; border: 1px solid var(--tinte-2); padding: .4rem .55rem .35rem; background: var(--bogen);
+}
+.etikett strong { display: block; font-family: var(--schrift-titel); font-weight: 400; font-size: 1.25rem; line-height: 1.15; }
+.etikett .latein { display: block; font-size: .95rem; color: var(--tinte-2); }
+.etikett .zeit { display: block; font-size: .88rem; color: var(--tinte-2); border-top: 1px dotted var(--tinte-2); margin-top: .3rem; padding-top: .2rem; }
+.herbar:hover .etikett strong { text-decoration: underline; text-underline-offset: .15em; }
+.herbar .marker { position: absolute; top: .9rem; right: .9rem; z-index: 2; }
+.punkt { display: inline-block; font-size: .8rem; line-height: 1.3; padding: .05rem .45rem; border-radius: 999px; background: var(--warnung); color: #fff; }
+.punkt.ess { background: var(--akzent); }
+
+/* ---------- Kraut-Detail ---------- */
+.zurueck { display: inline-block; margin-bottom: 1rem; }
+.kraut-kopf { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 820px) { .kraut-kopf { grid-template-columns: minmax(16rem, 26rem) 1fr; gap: 2.5rem; } }
+.kraut-bild { background: var(--bogen); border: 1px solid var(--bogen-rand); padding: .8rem; box-shadow: var(--schatten); position: relative; }
+.kraut-bild img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.kraut-bild figcaption { font-size: .82rem; color: var(--tinte-2); margin-top: .45rem; line-height: 1.35; }
+.kraut-titel h1 { margin-bottom: .1em; }
+.kraut-titel .latein { font-size: 1.25rem; color: var(--tinte-2); }
+.steckbrief { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; margin: 1.25rem 0; padding: .9rem 1rem; border: 1px solid var(--tinte-2); background: var(--bogen); }
+.steckbrief dt { font-style: italic; color: var(--tinte-2); }
+.steckbrief dd { margin: 0; }
+.abschnitt { max-width: var(--spalte); }
+.abschnitt h2 { font-size: 1.7rem; margin-top: 1.8em; }
+
+.hinweis { border-left: 3px solid var(--akzent); padding: .6rem 1rem; background: var(--bogen); margin: 1rem 0 1.25rem; }
+.hinweis > :last-child { margin-bottom: 0; }
+.warnkasten { border-left: 3px solid var(--warnung); background: var(--warnung-grund); padding: .7rem 1rem; margin: 1rem 0 1.25rem; }
+.warnkasten h3, .warnkasten h4 { margin-top: 0; color: var(--warnung); }
+.warnkasten > :last-child { margin-bottom: 0; }
+
+.dosis { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.dosis th, .dosis td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--bogen-rand); }
+.dosis th { font-weight: 500; font-style: italic; color: var(--tinte-2); }
+.tabelle-wrap { overflow-x: auto; margin-bottom: 1.25rem; }
+.quelle { font-size: .9rem; color: var(--tinte-2); font-style: italic; }
+
+.monate { display: grid; grid-template-columns: max-content repeat(12, minmax(1.4rem, 1fr)); gap: 2px; font-size: .85rem; align-items: center; margin: .5rem 0 1.25rem; }
+.monate .m { text-align: center; color: var(--tinte-2); }
+.monate .z { height: 1rem; background: var(--bogen-rand); opacity: .45; }
+.monate .z.bl { background: var(--gold-hell); opacity: 1; }
+.monate .z.er { background: var(--akzent); opacity: 1; }
+.monate .lab { padding-right: .6rem; font-style: italic; color: var(--tinte-2); }
+.legende { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .9rem; color: var(--tinte-2); margin-bottom: 1rem; }
+.legende i { display: inline-block; width: .9rem; height: .9rem; vertical-align: -2px; margin-right: .3rem; }
+
+.verweise { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+
+/* ---------- Kalender-Tabelle ---------- */
+.kalender { border-collapse: collapse; width: 100%; min-width: 44rem; font-size: .95rem; }
+.kalender th, .kalender td { border-bottom: 1px solid var(--bogen-rand); padding: .25rem .2rem; text-align: center; }
+.kalender th:first-child, .kalender td:first-child { text-align: left; padding-right: .75rem; white-space: nowrap; }
+.kalender td span { display: block; height: .9rem; border-radius: 2px; }
+.kalender .bl { background: var(--gold-hell); }
+.kalender .er { background: var(--akzent); }
+.kalender .be { background: linear-gradient(90deg, var(--gold-hell) 50%, var(--akzent) 50%); }
+.kalender .jetzt { outline: 2px solid var(--gold); outline-offset: -2px; }
+.jahreszeit-kopf th { font-family: var(--schrift-titel); font-weight: 400; font-size: 1rem; }
+
+/* ---------- Karten für Zubereitung, Rezepte ---------- */
+.raster-2 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+.blatt { background: var(--bogen); border: 1px solid var(--bogen-rand); padding: 1.1rem 1.25rem; }
+.blatt h3 { margin-top: 0; }
+.blatt ol, .blatt ul { padding-left: 1.2rem; }
+.blatt li { margin-bottom: .3rem; }
+details.blatt summary { cursor: pointer; font-family: var(--schrift-titel); font-size: 1.35rem; list-style: none; }
+details.blatt summary::-webkit-details-marker { display: none; }
+details.blatt summary::after { content: "+"; float: right; font-family: var(--schrift-text); color: var(--tinte-2); }
+details.blatt[open] summary::after { content: "–"; }
+details.blatt[open] summary { margin-bottom: .6rem; }
+.meta { color: var(--tinte-2); font-style: italic; font-size: .98rem; }
+
+/* ---------- Doppelgänger ---------- */
+.paar { display: grid; gap: 1rem; grid-template-columns: 1fr; border-top: 1px solid var(--bogen-rand); padding: 1.5rem 0; }
+@media (min-width: 760px) { .paar { grid-template-columns: 1fr 1fr; } .paar .merkmale { grid-column: 1 / -1; } }
+.paar figure { margin: 0; background: var(--bogen); border: 1px solid var(--bogen-rand); padding: .6rem; }
+.paar figure img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.paar figcaption { padding-top: .4rem; }
+.paar figcaption strong { font-family: var(--schrift-titel); font-weight: 400; font-size: 1.25rem; }
+.paar .gift figcaption strong { color: var(--warnung); }
+.paar .gift { border-color: var(--warnung); }
+.merkmale table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.merkmale th, .merkmale td { text-align: left; vertical-align: top; padding: .4rem .5rem; border-bottom: 1px solid var(--bogen-rand); }
+.merkmale th { font-style: italic; font-weight: 400; color: var(--tinte-2); width: 9rem; }
+.notruf { font-size: 1.1rem; }
+.notruf strong { font-family: var(--schrift-titel); font-weight: 400; font-size: 1.35rem; }
+
+/* ---------- Kapitel II: Vitrinen (Bogenfenster) ---------- */
+.vitrine-raster { display: grid; gap: 1.75rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
+.vitrine { text-decoration: none; color: var(--tinte); display: block; text-align: center; }
+.vitrine .nische {
+  aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 6px 6px;
+  border: 1px solid var(--bogen-rand); background: var(--bogen);
+}
+.vitrine .nische img { width: 100%; height: 100%; object-fit: cover; }
+.vitrine strong { display: block; font-family: var(--schrift-titel); font-weight: 400; font-size: 1.3rem; margin-top: .55rem; }
+.vitrine span { display: block; font-size: .93rem; color: var(--tinte-2); font-style: italic; }
+.vitrine:hover .nische { border-color: var(--gold); }
+.vitrine:hover strong { color: var(--gold); }
+
+.stein-kopf { display: grid; gap: 1.5rem; align-items: start; }
+@media (min-width: 820px) { .stein-kopf { grid-template-columns: minmax(14rem, 22rem) 1fr; gap: 2.5rem; } }
+.stein-bild { margin: 0; }
+.stein-bild img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 999px 999px 6px 6px; border: 1px solid var(--bogen-rand); }
+.stein-bild figcaption { font-size: .82rem; color: var(--tinte-2); margin-top: .5rem; line-height: 1.35; }
+.pflege { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; margin: 1rem 0; padding: 0; list-style: none; }
+.pflege li { border: 1px solid var(--bogen-rand); padding: .45rem .6rem; font-size: .98rem; }
+.pflege li b { font-weight: 500; display: block; font-size: .9rem; color: var(--tinte-2); font-style: italic; }
+.pflege .ja { border-color: color-mix(in srgb, var(--akzent) 60%, transparent); }
+.pflege .nein { border-color: var(--warnung); }
+.pflege .nein span { color: var(--warnung); }
+
+/* ---------- Mond ---------- */
+.mond-svg .hell { fill: #EDEFF5; }
+.mond-svg .dunkel { fill: #3A3858; }
+body:not([data-chapter="nacht"]) .mond-svg .dunkel { fill: #B9C0AE; }
+body:not([data-chapter="nacht"]) .mond-svg .hell { fill: #FBFCF7; stroke: #8E9887; stroke-width: .6; }
+.mond-jetzt { display: grid; gap: 1.5rem; align-items: center; margin: 1rem 0 2rem; }
+@media (min-width: 720px) { .mond-jetzt { grid-template-columns: 200px 1fr; } }
+.mond-jetzt .mond-svg { width: 200px; height: 200px; margin: 0 auto; filter: drop-shadow(0 0 28px rgba(220,226,255,.22)); }
+.mond-navi { display: flex; align-items: center; gap: 1rem; margin-bottom: .75rem; }
+.mond-navi h3 { margin: 0; min-width: 11rem; text-align: center; }
+.mond-navi button { font: inherit; background: none; color: var(--tinte); border: 1px solid var(--bogen-rand); border-radius: 999px; padding: .2rem .8rem; cursor: pointer; }
+.mondmonat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.mondmonat .wt { text-align: center; font-style: italic; color: var(--tinte-2); font-size: .9rem; }
+.mondmonat .tag { min-height: 5.6rem; border: 1px solid var(--bogen-rand); padding: .25rem; font-size: .8rem; display: flex; flex-direction: column; align-items: center; gap: .1rem; background: var(--bogen); }
+.mondmonat .tag.heute { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.mondmonat .tag .nr { align-self: flex-start; color: var(--tinte-2); }
+.mondmonat .tag svg { width: 26px; height: 26px; }
+.mondmonat .tag .zeichen { font-size: .78rem; color: var(--tinte-2); text-align: center; line-height: 1.2; }
+.mondmonat .tag .ev { color: var(--gold); font-size: .75rem; text-align: center; line-height: 1.15; }
+@media (max-width: 560px) { .mondmonat .tag { min-height: 4.2rem; padding: .15rem; } .mondmonat .tag .zeichen { display: none; } .mondmonat .tag svg { width: 20px; height: 20px; } }
+
+.phasen { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.phase { border: 1px solid var(--bogen-rand); padding: 1rem; background: var(--bogen); }
+.phase svg { width: 48px; height: 48px; float: right; margin-left: .5rem; }
+.phase h3 { margin-top: 0; }
+
+/* ---------- Sternzeichen ---------- */
+.zeichen-raster { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.zeichen-karte { border: 1px solid var(--bogen-rand); background: var(--bogen); padding: 1rem 1.1rem; }
+.zeichen-karte .sym { font-size: 2.2rem; line-height: 1; color: var(--gold); float: right; font-family: "Segoe UI Symbol", "Noto Sans Symbols", serif; }
+.zeichen-karte h3 { margin: 0 0 .1em; }
+.zeichen-karte .meta { margin-bottom: .6rem; }
+.zeichen-karte dl { display: grid; grid-template-columns: max-content 1fr; gap: .15rem .75rem; font-size: 1rem; margin: 0; }
+.zeichen-karte dt { font-style: italic; color: var(--tinte-2); }
+.zeichen-karte dd { margin: 0; }
+.zeichen-karte.aktiv { border-color: var(--gold); }
+
+/* ---------- Chakren ---------- */
+.chakren { list-style: none; padding: 0; display: grid; gap: .75rem; }
+.chakren li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 1rem; border-bottom: 1px solid var(--bogen-rand); padding-bottom: .75rem; }
+.chakren .farbe { width: 1.2rem; height: 100%; min-height: 3rem; border-radius: 999px; }
+
+/* ---------- Jahresrad ---------- */
+.jahresrad { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+
+/* ---------- Quellen ---------- */
+.credits { font-size: .92rem; columns: 2 22rem; column-gap: 2rem; }
+.credits li { break-inside: avoid; margin-bottom: .35rem; }
+
+/* ---------- Druck ---------- */
+@media print {
+  .kopf, .register, .filter, .fuss { display: none; }
+  main { margin: 0 !important; }
+  body { background: #fff; color: #000; }
+}
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 560px) { .kopf-zeit { display: none; } .marke { margin-left: auto; margin-right: auto; } }
