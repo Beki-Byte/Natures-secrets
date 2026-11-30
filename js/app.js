@@ -7,7 +7,6 @@
   const GIFT = window.GIFTPFLANZEN || [];
   const K1 = window.KAPITEL1 || {};
   const BILD = window.BILDER || {};
-  const main = document.getElementById("inhalt");
 
   const MONATE = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
   const MONATE_LANG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -140,8 +139,8 @@
           <button type="button" data-wert="1" aria-pressed="${filterZustand.essbar}">Essbar</button>
         </div>
       </div>
-      <p class="anzahl" id="anzahl" aria-live="polite"></p>
-      <div class="bogen-raster" id="raster"></div>
+      ${(() => { const t = kraeuterTreffer(); return `<p class="anzahl" aria-live="polite">${t.length} von ${KR.length} Kräutern</p>
+      <div class="bogen-raster">${t.map(herbarKarte).join("") || `<p class="leer">Kein Kraut passt zu dieser Suche. Nimm einen Filter heraus oder such nach einem anderen Wort.</p>`}</div>`; })()}
     </div>`;
   };
 
@@ -153,12 +152,10 @@
     </a>`;
   }
 
-  function kraeuterFiltern() {
-    const raster = document.getElementById("raster");
-    if (!raster) return;
+  function kraeuterTreffer() {
     const q = filterZustand.q.trim().toLowerCase();
     const zeit = H.ZEITEN.find((z) => z.id === filterZustand.zeit);
-    const treffer = KR.filter((k) => {
+    return KR.filter((k) => {
       if (q) {
         const heu = [k.name, k.latein, ...(k.alias || []), k.kurz, ...(k.wirkung || []), ...(k.beschwerden || []).map((b) => BESCHWERDEN[b]?.name || "")].join(" ").toLowerCase();
         if (!heu.includes(q)) return false;
@@ -168,26 +165,6 @@
       if (filterZustand.essbar && !k.kueche?.essbar) return false;
       return true;
     });
-    raster.innerHTML = treffer.map(herbarKarte).join("") || `<p class="leer">Kein Kraut passt zu dieser Suche. Nimm einen Filter heraus oder such nach einem anderen Wort.</p>`;
-    document.getElementById("anzahl").textContent = `${treffer.length} von ${KR.length} Kräutern`;
-  }
-
-  function kraeuterAktivieren() {
-    const suche = document.getElementById("suche");
-    if (!suche) return;
-    suche.addEventListener("input", () => { filterZustand.q = suche.value; kraeuterFiltern(); });
-    document.querySelectorAll(".filter-gruppe").forEach((g) => {
-      g.addEventListener("click", (e) => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        const gruppe = g.dataset.gruppe;
-        if (gruppe === "essbar") filterZustand.essbar = !filterZustand.essbar;
-        else filterZustand[gruppe] = filterZustand[gruppe] === b.dataset.wert ? "" : b.dataset.wert;
-        g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", gruppe === "essbar" ? String(filterZustand.essbar) : String(filterZustand[gruppe] === x.dataset.wert)));
-        kraeuterFiltern();
-      });
-    });
-    kraeuterFiltern();
   }
 
   function krautSeite(id) {
@@ -324,14 +301,14 @@
       <h2>Rezepte</h2>
       <div class="raster-2">
         ${(K1.rezepte || []).map((r) => `
-          <details class="blatt">
-            <summary>${esc(r.name)}</summary>
+          <section class="blatt">
+            <h3>${esc(r.name)}</h3>
             <p class="meta">${esc(r.zeit)}${r.menge ? `, ${esc(r.menge)}` : ""}</p>
             ${absatz(r.text)}
             <h4>Zutaten</h4>${liste(r.zutaten)}
             <h4>Zubereitung</h4><ol>${r.schritte.map((s) => `<li>${s}</li>`).join("")}</ol>
             ${r.kraeuter?.length ? chips(r.kraeuter, krautChip) : ""}
-          </details>`).join("")}
+          </section>`).join("")}
       </div>
       <h2>Welches Kraut passt wozu</h2>
       <div class="tabelle-wrap"><table class="dosis">
@@ -412,17 +389,15 @@
           ${["Schutz", "Erdung", "Liebe", "Ruhe", "Mut", "Fülle", "Klarheit", "Intuition"].map((e) => `<button type="button" data-wert="${e}" aria-pressed="${steinFilter.energie === e}">${e}</button>`).join("")}
         </div>
       </div>
-      <p class="anzahl" id="anzahl" aria-live="polite"></p>
-      <div class="vitrine-raster" id="raster"></div>
+      ${(() => { const t = steineTreffer(); return `<p class="anzahl" aria-live="polite">${t.length} von ${ST.length} Steinen</p>
+      <div class="vitrine-raster">${t.map((s) => `<a class="vitrine" href="#/steine/${s.id}"><div class="nische"><img src="${bildSrc(s.id, "steine")}" alt="${esc(s.name)}" loading="lazy" width="360" height="480"></div><strong>${esc(s.name)}</strong><span>${esc(s.energie.slice(0, 3).join(", "))}</span></a>`).join("") || `<p class="leer">Kein Stein passt zu beiden Filtern. Nimm einen heraus.</p>`}</div>`; })()}
     </div>`;
   };
   const chakraKey = (n) => ({ "Wurzelchakra": "wurzel", "Sakralchakra": "sakral", "Solarplexus": "solarplexus", "Herzchakra": "herz", "Halschakra": "hals", "Stirnchakra": "stirn", "Kronenchakra": "krone" }[n]);
   const ENERGIE_WORTE = { Schutz: ["Schutz", "Abschirmung"], Erdung: ["Erdung"], Liebe: ["Liebe", "Herz", "Sanftmut", "Selbstannahme", "Mitgefühl", "Vergebung"], Ruhe: ["Ruhe", "Gelassenheit", "Frieden", "Schlaf", "Harmonie"], Mut: ["Mut", "Kraft", "Ausdauer", "Willenskraft", "Leidenschaft", "Lebenskraft"], Fülle: ["Fülle", "Glück", "Wachstum"], Klarheit: ["Klarheit", "Fokus", "Konzentration", "Ordnung", "Logik", "Lernen", "Wahrheit"], Intuition: ["Intuition", "Träume", "Weisheit"] };
 
-  function steineFiltern() {
-    const raster = document.getElementById("raster");
-    if (!raster) return;
-    const t = ST.filter((s) => {
+  function steineTreffer() {
+    return ST.filter((s) => {
       if (steinFilter.chakra && s.chakra !== steinFilter.chakra) return false;
       if (steinFilter.energie) {
         const worte = ENERGIE_WORTE[steinFilter.energie];
@@ -430,21 +405,6 @@
       }
       return true;
     });
-    raster.innerHTML = t.map((s) => `<a class="vitrine" href="#/steine/${s.id}"><div class="nische"><img src="${bildSrc(s.id, "steine")}" alt="${esc(s.name)}" loading="lazy" width="360" height="480"></div><strong>${esc(s.name)}</strong><span>${esc(s.energie.slice(0, 3).join(", "))}</span></a>`).join("") || `<p class="leer">Kein Stein passt zu beiden Filtern. Nimm einen heraus.</p>`;
-    document.getElementById("anzahl").textContent = `${t.length} von ${ST.length} Steinen`;
-  }
-  function steineAktivieren() {
-    document.querySelectorAll("[data-sgruppe]").forEach((g) => {
-      g.addEventListener("click", (e) => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        const gr = g.dataset.sgruppe;
-        steinFilter[gr] = steinFilter[gr] === b.dataset.wert ? "" : b.dataset.wert;
-        g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(steinFilter[gr] === x.dataset.wert)));
-        steineFiltern();
-      });
-    });
-    steineFiltern();
   }
 
   const PFLEGE_NAMEN = { wasser: "Wasser", salz: "Salz", sonne: "Sonne", mond: "Mondlicht", erde: "Erde", rauch: "Rauch", klang: "Klang" };
@@ -574,12 +534,12 @@
       </section>
       <section aria-labelledby="mm-titel">
         <div class="mond-navi">
-          <button type="button" id="mond-zurueck" aria-label="Voriger Monat">‹</button>
-          <h3 id="mm-titel"></h3>
-          <button type="button" id="mond-vor" aria-label="Nächster Monat">›</button>
-          <button type="button" id="mond-heute-btn">Heute</button>
+          <button type="button" data-mond="-1" aria-label="Voriger Monat">‹</button>
+          <h3 id="mm-titel">${MONATE_LANG[mondMonat.getMonth()]} ${mondMonat.getFullYear()}</h3>
+          <button type="button" data-mond="1" aria-label="Nächster Monat">›</button>
+          <button type="button" data-mond="0">Heute</button>
         </div>
-        <div class="mondmonat" id="mondmonat"></div>
+        <div class="mondmonat">${mondMonatHTML()}</div>
       </section>
       <h2>Die acht Gesichter des Mondes</h2>
       <div class="phasen">${H.PHASEN.map((p, i) => {
@@ -592,11 +552,8 @@
     </div>`;
   };
 
-  function mondMonatZeichnen() {
-    const box = document.getElementById("mondmonat");
-    if (!box) return;
+  function mondMonatHTML() {
     const j = mondMonat.getFullYear(), m = mondMonat.getMonth();
-    document.getElementById("mm-titel").textContent = `${MONATE_LANG[m]} ${j}`;
     const tage = new Date(j, m + 1, 0).getDate();
     const versatz = (new Date(j, m, 1).getDay() + 6) % 7;
     const heute = new Date();
@@ -610,14 +567,7 @@
       const haupt = ph.winkel !== undefined;
       html += `<div class="tag ${istHeute ? "heute" : ""}"><span class="nr">${d}</span>${H.mondSVG(l.elong, 26, ph.name)}${haupt ? `<span class="ev">${ph.name}</span>` : ""}<span class="zeichen">${H.TIERKREIS[l.zeichenIndex]}</span></div>`;
     }
-    box.innerHTML = html;
-  }
-  function mondAktivieren() {
-    const v = (d) => { mondMonat = new Date(mondMonat.getFullYear(), mondMonat.getMonth() + d, 1); mondMonatZeichnen(); };
-    document.getElementById("mond-zurueck")?.addEventListener("click", () => v(-1));
-    document.getElementById("mond-vor")?.addEventListener("click", () => v(1));
-    document.getElementById("mond-heute-btn")?.addEventListener("click", () => { const n = new Date(); mondMonat = new Date(n.getFullYear(), n.getMonth(), 1); mondMonatZeichnen(); });
-    mondMonatZeichnen();
+    return html;
   }
 
   seiten["energie"] = () => `
@@ -673,7 +623,7 @@
       <h2>Das Kräuterjahr</h2>
       <div class="jahresrad">${(window.JAHRESKREIS || []).map((f) => `<section class="blatt"><h3>${f.name}</h3><p class="meta">${f.datum}, ${f.zeit}</p><p>${esc(f.bedeutung)}</p><p><strong>Was jetzt zu tun ist:</strong> ${esc(f.brauch)}</p><p class="meta">Kräuter</p>${chips(f.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(f.steine, steinChip)}</section>`).join("")}</div>
       <h2>Wohlfühl-Anwendungen</h2>
-      <div class="raster-2">${(window.RITUALE || []).map((r) => `<details class="blatt"><summary>${esc(r.name)}</summary><p class="meta">Passende Mondphase: ${esc(r.mond)}. Kerze: ${esc(r.zutaten.kerze)}</p><ol>${r.schritte.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="meta">Kräuter</p>${chips(r.zutaten.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(r.zutaten.steine, steinChip)}</details>`).join("")}</div>
+      <div class="raster-2">${(window.RITUALE || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p class="meta">Passende Mondphase: ${esc(r.mond)}. Kerze: ${esc(r.zutaten.kerze)}</p><ol>${r.schritte.map((s) => `<li>${esc(s)}</li>`).join("")}</ol><p class="meta">Kräuter</p>${chips(r.zutaten.kraeuter, krautChip)}<p class="meta">Steine</p>${chips(r.zutaten.steine, steinChip)}</section>`).join("")}</div>
     </div>`;
   seiten["rituale"] = seiten["jahr"];
 
@@ -694,43 +644,339 @@
     </div>`;
 
   function nichtGefunden() {
-    return `<div class="seite text"><h1>Diese Seite ist verweht</h1><p>Hier liegt kein Blatt. Vielleicht hat der Wind es mitgenommen. Geh zurück zum <a href="#/">Anfang</a> oder zum <a href="#/kraeuter">Herbal Guide</a>.</p></div>`;
+    return `<div class="seite text"><h1>Diese Seite ist verweht</h1><p>Hier liegt kein Blatt. Vielleicht hat der Wind es mitgenommen.</p></div>`;
   }
 
-  /* ---------- Router ---------- */
-  function route() {
-    const hash = location.hash.replace(/^#\/?/, "");
-    const [pfad, anker] = hash.split("#");
-    const [teil, id] = pfad.split("/");
-    const fn = seiten[teil] || (teil ? nichtGefunden : seiten[""]);
-    document.body.dataset.chapter = NACHT.includes(teil) ? "nacht" : "tag";
-    main.innerHTML = fn(id);
-    const seite = main.firstElementChild;
-    if (seite) seite.classList.add("neu");
-    // Navigation markieren
-    document.querySelectorAll(".register a").forEach((a) => {
-      const ziel = a.getAttribute("href").replace(/^#\/?/, "");
-      if (ziel && ziel === teil) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-    });
-    register(false);
-    // Titel
-    const h1 = main.querySelector("h1");
-    document.title = h1 && teil ? `${h1.textContent.replace(/\s+/g, " ").trim()} – Nature's Secrets` : "Nature's Secrets";
-    // Seitenspezifisch
-    if (teil === "kraeuter" && !id) kraeuterAktivieren();
-    if (teil === "steine" && !id) steineAktivieren();
-    if (teil === "mond") mondAktivieren();
-    if (anker) {
-      const z = document.getElementById(anker);
-      if (z) { z.scrollIntoView(); return; }
+  /* =====================================================================
+     Das Buch: Abschnitte → Buchseiten → Blättern
+     ===================================================================== */
+  const NACHT_SET = new Set(NACHT);
+  const ABS = [];
+  const neuerAbschnitt = (id, titel, fn) => ABS.push({ id, titel, fn, nacht: NACHT_SET.has(id.split("/")[0]), start: 0, anzahl: 0 });
+  neuerAbschnitt("", "", seiten[""]);
+  neuerAbschnitt("kraeuter", "Herbal Guide", () => seiten["kraeuter"]());
+  KR.forEach((k) => neuerAbschnitt("kraeuter/" + k.id, k.name, () => krautSeite(k.id)));
+  [["beschwerden", "Healer's Remedies"], ["zubereitung", "Preparations"], ["kueche", "Wild Kitchen"], ["kalender", "Harvest Calendar"], ["sammeln", "Gathering & Storing"], ["doppelgaenger", "Poisonous Twins"]]
+    .forEach(([i, t]) => neuerAbschnitt(i, t, seiten[i]));
+  neuerAbschnitt("steine", "Crystal Lexicon", () => seiten["steine"]());
+  ST.forEach((st) => neuerAbschnitt("steine/" + st.id, st.name, () => steinSeite(st.id)));
+  [["reinigen", "Cleansing & Charging"], ["sterne", "Star Signs"], ["mond", "Moon Calendar"], ["energie", "Energy Work"], ["raeuchern", "Smoke & Incense"], ["kerzen", "Candles & Stones"], ["wasser", "Moon & Sun Waters"], ["jahr", "The Herbal Year"], ["quellen", "Sources & Credits"]]
+    .forEach(([i, t]) => neuerAbschnitt(i, t, seiten[i]));
+  const abschnitt = (id) => ABS.find((x) => x.id === id);
+
+  const mess = document.getElementById("mess");
+  const ATOM = "p,h1,h2,h3,h4,h5,figure,img,svg,a,button,input,label,li,tr,dt,dd,blockquote,.herbar,.vitrine,.chip,.kp-kopf,.mondmonat,.monate,.mond-navi,.legende,.etikett,.tuer,.pflege,.titel-block,.kraut-bild,.stein-bild,.unterzeile,.anzahl";
+  const teilbar = (n) => n.nodeType === 1 && !n.matches(ATOM) && n.children.length > 0;
+
+  /* Verteilt das HTML eines Abschnitts auf Seiten fester Höhe. */
+  function seitenteilen(html) {
+    const quelle = document.createElement("div");
+    quelle.innerHTML = html.trim();
+    const wurzel = quelle.firstElementChild || quelle;
+    const hoehe = mess.clientHeight;
+    const ergebnis = [];
+    const pfad = [];
+    let seite = null, platziert = 0, letztes = null;
+    const passt = () => seite.offsetHeight <= hoehe + 1;
+    const behaelter = () => (pfad.length ? pfad[pfad.length - 1].kopie : seite);
+
+    function neueSeite() {
+      let mitnehmen = null;
+      if (letztes && letztes.nodeType === 1 && /^H[1-4]$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && letztes === letztes.parentNode.lastElementChild) {
+        mitnehmen = letztes; letztes.remove();
+      }
+      seite = wurzel.cloneNode(false);
+      mess.replaceChildren(seite);
+      ergebnis.push(seite);
+      platziert = 0;
+      let eltern = seite;
+      for (const p of pfad) {
+        const k = p.orig.cloneNode(false);
+        k.removeAttribute("id");
+        k.setAttribute("data-huelle", "");
+        if (p.kopf) k.appendChild(p.kopf.cloneNode(true));
+        if (p.orig.tagName === "OL" && p.kopie) { k.setAttribute("start", String(parseInt(p.kopie.getAttribute("start") || "1", 10) + p.kopie.querySelectorAll(":scope > li").length)); }
+        eltern.appendChild(k);
+        p.kopie = k;
+        eltern = k;
+      }
+      if (mitnehmen) { behaelter().appendChild(mitnehmen); platziert = 1; }
     }
-    window.scrollTo(0, 0);
-    const blatt = document.getElementById("blatt-rechts");
-    if (blatt) blatt.scrollTop = 0;
-    main.focus({ preventScroll: true });
+
+    function setze(node) {
+      if (node.nodeType === 3) { if (!node.textContent.trim()) return; }
+      else if (node.nodeType !== 1) return;
+      const b = behaelter();
+      b.appendChild(node);
+      if (passt()) { platziert++; letztes = node; return; }
+      b.removeChild(node);
+      if (teilbar(node)) {
+        const huelle = node.cloneNode(false);
+        huelle.setAttribute("data-huelle", "");
+        b.appendChild(huelle);
+        if (!passt() && platziert > 0) { b.removeChild(huelle); neueSeite(); setze(node); return; }
+        const th = node.tagName === "TABLE" ? node.querySelector(":scope > thead") : null;
+        pfad.push({ orig: node, kopie: huelle, kopf: th ? th.cloneNode(true) : null });
+        for (const kind of [...node.childNodes]) setze(kind);
+        pfad.pop();
+        return;
+      }
+      if (platziert === 0) { b.appendChild(node); platziert++; letztes = node; if (node.classList) node.classList.add("zu-gross"); return; }
+      neueSeite();
+      setze(node);
+    }
+
+    neueSeite();
+    for (const kind of [...wurzel.childNodes]) setze(kind);
+    mess.replaceChildren();
+    ergebnis.forEach((sei) => sei.querySelectorAll("[data-huelle]").forEach((e) => { if (!e.textContent.trim() && !e.querySelector("img,svg,input")) e.remove(); }));
+    return ergebnis.filter((sei) => sei.textContent.trim() || sei.querySelector("img,svg"));
   }
 
-  /* Register (mobiles Menü) */
+  function baueSeite(inhalt, a) {
+    const el = document.createElement("div");
+    el.className = "buchseite" + (a.nacht ? " nacht" : "");
+    el.dataset.abschnitt = a.id;
+    el.innerHTML = `<div class="kolumne">${esc(a.titel)}</div><div class="seiteninhalt"></div><div class="seitenzahl"></div>`;
+    el.querySelector(".seiteninhalt").appendChild(inhalt);
+    return el;
+  }
+
+  let blaetter = [];
+  let anker = {};
+  function nummerieren() {
+    blaetter.forEach((el, i) => {
+      el.querySelector(".seitenzahl").textContent = i === 0 ? "" : String(i);
+      el.classList.toggle("links", quer && i % 2 === 0);
+      el.classList.toggle("rechts", !quer || i % 2 === 1);
+      el.dataset.nr = i;
+    });
+    anker = {};
+    blaetter.forEach((el, i) => el.querySelectorAll(".seiteninhalt [id]").forEach((e) => { if (anker[e.id] === undefined) anker[e.id] = i; }));
+    lesezeichenZeigen();
+  }
+
+  const pause = () => new Promise((r) => setTimeout(r, 0));
+  async function binden() {
+    blaetter = [];
+    for (let i = 0; i < ABS.length; i++) {
+      const a = ABS[i];
+      a.start = blaetter.length;
+      const teile = seitenteilen(a.fn());
+      teile.forEach((t) => blaetter.push(baueSeite(t, a)));
+      a.anzahl = teile.length;
+      if (i % 8 === 7) await pause();
+    }
+    nummerieren();
+  }
+
+  function neuBinden(id) {
+    const a = abschnitt(id);
+    const i = ABS.indexOf(a);
+    const teile = seitenteilen(a.fn()).map((t) => baueSeite(t, a));
+    blaetter.splice(a.start, a.anzahl, ...teile);
+    const diff = teile.length - a.anzahl;
+    a.anzahl = teile.length;
+    for (let j = i + 1; j < ABS.length; j++) ABS[j].start += diff;
+    nummerieren();
+    if (pf) { pf.updateFromHtml(blaetter); pf.turnToPage(a.start); nachBlaettern(); }
+  }
+
+  /* ---------- Größe der Seiten ---------- */
+  const bereich = document.getElementById("buchbereich");
+  const rahmen = document.getElementById("buchrahmen");
+  let quer = true, mass = { w: 0, h: 0 };
+  function berechneMass() {
+    const rahmenRand = window.innerWidth >= 900 ? 28 : 12;
+    const breit = bereich.clientWidth - 32 - rahmenRand;
+    const steuer = window.innerWidth >= 900 ? 64 : 104;
+    const hoch = window.innerHeight - steuer - 40;
+    quer = window.innerWidth >= 900 && breit >= 2 * 340;
+    let w, h;
+    if (quer) {
+      h = Math.min(hoch, 940);
+      w = Math.min(breit / 2, h * 0.74);
+      h = Math.min(h, Math.round(w / 0.66));
+    } else {
+      w = Math.min(bereich.clientWidth - 12 - rahmenRand, 600);
+      h = Math.min(hoch + 20, Math.round(w * 1.9));
+    }
+    mass = { w: Math.floor(w), h: Math.floor(h) };
+    const px = quer ? 34 : 20;
+    document.documentElement.style.setProperty("--sw", mass.w + "px");
+    document.documentElement.style.setProperty("--sh", mass.h + "px");
+    document.documentElement.style.setProperty("--px", px + "px");
+  }
+
+  /* ---------- StPageFlip ---------- */
+  let pf = null;
+  function aufbauen(startSeite) {
+    if (pf) { try { pf.destroy(); } catch (e) { /* schon weg */ } pf = null; }
+    const block = document.createElement("div");
+    block.id = "buchblock";
+    rahmen.querySelector("#buchblock")?.remove();
+    rahmen.prepend(block);
+    const breite = quer ? mass.w * 2 : mass.w;
+    rahmen.style.width = breite + 2 * parseFloat(getComputedStyle(rahmen).paddingLeft) + "px";
+    block.style.width = breite + "px";
+    pf = new St.PageFlip(block, {
+      width: mass.w, height: mass.h, size: "fixed", autoSize: true,
+      minWidth: mass.w, maxWidth: mass.w, minHeight: mass.h, maxHeight: mass.h,
+      usePortrait: true, showCover: false, startPage: Math.max(0, Math.min(startSeite, blaetter.length - 1)),
+      mobileScrollSupport: false, clickEventForward: true, disableFlipByClick: true,
+      showPageCorners: true, maxShadowOpacity: 0.45, flippingTime: ruhig() ? 1 : 850, swipeDistance: 25, startZIndex: 2,
+    });
+    pf.loadFromHTML(blaetter);
+    pf.on("flip", () => nachBlaettern());
+    pf.on("changeOrientation", () => nachBlaettern());
+    nachBlaettern();
+  }
+
+  const aktuelleSeite = () => (pf ? pf.getCurrentPageIndex() : 0);
+  function abschnittVon(i) {
+    let tr = ABS[0];
+    for (const a of ABS) { if (a.start <= i) tr = a; else break; }
+    return tr;
+  }
+  function sichtbarerAbschnitt() {
+    const i = aktuelleSeite();
+    const kandidat = quer && blaetter[i + 1] ? i + 1 : i;
+    return abschnittVon(kandidat);
+  }
+
+  let eigenerHash = false;
+  const anzeige = document.getElementById("seitenanzeige");
+  function nachBlaettern() {
+    const i = aktuelleSeite();
+    const a = sichtbarerAbschnitt();
+    const ziel = "#/" + a.id;
+    if (location.hash !== ziel && !(a.id === "" && (location.hash === "" || location.hash === "#/"))) {
+      eigenerHash = true;
+      history.replaceState(null, "", ziel);
+      eigenerHash = false;
+    }
+    const oberteil = a.id.split("/")[0];
+    document.querySelectorAll(".register a").forEach((x) => {
+      const t = x.getAttribute("href").replace(/^#\/?/, "");
+      if (t && t === oberteil) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current");
+    });
+    const bis = quer && blaetter[i + 1] ? `–${i + 1}` : "";
+    anzeige.textContent = i === 0 ? `Titelseite${quer ? " und Seite 1" : ""}, ${blaetter.length - 1} Seiten` : `Seite ${i}${bis} von ${blaetter.length - 1}${a.titel ? `: ${a.titel}` : ""}`;
+    document.title = a.titel ? `${a.titel} – Nature's Secrets` : "Nature's Secrets";
+    lesezeichenKnopf();
+  }
+
+  function springe(ziel) {
+    const [pfad, ank] = ziel.replace(/^#\/?/, "").split("#");
+    const a = abschnitt(pfad);
+    if (!a) return;
+    let seite = a.start;
+    if (ank && anker[ank] !== undefined) seite = anker[ank];
+    if (!pf) { startBei = seite; return; }
+    const i = aktuelleSeite();
+    const sichtbar = quer ? [i, i + 1] : [i];
+    if (sichtbar.includes(seite)) { nachBlaettern(); return; }
+    if (ruhig()) pf.turnToPage(seite); else pf.flip(seite);
+  }
+
+  /* ---------- Lesezeichen ---------- */
+  const LZ_KEY = "natures-secrets-lesezeichen";
+  const lzLesen = () => { try { return JSON.parse(localStorage.getItem(LZ_KEY) || "null"); } catch (e) { return null; } };
+  const lzSchreiben = (v) => { try { if (v) localStorage.setItem(LZ_KEY, JSON.stringify(v)); else localStorage.removeItem(LZ_KEY); } catch (e) { /* privat */ } };
+  function lzSeite() {
+    const lz = lzLesen();
+    if (!lz) return null;
+    const a = abschnitt(lz.abschnitt);
+    if (!a) return null;
+    return a.start + Math.min(lz.versatz || 0, Math.max(0, a.anzahl - 1));
+  }
+  function lesezeichenZeigen() {
+    const n = lzSeite();
+    blaetter.forEach((el, i) => el.classList.toggle("lesezeichen", i === n));
+    document.querySelectorAll("[data-lz-springen]").forEach((b) => { b.hidden = n === null; });
+  }
+  const btnLz = document.getElementById("lesezeichen-setzen");
+  function lesezeichenKnopf() {
+    const n = lzSeite();
+    const i = aktuelleSeite();
+    const hier = n !== null && (n === i || (quer && n === i + 1));
+    btnLz.setAttribute("aria-pressed", String(hier));
+    btnLz.querySelector("span").textContent = hier ? "Lesezeichen entfernen" : "Lesezeichen setzen";
+  }
+  btnLz.addEventListener("click", () => {
+    const n = lzSeite();
+    const i = aktuelleSeite();
+    if (n !== null && (n === i || (quer && n === i + 1))) lzSchreiben(null);
+    else {
+      const ziel = quer && blaetter[i + 1] && i !== 0 ? i + 1 : i;
+      const a = abschnittVon(ziel);
+      lzSchreiben({ abschnitt: a.id, versatz: ziel - a.start });
+    }
+    lesezeichenZeigen();
+    lesezeichenKnopf();
+  });
+  function zumLesezeichen() {
+    const n = lzSeite();
+    if (n === null || !pf) return;
+    register(false);
+    if (ruhig()) pf.turnToPage(n); else pf.flip(n);
+  }
+
+  /* ---------- Bedienung ---------- */
+  document.getElementById("zurueck-blaettern").addEventListener("click", () => pf && pf.flipPrev());
+  document.getElementById("vor-blaettern").addEventListener("click", () => pf && pf.flipNext());
+  document.addEventListener("keydown", (e) => {
+    if (!pf || !szene.hidden || e.target.closest("input,textarea,select")) return;
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); pf.flipNext(); }
+    if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); pf.flipPrev(); }
+  });
+
+  // Filter, Suche und Mondkalender innerhalb der Seiten
+  let suchTimer = null;
+  document.addEventListener("click", (e) => {
+    const lzb = e.target.closest("[data-lz-springen]");
+    if (lzb) { zumLesezeichen(); return; }
+    const kb = e.target.closest(".filter-gruppe[data-gruppe] button");
+    if (kb) {
+      const gruppe = kb.closest(".filter-gruppe").dataset.gruppe;
+      if (gruppe === "essbar") filterZustand.essbar = !filterZustand.essbar;
+      else filterZustand[gruppe] = filterZustand[gruppe] === kb.dataset.wert ? "" : kb.dataset.wert;
+      neuBinden("kraeuter");
+      return;
+    }
+    const sb = e.target.closest("[data-sgruppe] button");
+    if (sb) {
+      const gr = sb.closest("[data-sgruppe]").dataset.sgruppe;
+      steinFilter[gr] = steinFilter[gr] === sb.dataset.wert ? "" : sb.dataset.wert;
+      neuBinden("steine");
+      return;
+    }
+    const mb = e.target.closest("[data-mond]");
+    if (mb) {
+      const d = +mb.dataset.mond;
+      const n = new Date();
+      mondMonat = d === 0 ? new Date(n.getFullYear(), n.getMonth(), 1) : new Date(mondMonat.getFullYear(), mondMonat.getMonth() + d, 1);
+      neuBinden("mond");
+    }
+  });
+  document.addEventListener("input", (e) => {
+    if (e.target.id !== "suche") return;
+    filterZustand.q = e.target.value;
+    clearTimeout(suchTimer);
+    suchTimer = setTimeout(() => {
+      neuBinden("kraeuter");
+      const fokus = (n) => {
+        const f = document.getElementById("suche");
+        if (!f) return;
+        f.focus({ preventScroll: true });
+        f.setSelectionRange(f.value.length, f.value.length);
+        if (document.activeElement !== f && n > 0) setTimeout(() => fokus(n - 1), 60);
+      };
+      requestAnimationFrame(() => fokus(5));
+    }, 450);
+  });
+
+  /* Register (Inhaltsverzeichnis) als Schublade auf kleineren Bildschirmen */
   const knopf = document.querySelector(".baendchen");
   const reg = document.getElementById("register");
   function register(offen) {
@@ -740,31 +986,49 @@
   knopf.addEventListener("click", () => register(!reg.classList.contains("offen")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") register(false); });
   document.addEventListener("click", (e) => { if (reg.classList.contains("offen") && !reg.contains(e.target) && !knopf.contains(e.target)) register(false); });
+  reg.addEventListener("click", (e) => { if (e.target.closest("a")) register(false); });
 
-  /* Kopfzeile: Jahreszeit und Mond */
-  function kopfzeile() {
-    const n = new Date();
-    const ph = H.phaseDesTages(n);
-    document.getElementById("kopf-zeit").textContent = `${H.jahreszeit(n).name}, ${ph.waca}`;
-  }
+  window.addEventListener("hashchange", () => {
+    if (eigenerHash) return;
+    if (!szene.hidden && !laeuft) { zeigeBuch(); merke("1"); }
+    springe(location.hash || "#/");
+  });
 
-  /* ---------- Das Buch: öffnen, schließen, umdrehen ---------- */
+  let groesseTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(groesseTimer);
+    groesseTimer = setTimeout(async () => {
+      const alt = { ...mass, quer };
+      const a = sichtbarerAbschnitt();
+      const versatz = aktuelleSeite() - a.start;
+      berechneMass();
+      if (alt.w === mass.w && alt.h === mass.h && alt.quer === quer) return;
+      await binden();
+      aufbauen(a.start + Math.max(0, Math.min(versatz, a.anzahl - 1)));
+    }, 350);
+  });
+
+  /* ---------- Das geschlossene Buch: öffnen, schließen, umdrehen ---------- */
   const szene = document.getElementById("szene");
   const buch3d = document.getElementById("buch3d");
   const buch = document.getElementById("buch");
   const btnAuf = document.getElementById("buch-oeffnen");
   const btnDreh = document.getElementById("buch-umdrehen");
-  const ruhig = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const btnLzSzene = document.getElementById("buch-lesezeichen");
+  function ruhig() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
   const warte = (ms) => new Promise((r) => setTimeout(r, ruhig() ? 0 : ms));
   const merke = (v) => { try { sessionStorage.setItem("buchOffen", v); } catch (e) { /* privat */ } };
   const gemerkt = () => { try { return sessionStorage.getItem("buchOffen") === "1"; } catch (e) { return false; } };
   let laeuft = false;
+  let startBei = 0;
+  let gebunden = null;
 
   function zeigeSzene() {
     szene.hidden = false;
     szene.classList.remove("weg");
     buch.setAttribute("aria-hidden", "true");
     buch.inert = true;
+    btnLzSzene.hidden = lzLesen() === null;
   }
   function zeigeBuch() {
     szene.hidden = true;
@@ -773,19 +1037,20 @@
     buch.classList.remove("erscheint"); void buch.offsetWidth; buch.classList.add("erscheint");
   }
 
-  async function oeffnen() {
+  async function oeffnen(zumLz) {
     if (laeuft) return; laeuft = true;
     buch3d.classList.remove("hinten");
     buch3d.classList.add("dreht");
     await warte(650);
     buch3d.classList.add("offen");
-    await warte(1150);
+    await Promise.all([warte(1150), gebunden]);
+    if (zumLz === true) { const n = lzSeite(); if (n !== null) pf.turnToPage(n); }
+    else if (!location.hash || location.hash === "#/") pf.turnToPage(0);
+    nachBlaettern();
     szene.classList.add("weg");
     await warte(450);
-    if (location.hash.replace(/^#\/?/, "") === "") route();
     zeigeBuch();
     merke("1");
-    main.focus({ preventScroll: true });
     laeuft = false;
   }
 
@@ -794,11 +1059,13 @@
     register(false);
     merke("0");
     btnAuf.hidden = seite === "hinten";
+    btnLzSzene.hidden = seite === "hinten" || lzLesen() === null;
     btnDreh.hidden = seite !== "hinten";
     if (seite === "hinten") {
       buch3d.classList.remove("offen", "dreht");
       buch3d.classList.add("hinten");
       zeigeSzene();
+      btnLzSzene.hidden = true;
     } else {
       buch3d.classList.remove("hinten");
       buch3d.classList.add("dreht", "offen");
@@ -812,20 +1079,30 @@
     laeuft = false;
   }
 
-  btnAuf.addEventListener("click", oeffnen);
+  btnAuf.addEventListener("click", () => oeffnen(false));
+  btnLzSzene.addEventListener("click", () => oeffnen(true));
   btnDreh.addEventListener("click", () => {
     buch3d.classList.remove("hinten");
-    btnDreh.hidden = true; btnAuf.hidden = false; btnAuf.focus();
+    btnDreh.hidden = true; btnAuf.hidden = false;
+    btnLzSzene.hidden = lzLesen() === null;
+    btnAuf.focus();
   });
-  buch3d.addEventListener("click", () => { if (!buch3d.classList.contains("hinten")) oeffnen(); });
+  buch3d.addEventListener("click", () => { if (!buch3d.classList.contains("hinten")) oeffnen(false); });
   document.addEventListener("click", (e) => {
     const zu = e.target.closest("[data-zu]");
     if (zu) schliessen(zu.dataset.zu);
   });
 
-  window.addEventListener("hashchange", () => { if (!szene.hidden && !laeuft) { zeigeBuch(); merke("1"); } route(); });
-  kopfzeile();
-  route();
+  /* ---------- Start ---------- */
   const startseite = location.hash.replace(/^#\/?/, "") === "";
   if (startseite && !gemerkt()) zeigeSzene(); else zeigeBuch();
+  gebunden = (async () => {
+    try { await document.fonts.ready; } catch (e) { /* egal */ }
+    berechneMass();
+    await binden();
+    const ziel = location.hash.replace(/^#\/?/, "");
+    if (ziel) springe("#/" + ziel);
+    aufbauen(startBei);
+    bereich.classList.add("gebunden");
+  })();
 })();

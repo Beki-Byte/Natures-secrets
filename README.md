@@ -7,7 +7,12 @@ Ein interaktives Kräuter- und Steinbuch, ganz auf Deutsch, mit einem Hauch Wald
 
 ## Das Buch
 
-Die Seite startet mit dem geschlossenen Buch (Cover, Buchrücken und Rückseite in `img/buch/`). „Buch öffnen“ klappt den Deckel auf. Am Computer liegt das Buch als Doppelseite da: links das Inhaltsverzeichnis, rechts der Inhalt. Am Handy öffnet das rote Lesebändchen das Inhaltsverzeichnis.
+Die Seite startet mit dem geschlossenen Buch (Cover, Buchrücken und Rückseite in `img/buch/`). „Buch öffnen“ klappt den Deckel auf. Danach ist es ein echtes Blätterbuch:
+
+- Alle Kapitel, jedes Kraut und jeder Stein werden automatisch auf Buchseiten fester Größe verteilt (`js/app.js`, Funktion `seitenteilen`). Listen, Raster und Tabellen werden dabei sauber über Seiten umbrochen.
+- Blättern: Seite mit Maus oder Finger an der Ecke greifen und ziehen, wischen, die Pfeile unter dem Buch oder die Pfeiltasten. Das Umblättern macht die Bibliothek [StPageFlip](https://github.com/Nodlik/StPageFlip) (MIT, in `js/vendor/`, leicht angepasst, damit Links, Knöpfe und das Suchfeld in den Seiten anklickbar bleiben).
+- Am großen Bildschirm liegt das Buch als Doppelseite da, das Inhaltsverzeichnis daneben. Am Handy ist es eine Seite, das rote Lesebändchen öffnet das Inhaltsverzeichnis.
+- Lesezeichen: „Lesezeichen setzen“ unter dem Buch. Es wird im Browser gespeichert und erscheint als rotes Bändchen auf der Seite. „Zum Lesezeichen“ im Inhaltsverzeichnis und „Beim Lesezeichen weiterlesen“ auf dem Cover springen dorthin.
 
 ## Ansehen
 
