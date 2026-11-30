@@ -750,5 +750,29 @@
   "author": "",
   "license": "CC BY-SA 3.0",
   "wiki": "Lapislazuli"
+ },
+ "aventurin": {
+  "file": "img/steine/aventurin.jpg",
+  "commons": "GreenAventurine.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:GreenAventurine.jpg",
+  "author": "Maatpublishing",
+  "license": "CC BY-SA 4.0",
+  "wiki": "Aventurin"
+ },
+ "sodalith": {
+  "file": "img/steine/sodalith.jpg",
+  "commons": "Sodalite,_pyrite_2.JPG",
+  "source": "https://commons.wikimedia.org/wiki/File:Sodalite,_pyrite_2.JPG",
+  "author": "Parent Géry",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Sodalith"
+ },
+ "onyx": {
+  "file": "img/steine/onyx.jpg",
+  "commons": "Black oval onyx cabochons 1.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Black_oval_onyx_cabochons_1.jpg",
+  "author": "W.carter",
+  "license": "CC BY 4.0",
+  "wiki": "Onyx"
  }
 }
