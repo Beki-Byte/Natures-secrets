@@ -6,6 +6,13 @@
 <title>Nature's Secrets</title>
 <meta name="description" content="Ein interaktives Kräuter- und Steinbuch: Heilkräuter, Zubereitung, Wildkräuterküche, Edelsteine, Mondkalender, Räuchern, Kerzen und Mondwasser.">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#1B1F19">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nature's Secrets">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -29,6 +36,10 @@
     <button type="button" id="buch-oeffnen">Buch öffnen</button>
     <button type="button" id="buch-lesezeichen" hidden>Beim Lesezeichen weiterlesen</button>
     <button type="button" id="buch-umdrehen" hidden>Zum Cover umdrehen</button>
+  </div>
+  <div class="szene-laden">
+    <button type="button" data-installieren hidden>Als App installieren</button>
+    <a href="download/Natures-Secrets-A5.pdf" download>PDF herunterladen</a>
   </div>
 </section>
 
@@ -67,6 +78,12 @@
     <button type="button" class="buch-zu" data-lz-springen hidden>Zum Lesezeichen</button>
     <button type="button" class="buch-zu" data-zu="vorne">Buch schließen</button>
   </div>
+  <p class="register-teil"><span>Herunterladen</span></p>
+  <div class="register-knoepfe laden">
+    <button type="button" class="buch-zu" data-installieren hidden>Als App installieren</button>
+    <a class="buch-zu" href="download/Natures-Secrets-A5.pdf" download>Als PDF herunterladen (A5)</a>
+    <p class="ios-hinweis" hidden>Auf iPhone und iPad: unten auf <strong>Teilen</strong> tippen, dann <strong>Zum Home-Bildschirm</strong>.</p>
+  </div>
 </nav>
 <button type="button" class="baendchen menu-knopf" aria-expanded="false" aria-controls="register"><span>Inhalt</span></button>
 
@@ -80,6 +97,7 @@
     <span class="seitenanzeige" id="seitenanzeige"></span>
     <button type="button" class="blaetter-knopf" id="vor-blaettern" aria-label="Weiterblättern">›</button>
     <button type="button" class="lz-knopf" id="lesezeichen-setzen" aria-pressed="false"><svg viewBox="0 0 16 22" aria-hidden="true"><path d="M2 1h12v20l-6-5-6 5z"/></svg><span>Lesezeichen setzen</span></button>
+    <button type="button" class="lz-knopf voll-knopf" id="vollbild" aria-pressed="false" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg><span>Vollbild</span></button>
   </div>
   <div class="messung" aria-hidden="true"><div class="buchseite"><div class="seiteninhalt" id="mess"></div></div></div>
 </div>

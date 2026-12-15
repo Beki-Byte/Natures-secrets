@@ -145,10 +145,10 @@
   };
 
   function herbarKarte(k) {
-    const warn = k.nurAeusserlich ? `<span class="marker"><span class="punkt">nur äußerlich</span></span>` : (k.kueche?.essbar ? `<span class="marker"><span class="punkt ess">essbar</span></span>` : "");
+    const warn = k.nurAeusserlich ? `<span class="marker"><span class="punkt">nur äußerlich</span></span>` : (k.kueche?.essbar ? `<span class="marker"><span class="punkt ess">essbar</span></span>` : `<span class="marker"><span class="punkt nicht-ess">nicht essbar</span></span>`);
     return `<a class="herbar" href="#/kraeuter/${k.id}">
       <div class="foto">${warn}<img src="${bildSrc(k.id, "kraeuter")}" alt="${esc(k.name)} (${esc(k.latein)})" loading="lazy" width="480" height="600"></div>
-      <div class="etikett"><strong>${esc(k.name)}</strong><span class="latein">${esc(k.latein)}</span><span class="zeit">Ernte: ${monatsSpanne(k.ernte)}</span></div>
+      <div class="etikett"><strong>${esc(k.name)}</strong><span class="latein">${esc(k.latein)}</span><span class="zeit">${k.ernte?.length ? `Ernte: ${monatsSpanne(k.ernte)}` : "Nicht heimisch, aus dem Laden"}</span></div>
     </a>`;
   }
 
@@ -209,7 +209,7 @@
             <dt>Familie</dt><dd>${esc(k.familie)}</dd>
             <dt>Verwendet</dt><dd>${esc(k.teil)}</dd>
             <dt>Blüte</dt><dd>${monatsSpanne(k.bluete)}</dd>
-            <dt>Ernte</dt><dd>${monatsSpanne(k.ernte)}${zeiten ? ` <span class="meta">(${zeiten})</span>` : ""}</dd>
+            <dt>Ernte</dt><dd>${k.ernte?.length ? monatsSpanne(k.ernte) : "nicht heimisch, frisch aus dem Laden"}${zeiten ? ` <span class="meta">(${zeiten})</span>` : ""}</dd>
             ${k.standort ? `<dt>Standort</dt><dd>${esc(k.standort)}</dd>` : ""}
             <dt>Grundlage</dt><dd>${esc(k.status || "")}</dd>
           </dl>
@@ -466,10 +466,10 @@
       <h2>Aufladen</h2>
       <div class="raster-2">${(window.AUFLADEN || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p></section>`).join("")}</div>
       <h2>Was verträgt welcher Stein?</h2>
-      <p class="text">Das ist reine Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab.</p>
-      <div class="tabelle-wrap"><table class="dosis">
-        <thead><tr><th scope="col">Stein</th>${Object.values(PFLEGE_NAMEN).map((n) => `<th scope="col">${n}</th>`).join("")}</tr></thead>
-        <tbody>${ST.map((s) => `<tr><td><a href="#/steine/${s.id}">${esc(s.name)}</a></td>${Object.keys(PFLEGE_NAMEN).map((k) => `<td style="${s.pflege[k] === false ? "color:var(--warnung)" : ""}">${pflegeWort(s.pflege[k])}</td>`).join("")}</tr>`).join("")}</tbody>
+      <p class="text">Das ist reine Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab. <strong>ja</strong> heißt geeignet, <strong>kurz</strong> nur kurz, <strong>nein</strong> meiden.</p>
+      <div class="tabelle-wrap"><table class="dosis pflegetabelle">
+        <thead><tr><th scope="col">Stein</th>${Object.entries(PFLEGE_NAMEN).map(([k, n]) => `<th scope="col">${k === "mond" ? "Mond" : n}</th>`).join("")}</tr></thead>
+        <tbody>${ST.map((s) => `<tr><td><a href="#/steine/${s.id}">${esc(s.name)}</a></td>${Object.keys(PFLEGE_NAMEN).map((k) => { const v = s.pflege[k]; return v === true ? `<td>ja</td>` : v === "kurz" ? `<td class="kurz">kurz</td>` : `<td class="nein">nein</td>`; }).join("")}</tr>`).join("")}</tbody>
       </table></div>
     </div>`;
 
@@ -665,7 +665,7 @@
   const abschnitt = (id) => ABS.find((x) => x.id === id);
 
   const mess = document.getElementById("mess");
-  const ATOM = "p,h1,h2,h3,h4,h5,figure,img,svg,a,button,input,label,li,tr,dt,dd,blockquote,.herbar,.vitrine,.chip,.kp-kopf,.mondmonat,.monate,.mond-navi,.legende,.etikett,.tuer,.pflege,.titel-block,.kraut-bild,.stein-bild,.unterzeile,.anzahl";
+  const ATOM = ".verweise,p,h1,h2,h3,h4,h5,figure,img,svg,a,button,input,label,li,tr,dt,dd,blockquote,.herbar,.vitrine,.chip,.kp-kopf,.mondmonat,.monate,.mond-navi,.legende,.etikett,.tuer,.pflege,.titel-block,.kraut-bild,.stein-bild,.unterzeile,.anzahl";
   const teilbar = (n) => n.nodeType === 1 && !n.matches(ATOM) && n.children.length > 0;
 
   /* Verteilt das HTML eines Abschnitts auf Seiten fester Höhe. */
@@ -673,7 +673,7 @@
     const quelle = document.createElement("div");
     quelle.innerHTML = html.trim();
     const wurzel = quelle.firstElementChild || quelle;
-    const hoehe = mess.clientHeight;
+    const hoehe = mess.clientHeight - 6;
     const ergebnis = [];
     const pfad = [];
     let seite = null, platziert = 0, letztes = null;
@@ -682,7 +682,9 @@
 
     function neueSeite() {
       let mitnehmen = null;
-      if (letztes && letztes.nodeType === 1 && /^H[1-4]$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && letztes === letztes.parentNode.lastElementChild) {
+      // Eine Überschrift nie allein am Seitenende stehen lassen (leere Hüllen danach zählen nicht)
+      const nurLeereHuellen = (el) => { for (let n = el.nextElementSibling; n; n = n.nextElementSibling) { if (!(n.hasAttribute("data-huelle") && !n.textContent.trim())) return false; } return true; };
+      if (letztes && letztes.nodeType === 1 && /^H[1-4]$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && nurLeereHuellen(letztes)) {
         mitnehmen = letztes; letztes.remove();
       }
       seite = wurzel.cloneNode(false);
@@ -694,6 +696,7 @@
         const k = p.orig.cloneNode(false);
         k.removeAttribute("id");
         k.setAttribute("data-huelle", "");
+        k.setAttribute("data-fortsetzung", "");
         if (p.kopf) k.appendChild(p.kopf.cloneNode(true));
         if (p.orig.tagName === "OL" && p.kopie) { k.setAttribute("start", String(parseInt(p.kopie.getAttribute("start") || "1", 10) + p.kopie.querySelectorAll(":scope > li").length)); }
         eltern.appendChild(k);
@@ -786,23 +789,40 @@
   const bereich = document.getElementById("buchbereich");
   const rahmen = document.getElementById("buchrahmen");
   let quer = true, mass = { w: 0, h: 0 };
+  /* Seitenformat DIN A5 (148 × 210 mm): die Doppelseite ist A4 quer.
+     Auf Tablet und Computer so groß wie möglich, die Knöpfe neben dem Buch. */
+  const A5 = 210 / 148;
+  let seitlich = false;
   function berechneMass() {
-    const rahmenRand = window.innerWidth >= 900 ? 28 : 12;
-    const breit = bereich.clientWidth - 32 - rahmenRand;
-    const steuer = window.innerWidth >= 900 ? 64 : 104;
-    const hoch = bereich.clientHeight - steuer - 30;
-    quer = window.innerWidth >= 900 && breit >= 2 * 340;
+    const W = bereich.clientWidth, H = bereich.clientHeight;
+    const gross = window.innerWidth >= 600;
+    const rahmenRand = window.innerWidth >= 900 ? 16 : 12;
+    const rand = gross ? 8 : 6;
     let w, h;
-    if (quer) {
-      h = Math.min(hoch, 940);
-      w = Math.min(breit / 2, h * 0.74);
-      h = Math.min(h, Math.round(w / 0.66));
+    if (gross) {
+      const passend = (hoch, breit, zweiseitig) => {
+        let ww = zweiseitig ? breit / 2 : breit;
+        ww = Math.min(ww, hoch / A5);
+        return [ww, ww * A5];
+      };
+      const innenB = W - 2 * rand - rahmenRand;
+      const innenH = H - 2 * rand - rahmenRand;
+      quer = window.innerWidth >= 900 && W > H * 1.05;
+      // Variante 1: Knöpfe links und rechts neben dem Buch
+      let [w1, h1] = passend(innenH, innenB - 2 * 64, quer);
+      // Variante 2: Knopfleiste unter dem Buch
+      let [w2, h2] = passend(innenH - 58, innenB, quer);
+      if (w1 >= w2) { w = w1; h = h1; seitlich = true; } else { w = w2; h = h2; seitlich = false; }
+      if (quer && w < 300) { quer = false; [w, h] = passend(innenH - 58, innenB, false); seitlich = false; }
     } else {
-      w = Math.min(bereich.clientWidth - 12 - rahmenRand, 600);
-      h = Math.min(hoch + 20, Math.round(w * 1.9));
+      quer = false;
+      seitlich = false;
+      w = Math.min(W - 2 * rand - rahmenRand, 600);
+      h = Math.min(H - 2 * rand - rahmenRand - 96, Math.round(w * 1.9));
     }
+    bereich.classList.toggle("seitlich", seitlich);
     mass = { w: Math.floor(w), h: Math.floor(h) };
-    const px = quer ? 34 : 20;
+    const px = quer ? Math.round(Math.max(26, mass.w * 0.065)) : (gross ? 30 : 20);
     document.documentElement.style.setProperty("--sw", mass.w + "px");
     document.documentElement.style.setProperty("--sh", mass.h + "px");
     document.documentElement.style.setProperty("--px", px + "px");
@@ -998,14 +1018,15 @@
      nicht wenn der Browser beim Wischen seine Adressleiste ein- und ausblendet. */
   let groesseTimer = null;
   let letzteGroesse = { b: window.innerWidth, h: window.innerHeight };
-  window.addEventListener("resize", () => {
+  function neuMessen(erzwingen) {
     clearTimeout(groesseTimer);
     groesseTimer = setTimeout(async function pruefen() {
       const b = window.innerWidth, h = window.innerHeight;
       const breiteAnders = Math.abs(b - letzteGroesse.b) > 2;
       const hoeheAnders = Math.abs(h - letzteGroesse.h) > Math.max(140, letzteGroesse.h * 0.18);
-      if (!breiteAnders && !hoeheAnders) return;
-      if (pf && pf.getState() !== "read") { groesseTimer = setTimeout(pruefen, 400); return; }
+      if (!erzwingen && !breiteAnders && !hoeheAnders) return;
+      if (!pf) return;
+      if (pf.getState() !== "read") { groesseTimer = setTimeout(pruefen, 400); return; }
       letzteGroesse = { b, h };
       const alt = { ...mass, quer };
       const a = sichtbarerAbschnitt();
@@ -1014,8 +1035,31 @@
       if (alt.w === mass.w && alt.h === mass.h && alt.quer === quer) return;
       await binden();
       aufbauen(a.start + Math.max(0, Math.min(versatz, a.anzahl - 1)));
-    }, 400);
+    }, erzwingen ? 350 : 400);
+  }
+  window.addEventListener("resize", () => neuMessen(false));
+
+  /* ---------- Vollbild ---------- */
+  const btnVoll = document.getElementById("vollbild");
+  const istApp = () => window.matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches || navigator.standalone === true;
+  const kannVoll = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  btnVoll.hidden = !kannVoll || istApp();
+  btnVoll.addEventListener("click", () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else {
+      const el = document.documentElement;
+      const r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: "hide" });
+      if (r && r.catch) r.catch(() => {});
+    }
   });
+  const nachVollbild = () => {
+    const an = !!(document.fullscreenElement || document.webkitFullscreenElement);
+    btnVoll.setAttribute("aria-pressed", String(an));
+    btnVoll.querySelector("span").textContent = an ? "Vollbild beenden" : "Vollbild";
+    neuMessen(true);
+  };
+  document.addEventListener("fullscreenchange", nachVollbild);
+  document.addEventListener("webkitfullscreenchange", nachVollbild);
 
   /* ---------- Das geschlossene Buch: öffnen, schließen, umdrehen ---------- */
   const szene = document.getElementById("szene");
@@ -1102,11 +1146,78 @@
     if (zu) schliessen(zu.dataset.zu);
   });
 
+  /* ---------- Als App installieren und offline lesen ---------- */
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  let installAngebot = null;
+  const installKnoepfe = () => document.querySelectorAll("[data-installieren]");
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installAngebot = e;
+    if (!istApp()) installKnoepfe().forEach((b) => { b.hidden = false; });
+  });
+  window.addEventListener("appinstalled", () => { installAngebot = null; installKnoepfe().forEach((b) => { b.hidden = true; }); });
+  document.addEventListener("click", async (e) => {
+    if (!e.target.closest("[data-installieren]") || !installAngebot) return;
+    installAngebot.prompt();
+    await installAngebot.userChoice.catch(() => null);
+    installAngebot = null;
+    installKnoepfe().forEach((b) => { b.hidden = true; });
+  });
+  const istApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (istApple && !istApp()) document.querySelectorAll(".ios-hinweis").forEach((p) => { p.hidden = false; });
+
+  /* ---------- Schriften: vor dem Messen der Seiten wirklich laden ---------- */
+  async function schriftenLaden() {
+    const schnitte = ['400 1rem "Alegreya"', 'italic 400 1rem "Alegreya"', '500 1rem "Alegreya"', '700 1rem "Alegreya"', 'italic 500 1rem "Alegreya"', '400 1rem "IM Fell English"', 'italic 400 1rem "IM Fell English"'];
+    const laden = Promise.all(schnitte.map((f) => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready);
+    await Promise.race([laden, new Promise((r) => setTimeout(r, 5000))]);
+  }
+  // Kommt eine Schrift erst später an (langsames Netz), das Buch an derselben Stelle neu setzen
+  let schriftTimer = null;
+  document.fonts.addEventListener("loadingdone", () => {
+    if (!pf) return;
+    clearTimeout(schriftTimer);
+    schriftTimer = setTimeout(async () => {
+      if (pf.getState() !== "read") return;
+      const a = sichtbarerAbschnitt();
+      const versatz = aktuelleSeite() - a.start;
+      await binden();
+      aufbauen(a.start + Math.max(0, Math.min(versatz, a.anzahl - 1)));
+    }, 300);
+  });
+
+  /* ---------- Druckmodus für das PDF (index.html?druck) ---------- */
+  if (new URLSearchParams(location.search).has("druck")) {
+    document.documentElement.classList.add("druckmodus");
+    szene.hidden = true;
+    (async () => {
+      await schriftenLaden();
+      quer = true;
+      document.documentElement.style.setProperty("--sw", "148mm");
+      document.documentElement.style.setProperty("--sh", "210mm");
+      document.documentElement.style.setProperty("--px", "16mm");
+      await binden();
+      const ziel = document.createElement("div");
+      ziel.className = "druck";
+      const deckel = (src, alt) => { const d = document.createElement("div"); d.className = "druck-deckel"; d.innerHTML = `<img src="${src}" alt="${alt}">`; return d; };
+      ziel.appendChild(deckel("img/buch/cover.jpg", "Cover"));
+      blaetter.forEach((el) => ziel.appendChild(el));
+      ziel.appendChild(deckel("img/buch/rueckseite.jpg", "Rückseite"));
+      document.body.replaceChildren(ziel);
+      ziel.querySelectorAll("img").forEach((i) => i.removeAttribute("loading"));
+      await Promise.all([...ziel.querySelectorAll("img")].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+      document.body.dataset.fertig = String(blaetter.length);
+    })();
+    return;
+  }
+
   /* ---------- Start ---------- */
   const startseite = location.hash.replace(/^#\/?/, "") === "";
   if (startseite && !gemerkt()) zeigeSzene(); else zeigeBuch();
   gebunden = (async () => {
-    try { await document.fonts.ready; } catch (e) { /* egal */ }
+    await schriftenLaden();
     berechneMass();
     await binden();
     const ziel = location.hash.replace(/^#\/?/, "");
