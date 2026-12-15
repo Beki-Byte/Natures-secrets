@@ -439,7 +439,7 @@ window.KRAEUTER = [
 { id:"malve", name:"Wilde Malve", latein:"Malva sylvestris", familie:"Malvengewächse (Malvaceae)", alias:["Käsepappel","Rosspappel","Große Käsepappel"], teil:"Blüten, Blätter",
   status:"HMPC-Monographien, traditionelle Anwendung (Blüten: EMA/HMPC/749511/2016; Blätter: EMA/HMPC/749510/2016)", standort:"Wegränder, Schuttplätze, Gärten",
   waca:"Ihre violetten Blüten färben Wasser blau wie die Abenddämmerung. Sie legt sich weich wie Moos über alles, was kratzt und brennt.",
-  kurz:"Eine Schleimdroge: bei trockenem Reizhusten und gereiztem Hals und bei leichten Magen-Darm-Beschwerden.",
+  kurz:"Ein Schleimkraut: bei trockenem Reizhusten und gereiztem Hals und bei leichten Magen-Darm-Beschwerden.",
   wirkung:["Bei Reizungen in Mund und Rachen mit trockenem Husten","Bei leichten Magen-Darm-Beschwerden"],
   beschwerden:["husten","magen","mund"],
   dosis:[{form:"Blütentee", menge:"1–2 g auf 250 ml kochendes Wasser", haeufig:"2–3× täglich", hinweis:"Durchschnittlich 5 g pro Tag. Auch als Kaltauszug möglich."},

@@ -11,7 +11,7 @@ einleitung: `
 
 beschwerden: {
   erkaeltung: { name:"Erkältung und Fieber", text:"Schweißtreibende Blütentees am Abend, heiß getrunken, danach ins Bett. Bei Fieber über 39 °C, das länger als drei Tage anhält, bei Atemnot oder starkem Krankheitsgefühl gehört man zum Arzt.", mischung:"Holunderblüten und Lindenblüten zu gleichen Teilen, 2 TL auf eine große Tasse, 10 Minuten abgedeckt ziehen lassen, so heiß wie möglich trinken." },
-  husten: { name:"Husten und Hals", text:"Schleimdrogen (Eibisch, Malve, Spitzwegerich, Königskerze) legen sich beruhigend über gereizte Schleimhäute und helfen bei trockenem Reizhusten. Thymian und Schlüsselblume lösen festsitzenden Schleim. Salbei hilft zum Gurgeln.", mischung:"Für Reizhusten: Eibischwurzel als Kaltauszug. Für festsitzenden Husten: Thymian und Spitzwegerich zu gleichen Teilen als Aufguss." },
+  husten: { name:"Husten und Hals", text:"Schleimkräuter (Eibisch, Malve, Spitzwegerich, Königskerze) legen sich beruhigend über gereizte Schleimhäute und helfen bei trockenem Reizhusten. Thymian und Schlüsselblume lösen festsitzenden Schleim. Salbei hilft zum Gurgeln.", mischung:"Für Reizhusten: Eibischwurzel als Kaltauszug. Für festsitzenden Husten: Thymian und Spitzwegerich zu gleichen Teilen als Aufguss." },
   magen: { name:"Magen und Verdauung", text:"Bitterkräuter (Löwenzahn, Schafgarbe, Engelwurz) regen den Appetit und die Verdauungssäfte an, am besten vor dem Essen. Doldenblütler-Samen (Fenchel, Kümmel, Anis) lösen Blähungen und Krämpfe. Kamille und Pfefferminze beruhigen den Magen.", mischung:"Der klassische Vier-Winde-Tee: Fenchel, Kümmel und Anis zu gleichen Teilen, frisch angestoßen, dazu etwas Kamille." },
   schlaf: { name:"Schlaf und Nerven", text:"Beruhigende Kräuter wirken sanft und brauchen oft ein bis zwei Wochen regelmäßiger Anwendung. Abends eine Stunde vor dem Schlafen trinken. Baldrian und Hopfen machen das Reaktionsvermögen langsamer, danach nicht Auto fahren.", mischung:"Melisse, Lavendel und Hopfen zu gleichen Teilen, 1–2 TL auf eine Tasse, 10 Minuten ziehen lassen." },
   haut: { name:"Haut und Wunden", text:"Ringelblume, Kamille und Spitzwegerich helfen bei kleinen Wunden, Schürfungen, Insektenstichen und gereizter Haut. Tiefe, stark blutende, verschmutzte oder entzündete Wunden und Tierbisse gehören zum Arzt.", mischung:"Erste Hilfe auf der Wiese: ein frisches Spitzwegerichblatt zerkauen oder zerreiben und auf den Insektenstich drücken." },
@@ -39,15 +39,15 @@ zubereitungen: [
   { id:"abkochung", name:"Abkochung", fuer:"Für Wurzeln, Rinden, harte Samen und Früchte",
     text:"Harte Pflanzenteile geben ihre Kraft nur langsam ab. Darum werden sie gekocht.",
     zutaten:["Geschnittene Wurzel, Rinde oder Frucht","Kaltes Wasser"],
-    schritte:["Die Droge mit kaltem Wasser in einen kleinen Topf geben.","Langsam zum Kochen bringen.","5 bis 15 Minuten leise köcheln lassen (getrocknete Heidelbeeren und Hagebutten etwa 10 Minuten).","Vom Herd nehmen, noch einige Minuten ziehen lassen, abseihen."],
+    schritte:["Die Kräuter mit kaltem Wasser in einen kleinen Topf geben.","Langsam zum Kochen bringen.","5 bis 15 Minuten leise köcheln lassen (getrocknete Heidelbeeren und Hagebutten etwa 10 Minuten).","Vom Herd nehmen, noch einige Minuten ziehen lassen, abseihen."],
     haltbar:"Frisch trinken.",
     kraeuter:["loewenzahn","engelwurz","heidelbeere","hagebutte","ingwer"] },
-  { id:"kaltauszug", name:"Kaltauszug (Mazerat)", fuer:"Für Schleimdrogen: Eibisch, Malve",
+  { id:"kaltauszug", name:"Kaltauszug (Mazerat)", fuer:"Für Schleimkräuter: Eibisch, Malve",
     text:"Schleimstoffe werden durch Hitze zerstört, Stärke verkleistert. Darum ziehen Eibischwurzel und Malve in kaltem Wasser.",
     zutaten:["Eibischwurzel oder Malvenblätter (z. B. 2 g Eibischwurzel auf 150 ml)","Kaltes Trinkwasser"],
-    schritte:["Droge mit kaltem Wasser übergießen.","1 bis 2 Stunden (Eibisch) oder bis zu 8 Stunden ziehen lassen, ab und zu umrühren.","Abseihen.","Aus hygienischen Gründen kurz auf Trinktemperatur erwärmen oder einmal aufkochen lassen, dann schluckweise trinken."],
+    schritte:["Die Kräuter mit kaltem Wasser übergießen.","1 bis 2 Stunden (Eibisch) oder bis zu 8 Stunden ziehen lassen, ab und zu umrühren.","Abseihen.","Aus hygienischen Gründen kurz auf Trinktemperatur erwärmen oder einmal aufkochen lassen, dann schluckweise trinken."],
     haltbar:"Am selben Tag verbrauchen: Kaltauszüge verderben schnell.",
-    achtung:"Schleimdrogen verzögern die Aufnahme von Medikamenten. Mindestens eine halbe bis eine Stunde Abstand halten.",
+    achtung:"Schleimkräuter verzögern die Aufnahme von Medikamenten. Mindestens eine halbe bis eine Stunde Abstand halten.",
     kraeuter:["eibisch","malve"] },
   { id:"tinktur", name:"Tinktur", fuer:"Konzentrierter, haltbarer Auszug in Alkohol",
     text:"Alkohol löst mehr Wirkstoffe als Wasser und konserviert sie für Jahre. Tinkturen werden tropfenweise eingenommen, in etwas Wasser verdünnt, oder äußerlich verwendet.",
@@ -271,7 +271,7 @@ sammeln: `
 quellen: `
 <p>Die Angaben zu Wirkung, Dosierung, Anwendungsdauer, Gegenanzeigen und Wechselwirkungen im Herbal Guide folgen, wo vorhanden, den <strong>Monographien des Ausschusses für pflanzliche Arzneimittel (HMPC) der Europäischen Arzneimittel-Agentur (EMA)</strong> in ihrer jeweils aktuellen Fassung. Wo es keine HMPC-Monographie gibt, stützen sich die Angaben auf die Monographien der <strong>Kommission E</strong> des ehemaligen Bundesgesundheitsamtes, auf Fachinformationen, die Pharmazeutische Zeitung, die Deutsche Apotheker Zeitung und das Arzneipflanzenlexikon. Bei Kräutern ohne jede Monographie (z. B. Giersch, Gundermann, Vogelmiere) handelt es sich um Erfahrungen der Volksheilkunde. Das ist auf dem jeweiligen Herbarbogen vermerkt.</p>
 <p>Warnungen zu Verwechslungen und Vergiftungen stammen vom <strong>Bundesinstitut für Risikobewertung (BfR)</strong>, von den Giftinformationszentren (Deutschland, Österreich, Tox Info Suisse) und botanischen Instituten (Universität Bayreuth, KIT).</p>
-<p>Als Standardwerke für weitere Lektüre empfohlen: M. Pahlow, <em>Das große Buch der Heilpflanzen</em>; U. Bühring, <em>Praxis-Lehrbuch Heilpflanzenkunde</em>; S. G. Fleischhauer, J. Guthmann, R. Spiegelberger, <em>Enzyklopädie Essbare Wildpflanzen</em>; M. Wichtl, <em>Teedrogen und Phytopharmaka</em>. Die Inhalte dieser Bücher wurden für diese Seite nicht wörtlich übernommen.</p>
+<p>Als Standardwerke für weitere Lektüre empfohlen: M. Pahlow, <em>Das große Buch der Heilpflanzen</em>; U. Bühring, <em>Praxis-Lehrbuch Heilpflanzenkunde</em>; S. G. Fleischhauer, J. Guthmann, R. Spiegelberger, <em>Enzyklopädie Essbare Wildpflanzen</em>. Die Inhalte dieser Bücher wurden für diese Seite nicht wörtlich übernommen.</p>
 <p>Das zweite Kapitel (Steine und Energie) gibt überliefertes Wissen und Brauchtum wieder. Die Hinweise zur Pflege der Steine (Wasser, Salz, Sonne) und zur Giftigkeit beim Edelsteinwasser beruhen auf Mineralkunde und sind ernst gemeint.</p>
 <p>Die ausführlichen Recherche-Notizen mit allen Monographie-Nummern liegen im Ordner <code>research_notes/</code> dieses Projekts.</p>
 <div class="warnkasten"><p>Nature's Secrets ist ein Nachschlagewerk und ersetzt keine ärztliche oder pharmazeutische Beratung. Die Angaben wurden sorgfältig geprüft, trotzdem können Fehler enthalten sein. Bei ernsten oder anhaltenden Beschwerden, in Schwangerschaft und Stillzeit, bei Kindern und bei Einnahme von Medikamenten: vorher fragen.</p></div>

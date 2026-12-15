@@ -145,10 +145,10 @@
   };
 
   function herbarKarte(k) {
-    const warn = k.nurAeusserlich ? `<span class="marker"><span class="punkt">nur äußerlich</span></span>` : (k.kueche?.essbar ? `<span class="marker"><span class="punkt ess">essbar</span></span>` : "");
+    const warn = k.nurAeusserlich ? `<span class="marker"><span class="punkt">nur äußerlich</span></span>` : (k.kueche?.essbar ? `<span class="marker"><span class="punkt ess">essbar</span></span>` : `<span class="marker"><span class="punkt nicht-ess">nicht essbar</span></span>`);
     return `<a class="herbar" href="#/kraeuter/${k.id}">
       <div class="foto">${warn}<img src="${bildSrc(k.id, "kraeuter")}" alt="${esc(k.name)} (${esc(k.latein)})" loading="lazy" width="480" height="600"></div>
-      <div class="etikett"><strong>${esc(k.name)}</strong><span class="latein">${esc(k.latein)}</span><span class="zeit">Ernte: ${monatsSpanne(k.ernte)}</span></div>
+      <div class="etikett"><strong>${esc(k.name)}</strong><span class="latein">${esc(k.latein)}</span><span class="zeit">${k.ernte?.length ? `Ernte: ${monatsSpanne(k.ernte)}` : "Nicht heimisch, aus dem Laden"}</span></div>
     </a>`;
   }
 
@@ -209,7 +209,7 @@
             <dt>Familie</dt><dd>${esc(k.familie)}</dd>
             <dt>Verwendet</dt><dd>${esc(k.teil)}</dd>
             <dt>Blüte</dt><dd>${monatsSpanne(k.bluete)}</dd>
-            <dt>Ernte</dt><dd>${monatsSpanne(k.ernte)}${zeiten ? ` <span class="meta">(${zeiten})</span>` : ""}</dd>
+            <dt>Ernte</dt><dd>${k.ernte?.length ? monatsSpanne(k.ernte) : "nicht heimisch, frisch aus dem Laden"}${zeiten ? ` <span class="meta">(${zeiten})</span>` : ""}</dd>
             ${k.standort ? `<dt>Standort</dt><dd>${esc(k.standort)}</dd>` : ""}
             <dt>Grundlage</dt><dd>${esc(k.status || "")}</dd>
           </dl>
@@ -466,10 +466,10 @@
       <h2>Aufladen</h2>
       <div class="raster-2">${(window.AUFLADEN || []).map((r) => `<section class="blatt"><h3>${esc(r.name)}</h3><p>${esc(r.text)}</p></section>`).join("")}</div>
       <h2>Was verträgt welcher Stein?</h2>
-      <p class="text">Das ist reine Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab.</p>
-      <div class="tabelle-wrap"><table class="dosis">
-        <thead><tr><th scope="col">Stein</th>${Object.values(PFLEGE_NAMEN).map((n) => `<th scope="col">${n}</th>`).join("")}</tr></thead>
-        <tbody>${ST.map((s) => `<tr><td><a href="#/steine/${s.id}">${esc(s.name)}</a></td>${Object.keys(PFLEGE_NAMEN).map((k) => `<td style="${s.pflege[k] === false ? "color:var(--warnung)" : ""}">${pflegeWort(s.pflege[k])}</td>`).join("")}</tr>`).join("")}</tbody>
+      <p class="text">Das ist reine Materialkunde. Manche Steine rosten, lösen sich auf, bleichen aus oder geben Giftiges ab. <strong>ja</strong> heißt geeignet, <strong>kurz</strong> nur kurz, <strong>nein</strong> meiden.</p>
+      <div class="tabelle-wrap"><table class="dosis pflegetabelle">
+        <thead><tr><th scope="col">Stein</th>${Object.entries(PFLEGE_NAMEN).map(([k, n]) => `<th scope="col">${k === "mond" ? "Mond" : n}</th>`).join("")}</tr></thead>
+        <tbody>${ST.map((s) => `<tr><td><a href="#/steine/${s.id}">${esc(s.name)}</a></td>${Object.keys(PFLEGE_NAMEN).map((k) => { const v = s.pflege[k]; return v === true ? `<td>ja</td>` : v === "kurz" ? `<td class="kurz">kurz</td>` : `<td class="nein">nein</td>`; }).join("")}</tr>`).join("")}</tbody>
       </table></div>
     </div>`;
 
@@ -665,7 +665,7 @@
   const abschnitt = (id) => ABS.find((x) => x.id === id);
 
   const mess = document.getElementById("mess");
-  const ATOM = "p,h1,h2,h3,h4,h5,figure,img,svg,a,button,input,label,li,tr,dt,dd,blockquote,.herbar,.vitrine,.chip,.kp-kopf,.mondmonat,.monate,.mond-navi,.legende,.etikett,.tuer,.pflege,.titel-block,.kraut-bild,.stein-bild,.unterzeile,.anzahl";
+  const ATOM = ".verweise,p,h1,h2,h3,h4,h5,figure,img,svg,a,button,input,label,li,tr,dt,dd,blockquote,.herbar,.vitrine,.chip,.kp-kopf,.mondmonat,.monate,.mond-navi,.legende,.etikett,.tuer,.pflege,.titel-block,.kraut-bild,.stein-bild,.unterzeile,.anzahl";
   const teilbar = (n) => n.nodeType === 1 && !n.matches(ATOM) && n.children.length > 0;
 
   /* Verteilt das HTML eines Abschnitts auf Seiten fester Höhe. */
@@ -673,7 +673,7 @@
     const quelle = document.createElement("div");
     quelle.innerHTML = html.trim();
     const wurzel = quelle.firstElementChild || quelle;
-    const hoehe = mess.clientHeight;
+    const hoehe = mess.clientHeight - 6;
     const ergebnis = [];
     const pfad = [];
     let seite = null, platziert = 0, letztes = null;
@@ -682,7 +682,9 @@
 
     function neueSeite() {
       let mitnehmen = null;
-      if (letztes && letztes.nodeType === 1 && /^H[1-4]$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && letztes === letztes.parentNode.lastElementChild) {
+      // Eine Überschrift nie allein am Seitenende stehen lassen (leere Hüllen danach zählen nicht)
+      const nurLeereHuellen = (el) => { for (let n = el.nextElementSibling; n; n = n.nextElementSibling) { if (!(n.hasAttribute("data-huelle") && !n.textContent.trim())) return false; } return true; };
+      if (letztes && letztes.nodeType === 1 && /^H[1-4]$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && nurLeereHuellen(letztes)) {
         mitnehmen = letztes; letztes.remove();
       }
       seite = wurzel.cloneNode(false);
@@ -694,6 +696,7 @@
         const k = p.orig.cloneNode(false);
         k.removeAttribute("id");
         k.setAttribute("data-huelle", "");
+        k.setAttribute("data-fortsetzung", "");
         if (p.kopf) k.appendChild(p.kopf.cloneNode(true));
         if (p.orig.tagName === "OL" && p.kopie) { k.setAttribute("start", String(parseInt(p.kopie.getAttribute("start") || "1", 10) + p.kopie.querySelectorAll(":scope > li").length)); }
         eltern.appendChild(k);
@@ -1165,12 +1168,32 @@
   const istApple = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (istApple && !istApp()) document.querySelectorAll(".ios-hinweis").forEach((p) => { p.hidden = false; });
 
+  /* ---------- Schriften: vor dem Messen der Seiten wirklich laden ---------- */
+  async function schriftenLaden() {
+    const schnitte = ['400 1rem "Alegreya"', 'italic 400 1rem "Alegreya"', '500 1rem "Alegreya"', '700 1rem "Alegreya"', 'italic 500 1rem "Alegreya"', '400 1rem "IM Fell English"', 'italic 400 1rem "IM Fell English"'];
+    const laden = Promise.all(schnitte.map((f) => document.fonts.load(f).catch(() => null))).then(() => document.fonts.ready);
+    await Promise.race([laden, new Promise((r) => setTimeout(r, 5000))]);
+  }
+  // Kommt eine Schrift erst später an (langsames Netz), das Buch an derselben Stelle neu setzen
+  let schriftTimer = null;
+  document.fonts.addEventListener("loadingdone", () => {
+    if (!pf) return;
+    clearTimeout(schriftTimer);
+    schriftTimer = setTimeout(async () => {
+      if (pf.getState() !== "read") return;
+      const a = sichtbarerAbschnitt();
+      const versatz = aktuelleSeite() - a.start;
+      await binden();
+      aufbauen(a.start + Math.max(0, Math.min(versatz, a.anzahl - 1)));
+    }, 300);
+  });
+
   /* ---------- Druckmodus für das PDF (index.html?druck) ---------- */
   if (new URLSearchParams(location.search).has("druck")) {
     document.documentElement.classList.add("druckmodus");
     szene.hidden = true;
     (async () => {
-      try { await document.fonts.ready; } catch (e) { /* egal */ }
+      await schriftenLaden();
       quer = true;
       document.documentElement.style.setProperty("--sw", "148mm");
       document.documentElement.style.setProperty("--sh", "210mm");
@@ -1194,7 +1217,7 @@
   const startseite = location.hash.replace(/^#\/?/, "") === "";
   if (startseite && !gemerkt()) zeigeSzene(); else zeigeBuch();
   gebunden = (async () => {
-    try { await document.fonts.ready; } catch (e) { /* egal */ }
+    await schriftenLaden();
     berechneMass();
     await binden();
     const ziel = location.hash.replace(/^#\/?/, "");

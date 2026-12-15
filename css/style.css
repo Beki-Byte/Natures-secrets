@@ -360,7 +360,7 @@ details.blatt[open] summary { margin-bottom: .6rem; }
 
 /* ---------- Chakren ---------- */
 .chakren { list-style: none; padding: 0; display: grid; gap: .75rem; }
-.chakren li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 1rem; border-bottom: 1px solid var(--bogen-rand); padding-bottom: .75rem; }
+.chakren > li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 1rem; border-bottom: 1px solid var(--bogen-rand); padding-bottom: .75rem; }
 .chakren .farbe { width: 1.2rem; height: 100%; min-height: 3rem; border-radius: 999px; }
 
 /* ---------- Jahresrad ---------- */
@@ -686,3 +686,19 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .druck-deckel img { width: 100%; height: 100%; object-fit: cover; }
 .druckmodus .buchseite.lesezeichen::after { display: none; }
 .druckmodus .heute, .druckmodus .zurueck, .druckmodus .buch-zu { display: none !important; }
+
+/* ---------- Korrekturen Dezember ---------- */
+.buchseite .mond-jetzt { grid-template-columns: 1fr; gap: .6rem; }
+.buchseite .mond-jetzt .mond-svg { width: 90px; height: 90px; margin: 0; }
+.buchseite .jahreszeit-kopf th { font-size: .66rem; white-space: nowrap; overflow: hidden; text-overflow: clip; letter-spacing: -.01em; }
+.tuer.nacht { padding-top: 3rem; }
+.punkt.nicht-ess { background: #6B675C; }
+.buchseite .pflegetabelle { table-layout: fixed; width: 100%; font-size: .78rem; }
+.buchseite .pflegetabelle th, .buchseite .pflegetabelle td { padding: .3rem .15rem; text-align: center; overflow: hidden; }
+.buchseite .pflegetabelle th:first-child, .buchseite .pflegetabelle td:first-child { width: 6.4rem; text-align: left; }
+.pflegetabelle .nein { color: var(--warnung); }
+.pflegetabelle .kurz { color: var(--gold); }
+/* Ränder des ersten und letzten Elements gehören zur Seite (sonst misst die Seitenaufteilung zu knapp) */
+.buchseite .seite, .messung .seite { display: flow-root; }
+.brief[data-fortsetzung] p:first-of-type::first-letter { float: none; font: inherit; font-size: inherit; line-height: inherit; padding: 0; color: inherit; }
+.buchseite .mond-jetzt .mond-svg { filter: none; }

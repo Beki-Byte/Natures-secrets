@@ -347,7 +347,7 @@ window.KRAEUTER.push(
 { id:"eibisch", name:"Echter Eibisch", latein:"Althaea officinalis", familie:"Malvengewächse (Malvaceae)", alias:["Samtpappel","Heilwurz","Ibischwurz"], teil:"Wurzel, Blätter",
   status:"HMPC-Monographie, traditionelle Anwendung (Wurzel: EMA/HMPC/436679/2015)", standort:"Feuchte, salzhaltige Wiesen, Gärten",
   waca:"Seine Blätter sind weich wie Samt und seine Wurzel voller sanftem Schleim. Was kratzt und brennt, hüllt er ein.",
-  kurz:"Die wichtigste Schleimdroge: bei trockenem Reizhusten und gereiztem Hals und bei leichten Magen-Darm-Beschwerden.",
+  kurz:"Das wichtigste Schleimkraut: bei trockenem Reizhusten und gereiztem Hals und bei leichten Magen-Darm-Beschwerden.",
   wirkung:["Bei Reizungen in Mund und Rachen mit trockenem Husten","Bei leichten Magen-Darm-Beschwerden"],
   beschwerden:["husten","magen","mund"],
   dosis:[{form:"Kaltauszug (Wurzel), ab 12 Jahren, bei Husten", menge:"0,5–3 g auf 150 ml kaltes Wasser, 1–2 Stunden ziehen lassen", haeufig:"mehrmals täglich, höchstens 15 g am Tag", hinweis:"Sofort nach der Herstellung trinken."},
