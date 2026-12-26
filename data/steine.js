@@ -156,7 +156,7 @@ window.STEINE = [
   wirkung:["Schenkt Lebenskraft und Ausdauer","Hilft durch Krisen","Stärkt Treue und Verbundenheit","Weckt Leidenschaft"],
   pflege:{wasser:true, salz:true, sonne:true, mond:true, erde:true, rauch:true, klang:true},
   pflegeText:"Robust.",
-  kraeuter:["brennnessel","hagebutte","weissdorn"] },
+  kraeuter:["brennnessel","hagebutte","weissdorn","granatapfel"] },
 { id:"onyx", name:"Onyx", farbe:"schwarz", chakra:"wurzel", element:"Erde", planet:"Saturn", zeichen:["Steinbock","Löwe"],
   energie:["Standhaftigkeit","Selbstbeherrschung","Schutz"],
   text:"Ein ruhiger, strenger Lehrer. Onyx hilft, bei der Sache zu bleiben, auch wenn es schwer wird. Er gibt Halt in Trauer.",

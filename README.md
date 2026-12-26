@@ -2,7 +2,7 @@
 
 Ein interaktives Kräuter- und Steinbuch, ganz auf Deutsch, mit einem Hauch Waldkatzen-Sprache (Blattfrische, Blattgrüne, Blattfall, Blattleere).
 
-- **Chapter I: Herbal Guide.** 49 Heilkräuter mit echten Fotos, Wirkung, Dosierung, Gegenanzeigen, Blüte- und Erntezeit, Aufbewahrung, Küche und passenden Steinen. Dazu Zubereitungen (Tee, Tinktur, Öl, Salbe, Sirup, Oxymel…), Wildkräuterküche mit Rezepten, Sammelkalender, Sammel- und Lagerwissen und die giftigen Doppelgänger.
+- **Chapter I: Herbal Guide.** 50 Heilkräuter mit echten Fotos, Wirkung, Dosierung, Gegenanzeigen, Blüte- und Erntezeit, Aufbewahrung, Küche und passenden Steinen. Dazu Zubereitungen (Tee, Tinktur, Öl, Salbe, Sirup, Oxymel…), Wildkräuterküche mit Rezepten, Sammelkalender, Sammel- und Lagerwissen und die giftigen Doppelgänger.
 - **Chapter II: Stones & Energy.** 35 Steine mit Energie und Pflege, Reinigen und Aufladen, Sternzeichen, ein live berechneter Mondkalender, Energiearbeit und Chakren, Räuchern, Kerzen und Steine (Farbpaare, Duftkerzen), Mond- und Sonnenwasser, das Kräuterjahr und Wohlfühl-Anwendungen. Alles mit den Kräutern verknüpft.
 
 ## Das Buch

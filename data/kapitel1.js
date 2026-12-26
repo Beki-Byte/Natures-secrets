@@ -91,7 +91,14 @@ zubereitungen: [
   { id:"bad", name:"Kräuterbad und Fußbad", fuer:"Entspannung, Erkältung, Haut",
     schritte:["Für ein Vollbad 50 bis 100 g getrocknete Kräuter mit 1 bis 2 Liter kochendem Wasser übergießen und 15 Minuten ziehen lassen.","Abseihen und ins Badewasser (36 bis 38 °C) geben.","15 bis 20 Minuten baden, danach eine halbe Stunde ruhen.","Für ein Fußbad reicht ein Viertel der Menge."],
     achtung:"Heiße Vollbäder nicht bei Herzschwäche, hohem Blutdruck, Fieber, Krampfadern. Rosmarinbäder nicht am Abend (wirken anregend).",
-    kraeuter:["lavendel","rosmarin","kamille","melisse","thymian","schachtelhalm"] }
+    kraeuter:["lavendel","rosmarin","kamille","melisse","thymian","schachtelhalm"] },
+  { id:"peeling", name:"Dusch-Peeling (Body Scrub)", fuer:"Für weiche Haut an Armen, Beinen und Füßen",
+    text:"In einer Minute gerührt, aus Dingen, die fast jeder zu Hause hat. Die Mengen reichen für ein bis zwei Mal duschen.",
+    zutaten:["<strong>Zucker und Honig</strong> (trockene Haut): 4 EL Zucker, 2 EL Olivenöl, 1 TL Honig","<strong>Kaffee</strong> (morgens): 3 EL Kaffeesatz, 2 EL Zucker, 2 EL Öl","<strong>Hafer und Joghurt</strong> (empfindliche Haut): 3 EL fein gemahlene Haferflocken, 2 EL Naturjoghurt, 1 TL Honig","<strong>Salz</strong> (Füße, Knie, Ellbogen): 4 EL feines Salz, 2 EL Öl","<strong>Lavendel oder Rose</strong> (abends): 4 EL Zucker, 2 EL Öl, 1 TL zerriebene getrocknete Blüten","<strong>Granatapfel</strong>: 4 EL Zucker, 2 EL Öl, ½ TL Schalenpulver"],
+    schritte:["Alles verrühren, bis es wie nasser Sand ist. Zu trocken: etwas mehr Öl. Zu flüssig: mehr Zucker.","Erst normal duschen, dann das Wasser ausmachen.","1 bis 2 Minuten sanft in Kreisen einreiben, nicht fest schrubben.","Lauwarm abspülen und trocken tupfen."],
+    haltbar:"Mischungen aus Zucker oder Salz und Öl halten in einem trockenen Schraubglas einige Wochen, solange kein Wasser hineinkommt. Hafer-Joghurt sofort und Kaffeesatz am selben Tag verbrauchen.",
+    achtung:"Öl macht den Duschboden rutschig, danach heiß nachspülen. Höchstens 1- bis 2-mal pro Woche. Nicht auf Wunden, Sonnenbrand, Ekzeme oder frisch rasierte Haut, nicht ins Gesicht und nicht in den Intimbereich. Neue Zutaten erst am Arm testen.",
+    kraeuter:["lavendel","hagebutte","ringelblume","granatapfel"] }
 ],
 
 rezepte: [
