@@ -807,5 +807,13 @@ window.BILDER = {
   "author": "Christian Fischer",
   "license": "CC BY-SA 3.0",
   "wiki": ""
+ },
+ "granatapfel": {
+  "file": "img/kraeuter/granatapfel.jpg",
+  "commons": "Pomegranate 'Navruz' in Fergana region.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_%27Navruz%27_in_Fergana_region.jpg",
+  "author": "Shuhrataxmedov",
+  "license": "CC BY-SA 3.0",
+  "wiki": "Granatapfel"
  }
 };

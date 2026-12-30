@@ -682,9 +682,9 @@
 
     function neueSeite() {
       let mitnehmen = null;
-      // Eine Überschrift nie allein am Seitenende stehen lassen (leere Hüllen danach zählen nicht)
+      // Eine Überschrift oder ein Steckbrief-Etikett (dt) nie allein am Seitenende stehen lassen (leere Hüllen danach zählen nicht)
       const nurLeereHuellen = (el) => { for (let n = el.nextElementSibling; n; n = n.nextElementSibling) { if (!(n.hasAttribute("data-huelle") && !n.textContent.trim())) return false; } return true; };
-      if (letztes && letztes.nodeType === 1 && /^H[1-4]$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && nurLeereHuellen(letztes)) {
+      if (letztes && letztes.nodeType === 1 && /^(H[1-4]|DT)$/.test(letztes.tagName) && platziert > 1 && letztes.parentNode && nurLeereHuellen(letztes)) {
         mitnehmen = letztes; letztes.remove();
       }
       seite = wurzel.cloneNode(false);
