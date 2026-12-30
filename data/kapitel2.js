@@ -232,6 +232,23 @@ window.RAEUCHERN_TEXT = `
 <li><strong>Räucherbündel:</strong> Getrocknete Kräuter, zu einem Stab gebunden, an der Spitze anzünden, ausblasen und glimmen lassen.</li>
 </ul>
 
+<h2>Bakhoor, der Duft der Gastfreundschaft</h2>
+<p>Bakhoor (arabisch بخور) kommt aus der arabischen Welt und ist auch in Marokko beliebt. Meist sind es Holzspäne, oft Adlerholz (Oud), getränkt mit Duftölen, Harzen, Moschus oder Rose. Man beduftet damit Wohnung und Kleidung, wenn Gäste kommen, am Freitag, zum Eid und bei Hochzeiten.</p>
+<ul>
+<li><strong>Klassisch:</strong> In der Mabkhara, dem arabischen Räuchergefäß, auf einer durchgeglühten Räucherkohle.</li>
+<li><strong>Elektrisch:</strong> Ein elektrischer Räucherbrenner braucht keine Kohle und raucht weniger.</li>
+<li><strong>Menge:</strong> Ein erbsengroßes Stück reicht für ein Zimmer.</li>
+<li><strong>Kleidung:</strong> Nur mit viel Abstand in den Duft halten, nie über offene Glut hängen.</li>
+<li><strong>Aufbewahren:</strong> Fest verschlossen, trocken und dunkel, damit der Duft nicht verfliegt.</li>
+</ul>
+
+<h2>Räuchern ohne Räuchergefäß</h2>
+<ul>
+<li><strong>Mit Teelicht (am einfachsten):</strong> Ein Teestövchen aus Metall oder Keramik nehmen. Aus zwei Lagen Alufolie ein kleines Schälchen formen, oben auflegen und ein erbsengroßes Stück hineingeben. Das Teelicht wärmt es von unten, nach einigen Minuten duftet es. Die Luftlöcher des Stövchens frei lassen.</li>
+<li><strong>Mit Räucherkohle:</strong> Eine dicke Schale aus Metall oder feuerfester Keramik mindestens drei Zentimeter hoch mit trockenem Sand füllen und auf eine Fliese stellen. Die Kohle kommt auf den Sand. Am besten draußen oder am weit offenen Fenster.</li>
+<li><strong>Nicht geeignet:</strong> Trinkgläser, dünnes Porzellan, Plastik und Holz. Sie können springen, schmelzen oder brennen.</li>
+</ul>
+
 <h2>Ein Räucherbündel binden</h2>
 <ol>
 <li>Frische, sicher bestimmte Kräuterstängel schneiden, etwa 15–20 cm lang: Salbei, Beifuß, Lavendel, Rosmarin, Thymian, Johanniskraut, dazu ein paar Rosenblüten.</li>
@@ -253,6 +270,7 @@ window.RAEUCHERN_TEXT = `
 <h3>Sicher räuchern</h3>
 <ul>
 <li>Nie unbeaufsichtigt, nie in der Nähe von Vorhängen, immer auf feuerfester Unterlage mit Sand.</li>
+<li>Glühende Kohle gibt giftiges Kohlenmonoxid ab, das man nicht riecht. Nie im Schlafzimmer oder bei geschlossenem Fenster, und niemals Grillkohle im Haus verwenden.</li>
 <li>Gut lüften. Nicht in Räumen mit Babys, Kleinkindern, Vögeln, Asthmatikern oder Schwangeren räuchern.</li>
 <li>Nur Pflanzen räuchern, die du sicher kennst. Giftpflanzen wie Stechapfel, Bilsenkraut, Eibe, Fingerhut, Oleander oder Sadebaum gehören niemals ins Feuer, ihr Rauch kann vergiften.</li>
 <li>Rauchmelder nicht abklemmen, lieber am Fenster räuchern.</li>
